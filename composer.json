@@ -1,0 +1,10 @@
+{
+    "require": {
+        "setasign/fpdf": "1.8.*",
+        "setasign/fpdi": "^2.0",
+        "smalot/pdfparser": "^2.9",
+        "jossmp/pdftotext": "^1.1",
+        "pltrm/phpword": "^0.18.1",
+        "mnvx/unoconv": "^1.0"
+    }
+}
