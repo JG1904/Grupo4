@@ -29,7 +29,6 @@ class actualizar_modelomaquinaria
         $result = pg_query_params($this->con, $query, array($modelo_maquinaria, $id));
 
         if ($result) {
-<<<<<<< HEAD
           echo "<script> window.location = 'modelomaquinaria_admin.php?msg2=update';</script>";
           exit();
         } else {
@@ -45,30 +44,5 @@ class actualizar_modelomaquinaria
       echo "<script> window.location = 'modelomaquinaria_admin.php?msg2=danger';</script>";
     }
   }
-=======
-
-          $alerta1 = "<script> window.location = 'modelomaquinaria_admin.php?msg2=update';</script>";
-          echo $alerta1;
-          exit();
-
-        } else {
-
-          echo "Actualización falló. Intenta otra vez!";
-        }
-    
-    } else {
-
-        echo "<script> window.location = 'addmodelomaquinaria_admin.php?msg3=danger';</script>";
-
-      }
-    } else {
-
-      echo "<script> window.location = 'modelomaquinaria_admin.php?msg3=danger';</script>";
-    
-    }
-    
-  }
-
->>>>>>> f130c6424f5de327e97d429efac4d36f3c16fbcf
 }
 ?>
