@@ -14,16 +14,13 @@ class actualizar_propiedadmaquinaria
 
   public function actualizar_propiedadmaquinaria($postData)
   {
-    $id = $_POST['id'] ?? '';
-    $propiedad_maquinaria = $_POST['propiedad_maquinaria'] ?? '';
+    $id = $postData['id'] ?? '';
+    $propiedad_maquinaria = trim($postData['propiedad_maquinaria'] ?? '');
 
-    if (!empty($id) && !empty($postData)) {
+    if (!empty($id) && !empty($propiedad_maquinaria)) {
 
-      $propiedad_limpia = pg_escape_string($this->con, $propiedad_maquinaria);
-      $id_limpio = pg_escape_string($this->con, $id);
-
-      $sql_check = "SELECT * FROM propiedad_maquinaria WHERE propiedad_maquinaria = '$propiedad_limpia' AND id != '$id_limpio'";
-      $resultset_1 = pg_query($this->con, $sql_check);
+      $sql_check = "SELECT id FROM propiedad_maquinaria WHERE propiedad_maquinaria = $1 AND id != $2";
+      $resultset_1 = pg_query_params($this->con, $sql_check, array($propiedad_maquinaria, $id));
       $count = ($resultset_1) ? pg_num_rows($resultset_1) : 0;
 
       if($count == 0){
@@ -32,28 +29,20 @@ class actualizar_propiedadmaquinaria
         $result = pg_query_params($this->con, $query, array($propiedad_maquinaria, $id));
 
         if ($result) {
-
-          $alerta1 = "<script> window.location = 'propiedadmaquinaria_admin.php?msg2=update';</script>";
-          echo $alerta1;
+          echo "<script> window.location = 'propiedadmaquinaria_admin.php?msg2=update';</script>";
           exit();
-
         } else {
-
           echo "Actualización falló. Intenta otra vez!";
         }
     
-    } else {
-
-        echo "<script> window.location = 'addmodelomaquinaria_admin.php?msg3=danger';</script>";
-
+      } else {
+        echo "<script> window.location = 'editpropiedadmaquinaria_admin.php?editId=" . $id . "&error=duplicado';</script>";
+        exit();
       }
+
     } else {
-
-      echo "<script> window.location = 'modelomaquinaria_admin.php?msg3=danger';</script>";
-    
+      echo "<script> window.location = 'propiedadmaquinaria_admin.php?msg2=danger';</script>";
     }
-    
   }
-
 }
 ?>

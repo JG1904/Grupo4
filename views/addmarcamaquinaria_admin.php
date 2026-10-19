@@ -44,7 +44,7 @@ if (isset($_POST['registrar'])) {
 
   <!-- Favicon
    ================================================== -->
-  <link rel="icon" type="image/png" href="../images/logopal.jpg">
+  <link rel="icon" type="image/png" href="../images/logopal.png">
 
   <!-- CSS
    ================================================== -->
@@ -71,7 +71,7 @@ if (isset($_POST['registrar'])) {
   <?php
   include 'header.php';
   ?>
-  <div id="banner-area" class="banner-area" style="background-image:url(../images/banner/bombero2.jpg)">
+  <div id="banner-area" class="banner-area" style="background-image:url(../images/banner/banner.png)">
     <div class="banner-text">
       <div class="container">
 

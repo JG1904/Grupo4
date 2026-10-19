@@ -7,7 +7,7 @@
      <!-- Basic Page Needs
    ================================================== -->
      <meta charset="utf-8">
-     <title>Editar información personal - CAPUCLA</title>
+     <title>Editar información personal - Ingeniería Grupo 4</title>
    
      <!-- Mobile Specific Metas
    ================================================== -->
@@ -19,7 +19,7 @@
    
      <!-- Favicon
    ================================================== -->
-     <link rel="icon" type="image/png" href="../images/logopal.jpg">
+     <link rel="icon" type="image/png" href="../images/logopal.png">
    
      <!-- CSS
    ================================================== -->
@@ -43,20 +43,13 @@
 <?php
    include 'header1.php';
 ?>
-   <div id="banner-area" class="banner-area" style="background-image:url(../images/banner/bombero2.jpg)">
+   <div id="banner-area" class="banner-area" style="background-image:url(../images/banner/banner.png)">
 <div class="banner-text">
 <div class="container">
     <div class="row">
       <div class="col-lg-12">
           <div class="banner-heading">
             <h1 class="banner-title">Usuarios</h1>
-            <!-- <nav aria-label="breadcrumb">
-                <ol class="breadcrumb justify-content-center">
-                  <li class="breadcrumb-item"><a href="#">Home</a></li>
-                  <li class="breadcrumb-item"><a href="#">company</a></li>
-                  <li class="breadcrumb-item active" aria-current="page">Our Team</li>
-                </ol>
-            </nav> -->
           </div>
       </div><!-- Col end -->
     </div><!-- Row end -->

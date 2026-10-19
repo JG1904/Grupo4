@@ -50,7 +50,7 @@ if (isset($_POST['update']))
      <!-- Basic Page Needs
    ================================================== -->
      <meta charset="utf-8">
-     <title>Añadir usuario - CAPUCLA</title>
+     <title>Añadir usuario - Ingeniería Grupo 4</title>
    
      <!-- Mobile Specific Metas
    ================================================== -->
@@ -62,7 +62,7 @@ if (isset($_POST['update']))
    
      <!-- Favicon
    ================================================== -->
-     <link rel="icon" type="image/png" href="../images/logopal.jpg">
+     <link rel="icon" type="image/png" href="../images/logopal.png">
    
      <!-- CSS
    ================================================== -->
@@ -90,7 +90,7 @@ if (isset($_POST['update']))
 <?php
    include 'header.php';
 ?>
-   <div id="banner-area" class="banner-area" style="background-image:url(../images/banner/bombero2.jpg)">
+   <div id="banner-area" class="banner-area" style="background-image:url(../images/banner/banner.png)">
 <div class="banner-text">
 <div class="container">
     <div class="row">
@@ -155,7 +155,7 @@ if (isset($_POST['update']))
                          $query = $g ->rol();
                         foreach ($query as $valores) :
  
-                            echo '<option  value="' . $valores['id_rol'] . '">' . $valores["nombre"] . '</option>';
+                            echo '<option  value="' . $valores['id'] . '">' . $valores["nombre"] . '</option>';
                              endforeach;
                      ?>
             </select>
@@ -168,7 +168,7 @@ if (isset($_POST['update']))
                          $query = $f ->estado();
                         foreach ($query as $valores) :
  
-                            echo '<option  value="' . $valores['codigo_estado'] . '">' . $valores["estado"] . '</option>';
+                            echo '<option  value="' . $valores['id'] . '">' . $valores["nombre"] . '</option>';
                              endforeach;
                      ?>
             </select>

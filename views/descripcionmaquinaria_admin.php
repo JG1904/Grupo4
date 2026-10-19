@@ -26,7 +26,7 @@ $c = new descripcionmaquinaria();
 
   <!-- Favicon
    ================================================== -->
-  <link rel="icon" type="image/png" href="../images/logopal.jpg">
+  <link rel="icon" type="image/png" href="../images/logopal.png">
 
   <!-- CSS
    ================================================== -->
@@ -54,7 +54,7 @@ $c = new descripcionmaquinaria();
   <?php
   include 'header.php';
   ?>
-  <div id="banner-area" class="banner-area" style="background-image:url(../images/banner/bombero2.jpg)">
+  <div id="banner-area" class="banner-area" style="background-image:url(../images/banner/banner.png)">
     <div class="banner-text">
       <div class="container">
         <div class="row">

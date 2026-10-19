@@ -2,7 +2,7 @@
 
 require_once "conexion.php";
 
-class actualizar_tipodeduccion
+class actualizar_tipoingreso
 {
   private $con;
   
@@ -14,46 +14,35 @@ class actualizar_tipodeduccion
 
   public function actualizar_tipoingreso($postData)
   {
-    $id = $_POST['id'] ?? '';
-    $tipoingreso = $_POST['tipoingreso'] ?? '';
+    $id = $postData['id'] ?? '';
+    $tipoingreso = trim($postData['tipo_ingreso'] ?? '');
 
-    if (!empty($id) && !empty($postData)) {
+    if (!empty($id) && !empty($tipoingreso)) {
 
-      $tipoingreso_limpio = pg_escape_string($this->con, $tipoingreso);
-      $id_limpio = pg_escape_string($this->con, $id);
-
-      $sql_check = "SELECT * FROM tipo_ingreso WHERE tipo_ingreso = '$tipoingreso_limpio' AND id != '$id_limpio'";
-      $resultset_1 = pg_query($this->con, $sql_check);
+      $sql_check = "SELECT id FROM tipo_ingresos WHERE tipo_ingresos = $1 AND id != $2";
+      $resultset_1 = pg_query_params($this->con, $sql_check, array($tipoingreso, $id));
       $count = ($resultset_1) ? pg_num_rows($resultset_1) : 0;
 
-      if($count == 0){
+      if ($count == 0) {
       
-        $query = "UPDATE tipo_ingreso SET tipo_ingreso = $1 WHERE id = $2";
-        $result = pg_query_params($this->con, $query, array($tipoingreso_limpio, $id));
+        $query = "UPDATE tipo_ingresos SET tipo_ingresos = $1 WHERE id = $2";
+        $result = pg_query_params($this->con, $query, array($tipoingreso, $id));
 
         if ($result) {
-
-          $alerta1 = "<script> window.location = 'tipoingreso_admin.php?msg2=update';</script>";
-          echo $alerta1;
+          echo "<script> window.location = 'tipoingreso_admin.php?msg2=update';</script>";
           exit();
-
         } else {
-
-          echo "Actualización falló. Intenta otra vez!";
+          echo "Actualización falló. Intenta otra vez: " . pg_last_error($this->con);
         }
     
-    } else {
-
-        echo "<script> window.location = 'addtipoingreso_admin.php?msg3=danger';</script>";
-
+      } else {
+        echo "<script> window.location = 'edittipoingreso_admin.php?editId=" . $id . "&error=duplicado';</script>";
+        exit();
       }
+
     } else {
-
-      echo "<script> window.location = 'tipoingreso_admin.php?msg3=danger';</script>";
-    
+      echo "<script> window.location = 'tipoingreso_admin.php?msg2=danger';</script>";
     }
-    
   }
-
 }
 ?>

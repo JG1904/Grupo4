@@ -1,5 +1,0 @@
-13-12-2022/4:21 PM;Inicio de sesion;El usuario ingresa a su cuenta de FoodGo
-13-12-2022/4:22 PM;Agregar productos a carrito;El usuario agrega a su Carrito de compras los productos que desea ordenar
-13-12-2022/4:23 PM;Revision de productos;El usuario revisa los productos en su carrito de compras y el monto total a pagar
-13-12-2022/4:26 PM;Agregar informacion de pago;El usuario agrega sus datos personales y la informacion del pago realizado
-13-12-2022/4:27 PM;Cierre de sesion;El usuario sale de su cuenta de FoodGo

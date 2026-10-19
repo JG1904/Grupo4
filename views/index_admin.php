@@ -11,7 +11,7 @@
      <!-- Basic Page Needs
    ================================================== -->
      <meta charset="utf-8">
-     <title>Página principal - CAPUCLA</title>
+     <title>Página principal - Ingeniería Grupo 4, C.A.</title>
    
      <!-- Mobile Specific Metas
    ================================================== -->
@@ -23,7 +23,7 @@
    
      <!-- Favicon
    ================================================== -->
-     <link rel="icon" type="image/png" href="../images/logopal.jpg">
+     <link rel="icon" type="image/png" href="../images/logopal.png">
    
      <!-- CSS
    ================================================== -->

@@ -1,4 +1,3 @@
-
 <?php
 
 require_once "conexion.php";
@@ -6,24 +5,23 @@ require_once "conexion.php";
 class rol
 {
   private $con;
-  private $obj;
 
   public function __construct()
   {
-      $this->obj= new cone();
+    $conexion = new cone();
+    $this->con = $conexion->connect();
   }
 
   public function rol()
   {
-    $this->obj->connect();
-      $query = "SELECT * FROM roles";
-      $result = $this->obj->select($query);
-    if ($result->num_rows > 0) {
+    $query = "SELECT * FROM roles";
+    $result = pg_query($this->con, $query);
+    if ($result && pg_num_rows($result) > 0) {
       $data = array();
-      while ($row = $this->obj->siguiente($result)) {
+      while ($row = pg_fetch_assoc($result)) {
              $data[] = $row;
       }
-      $this->obj->cerrar();
+
      return $data;
       }else
       {  $alerta1 = "<script>swal('No hay registros encontrados');</script>";

@@ -20,13 +20,13 @@ class insertar_tipoingreso
 
       $tipo_ingreso_limpio = pg_escape_string($this->con, $tipo_ingreso);
 
-      $sql_check = "SELECT * FROM tipo_ingreso WHERE tipo_ingreso = '$tipo_ingreso_limpio'";
+      $sql_check = "SELECT * FROM tipo_ingresos WHERE tipo_ingresos = '$tipo_ingreso_limpio'";
       $resultset_1 = pg_query($this->con, $sql_check);
       $count = ($resultset_1) ? pg_num_rows($resultset_1) : 0;
 
       if ($count == 0) {
 
-        $query = 'INSERT INTO tipo_ingreso (tipo_ingreso) VALUES ($1)';
+        $query = 'INSERT INTO tipo_ingresos (tipo_ingresos) VALUES ($1)';
         $result = pg_query_params($this->con, $query, array($tipo_ingreso));
 
         if ($result) {

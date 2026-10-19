@@ -14,46 +14,35 @@ class actualizar_tipogasto
 
   public function actualizar_tipogasto($postData)
   {
-    $id = $_POST['id'] ?? '';
-    $tipogasto = $_POST['tipogasto'] ?? '';
+    $id = $postData['id'] ?? '';
+    $tipogasto = trim($postData['tipo_gasto'] ?? '');
 
-    if (!empty($id) && !empty($postData)) {
+    if (!empty($id) && !empty($tipogasto)) {
 
-      $tipogasto_limpia = pg_escape_string($this->con, $tipogasto);
-      $id_limpio = pg_escape_string($this->con, $id);
-
-      $sql_check = "SELECT * FROM tipo_gasto WHERE tipo_gasto = '$tipogasto_limpia' AND id != '$id_limpio'";
-      $resultset_1 = pg_query($this->con, $sql_check);
+      $sql_check = "SELECT id FROM tipo_gasto WHERE tipo_gasto = $1 AND id != $2";
+      $resultset_1 = pg_query_params($this->con, $sql_check, array($tipogasto, $id));
       $count = ($resultset_1) ? pg_num_rows($resultset_1) : 0;
 
-      if($count == 0){
+      if ($count == 0) {
       
         $query = "UPDATE tipo_gasto SET tipo_gasto = $1 WHERE id = $2";
-        $result = pg_query_params($this->con, $query, array($tipogasto_limpia, $id));
+        $result = pg_query_params($this->con, $query, array($tipogasto, $id));
 
         if ($result) {
-
-          $alerta1 = "<script> window.location = 'tipogasto_admin.php?msg2=update';</script>";
-          echo $alerta1;
+          echo "<script> window.location = 'tipogasto_admin.php?msg2=update';</script>";
           exit();
-
         } else {
-
           echo "Actualización falló. Intenta otra vez!";
         }
     
-    } else {
-
-        echo "<script> window.location = 'addtipogasto_admin.php?msg3=danger';</script>";
-
+      } else {
+        echo "<script> window.location = 'edittipogasto_admin.php?editId=" . $id . "&error=duplicado';</script>";
+        exit();
       }
+
     } else {
-
-      echo "<script> window.location = 'tipogasto_admin.php?msg3=danger';</script>";
-    
+      echo "<script> window.location = 'tipogasto_admin.php?msg2=danger';</script>";
     }
-    
   }
-
 }
 ?>

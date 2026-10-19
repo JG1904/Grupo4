@@ -12,40 +12,46 @@ class insertar_usuario
     $this->con = $conexion->connect();
   }
 
-
   public function insertar_usuario()
   {
-    $this->__construct();
-    $cedula = $this->con->real_escape_string($_POST['cedula']);
-    $clave = $this->con->real_escape_string($_POST['clave']);
-    $rol = $this->con->real_escape_string($_POST['rol']);
-    $status = $this->con->real_escape_string($_POST['sta']);
+    $cedula = $_POST['cedula'] ?? '';
+    $clave = $_POST['clave'] ?? '';
+    $rol = $_POST['rol'] ?? '';
+    $status = $_POST['sta'] ?? '';
     $regex = "#.*^(?=.{8,20})(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*\W).*$#";
+
     if (!empty($cedula)) 
     {
-    $resultset_1 = $this->con->query("select * from usuario where cedula='".$cedula."' ");
-    $count = mysqli_num_rows($resultset_1);
+
+    $cedula_limpia = pg_escape_string($this->con, $cedula);
+    $clave_limpia = pg_escape_string($this->con, $clave);
+    $rol_limpia = pg_escape_string($this->con, $rol);
+    $status_limpia = pg_escape_string($this->con, $status);
+    $sql_check = "SELECT * FROM usuarios WHERE cedula = '$cedula_limpia'";
+    $resultset_1 = pg_query($this->con, $sql_check);
+    $count = ($resultset_1) ? pg_num_rows($resultset_1) : 0;
+
     if($count == 0){
-    $stmt = $this->con->prepare('INSERT INTO usuario(cedula, clave, rol,status1)
-     VALUES(?,?,?,?)');
-     $stmt->bind_param('isii',$cedula,$clave,$rol,$status);
-     $stmt->execute();
 
-    if ($stmt==true) 
-    {
-        $this->con->close();
-      header("Location:usuario_admin.php?msg1=insert");
-    }
-    else
-    {
-      echo "Registro falló. Intenta otra vez!";
-    }
-  }else{
-    header("Location:addusuario_admin.php?msg1=insert");
-   }
-   
-}
-}
-}
+    $query = 'INSERT INTO usuarios(cedula, clave, rol_id, estado_id) VALUES ($1, $2, $3, $4)';
+    $result = pg_query_params($this->con, $query, array($cedula_limpia, $clave_limpia, $rol_limpia, $status_limpia));
 
+    if ($result) {
+
+      pg_close($this->con);
+      header("Location: usuario_admin.php?msg1=insert");
+      exit();
+      } else {
+        echo "Registro falló. Intenta otra vez!";
+      }
+
+      } else {
+        header("Location: addusuario_admin.php?msg1=insert");
+        exit();
+      }
+    }
+  }
+}
 ?>
+
+

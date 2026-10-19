@@ -26,7 +26,7 @@ $c = new maquinaria();
 
   <!-- Favicon
    ================================================== -->
-  <link rel="icon" type="image/png" href="../images/logopal.jpg">
+  <link rel="icon" type="image/png" href="../images/logopal.png">
 
   <!-- CSS
    ================================================== -->
@@ -223,7 +223,7 @@ $c = new maquinaria();
   <?php
   include 'header.php';
   ?>
-  <div id="banner-area" class="banner-area" style="background-image:url(../images/banner/bombero2.jpg)">
+  <div id="banner-area" class="banner-area" style="background-image:url(../images/banner/banner.png)">
     <div class="banner-text">
       <div class="container">
         <div class="row">
@@ -299,8 +299,8 @@ $c = new maquinaria();
               <?php } ?>
             </div>
             <div class="machinery-card__body">
-              <h4 class="machinery-card__title"><?php echo htmlspecialchars($modelo !== '' ? $modelo : 'Maquinaria sin modelo', ENT_QUOTES, 'UTF-8'); ?></h4>
-              <p class="machinery-card__brand"><?php echo htmlspecialchars($marca !== '' ? $marca : 'Marca no especificada', ENT_QUOTES, 'UTF-8'); ?></p>
+              <h4 class="machinery-card__title"><?php echo htmlspecialchars($modelo !== '' ? $modelo : '—', ENT_QUOTES, 'UTF-8'); ?></h4>
+              <p class="machinery-card__brand"><?php echo htmlspecialchars($marca !== '' ? $marca : '—', ENT_QUOTES, 'UTF-8'); ?></p>
               <dl class="machinery-details">
                 <div>
                   <dt>Serial de motor</dt>

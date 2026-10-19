@@ -5,7 +5,6 @@ require_once "conexion.php";
 class actualizar_usuario
 {
   private $con;
-  
 
   public function __construct()
   {
@@ -20,7 +19,7 @@ class actualizar_usuario
     if($password === ''){
       $sql = "SELECT * FROM usuario WHERE cedula = '$username' OR cedula='$username' AND status1=1";
     }
-    # If user not exist return false
+
     $results = $this->con->query($sql);
     if ($results == false){
       return false;
@@ -50,36 +49,40 @@ class actualizar_usuario
 
   public function actualizar_usuario($postData)
   {
-    $this->__construct();
-    $usuario = $this->con->real_escape_string($_POST['cedula']);
-    $clave = $this->con->real_escape_string($_POST['clave']);
-    $rol = $this->con->real_escape_string($_POST['rol']);
-    $estado = $this->con->real_escape_string($_POST['sta']);
-    $regex = "#.*^(?=.{8,20})(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*\W).*$#";
-    if (!empty($usuario) && !empty($postData) && (preg_match($regex, $_POST['clave']))) 
-    {
+    $cedula = trim((string)($postData['cedula'] ?? ''));
+    $clave = trim((string)($postData['clave'] ?? ''));
+    $rol = trim((string)($postData['rol'] ?? ''));
+    $estado = trim((string)($postData['sta'] ?? ''));
+    $regex = '/^(?=.{8,10}$)(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*\W).*$/';
 
-        $stmt = $this->con->prepare("UPDATE usuario SET clave = ?, rol = ?, status1 =?
-        WHERE cedula = ?");
-     $stmt->bind_param('siii',$clave,$rol,$estado,$usuario);
-     $stmt->execute();
-           if ($stmt==true) 
-     {
-        $this->refreshDataSession($_SESSION['user']['cedula']);
-        header("Location:usuario_admin.php?msg2=update"); 
-        return true;
-           }
-     else
-     {
-             echo "Registro falló. Intenta otra vez";
-     }
-       
-    }else{
-        $alerta1 = "<script> window.location = 'usuario_admin.php?msg3=danger';</script>";
-         echo $alerta1;
-      }
+    if (
+      $cedula === '' ||
+      $rol === '' ||
+      $estado === '' ||
+      !ctype_digit($rol) ||
+      !ctype_digit($estado) ||
+      !preg_match($regex, $clave)
+    ) {
+      header("Location:usuario_admin.php?msg3=danger");
+      exit();
+    }
+
+    $query = "UPDATE usuarios
+              SET clave = $1, rol_id = $2, estado_id = $3
+              WHERE cedula = $4";
+    $result = pg_query_params($this->con, $query, array($clave, $rol, $estado, $cedula));
+
+    if ($result === false || pg_affected_rows($result) === 0) {
+      error_log("No se pudo actualizar el usuario: " . pg_last_error($this->con));
+      header("Location:editusuario_admin.php?editId=" . rawurlencode($cedula) . "&msg2=danger");
+      exit();
+    }
+
+    header("Location:usuario_admin.php?msg2=update");
+    exit();
   }
-  
 }
 
 ?>
+
+ 

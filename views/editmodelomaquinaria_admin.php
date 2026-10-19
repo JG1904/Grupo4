@@ -45,7 +45,7 @@ if (isset($_POST['actualizar'])) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
 
   <!-- Favicon -->
-  <link rel="icon" type="image/png" href="../images/logopal.jpg">
+  <link rel="icon" type="image/png" href="../images/logopal.png">
 
   <!-- CSS -->
   <link rel="stylesheet" href="../plugins/bootstrap/bootstrap.min.css">
@@ -64,7 +64,7 @@ if (isset($_POST['actualizar'])) {
 
   <?php include 'header.php'; ?>
 
-  <div id="banner-area" class="banner-area" style="background-image:url(../images/banner/bombero2.jpg)">
+  <div id="banner-area" class="banner-area" style="background-image:url(../images/banner/banner.png)">
     <div class="banner-text">
       <div class="container">
         <div class="row">
@@ -80,6 +80,19 @@ if (isset($_POST['actualizar'])) {
 
   <section id="main-container" class="main-container pb-4">
     <div class="container">
+    <?php if (isset($_GET['error']) && $_GET['error'] == 'duplicado'): ?>
+        <script>
+          document.addEventListener("DOMContentLoaded", function() {
+            swal("Error", "Ya existe otro modelo registrado con este mismo nombre.", "error");
+          });
+        </script>
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+          <strong>¡Atención!</strong> Ya existe otro modelo registrado con este mismo nombre.
+          <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+    <?php endif; ?>
       <div class="row text-center">
         <div class="col-lg-12">
           <h3 class="section-sub-title">Editar información de modelo de maquinaria</h3>
