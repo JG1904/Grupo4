@@ -44,7 +44,11 @@ if ($machinery !== null) {
   <title>Editar maquinaria - Ingeniería Grupo 4</title>
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<<<<<<< HEAD
   <link rel="icon" type="image/png" href="../images/logopal.png">
+=======
+  <link rel="icon" type="image/png" href="../images/logopal.jpg">
+>>>>>>> f130c6424f5de327e97d429efac4d36f3c16fbcf
   <link rel="stylesheet" href="../plugins/bootstrap/bootstrap.min.css">
   <link rel="stylesheet" href="../plugins/fontawesome/css/all.min.css">
   <link rel="stylesheet" href="../plugins/animate-css/animate.css">
@@ -57,7 +61,11 @@ if ($machinery !== null) {
 <body>
   <?php include 'header.php'; ?>
 
+<<<<<<< HEAD
   <div id="banner-area" class="banner-area" style="background-image:url(../images/banner/banner.png)">
+=======
+  <div id="banner-area" class="banner-area" style="background-image:url(../images/banner/bombero2.jpg)">
+>>>>>>> f130c6424f5de327e97d429efac4d36f3c16fbcf
     <div class="banner-text">
       <div class="container">
         <div class="row">

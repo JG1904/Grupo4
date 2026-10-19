@@ -28,7 +28,11 @@ if (isset($_POST['update']))
      <!-- Basic Page Needs
    ================================================== -->
      <meta charset="utf-8">
+<<<<<<< HEAD
      <title>Editar información personal - Ingeniería Grupo 4</title>
+=======
+     <title>Editar información personal - CAPUCLA</title>
+>>>>>>> f130c6424f5de327e97d429efac4d36f3c16fbcf
    
      <!-- Mobile Specific Metas
    ================================================== -->
@@ -40,7 +44,11 @@ if (isset($_POST['update']))
    
      <!-- Favicon
    ================================================== -->
+<<<<<<< HEAD
      <link rel="icon" type="image/png" href="../images/logopal.png">
+=======
+     <link rel="icon" type="image/png" href="../images/logopal.jpg">
+>>>>>>> f130c6424f5de327e97d429efac4d36f3c16fbcf
    
      <!-- CSS
    ================================================== -->
@@ -64,7 +72,11 @@ if (isset($_POST['update']))
 <?php
    include 'header.php';
 ?>
+<<<<<<< HEAD
    <div id="banner-area" class="banner-area" style="background-image:url(../images/banner/banner.png)">
+=======
+   <div id="banner-area" class="banner-area" style="background-image:url(../images/banner/bombero2.jpg)">
+>>>>>>> f130c6424f5de327e97d429efac4d36f3c16fbcf
 <div class="banner-text">
 <div class="container">
     <div class="row">

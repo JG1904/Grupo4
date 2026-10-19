@@ -19,7 +19,6 @@ class actualizar_usuario
     if($password === ''){
       $sql = "SELECT * FROM usuario WHERE cedula = '$username' OR cedula='$username' AND status1=1";
     }
-
     $results = $this->con->query($sql);
     if ($results == false){
       return false;

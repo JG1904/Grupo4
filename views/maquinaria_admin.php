@@ -26,7 +26,11 @@ $c = new maquinaria();
 
   <!-- Favicon
    ================================================== -->
+<<<<<<< HEAD
   <link rel="icon" type="image/png" href="../images/logopal.png">
+=======
+  <link rel="icon" type="image/png" href="../images/logopal.jpg">
+>>>>>>> f130c6424f5de327e97d429efac4d36f3c16fbcf
 
   <!-- CSS
    ================================================== -->
@@ -223,7 +227,11 @@ $c = new maquinaria();
   <?php
   include 'header.php';
   ?>
+<<<<<<< HEAD
   <div id="banner-area" class="banner-area" style="background-image:url(../images/banner/banner.png)">
+=======
+  <div id="banner-area" class="banner-area" style="background-image:url(../images/banner/bombero2.jpg)">
+>>>>>>> f130c6424f5de327e97d429efac4d36f3c16fbcf
     <div class="banner-text">
       <div class="container">
         <div class="row">
@@ -299,8 +307,13 @@ $c = new maquinaria();
               <?php } ?>
             </div>
             <div class="machinery-card__body">
+<<<<<<< HEAD
               <h4 class="machinery-card__title"><?php echo htmlspecialchars($modelo !== '' ? $modelo : '—', ENT_QUOTES, 'UTF-8'); ?></h4>
               <p class="machinery-card__brand"><?php echo htmlspecialchars($marca !== '' ? $marca : '—', ENT_QUOTES, 'UTF-8'); ?></p>
+=======
+              <h4 class="machinery-card__title"><?php echo htmlspecialchars($modelo !== '' ? $modelo : 'Maquinaria sin modelo', ENT_QUOTES, 'UTF-8'); ?></h4>
+              <p class="machinery-card__brand"><?php echo htmlspecialchars($marca !== '' ? $marca : 'Marca no especificada', ENT_QUOTES, 'UTF-8'); ?></p>
+>>>>>>> f130c6424f5de327e97d429efac4d36f3c16fbcf
               <dl class="machinery-details">
                 <div>
                   <dt>Serial de motor</dt>

@@ -26,7 +26,11 @@ $c = new propiedadmaquinaria();
 
   <!-- Favicon
    ================================================== -->
+<<<<<<< HEAD
   <link rel="icon" type="image/png" href="../images/logopal.png">
+=======
+  <link rel="icon" type="image/png" href="../images/logopal.jpg">
+>>>>>>> f130c6424f5de327e97d429efac4d36f3c16fbcf
 
   <!-- CSS
    ================================================== -->
@@ -54,7 +58,11 @@ $c = new propiedadmaquinaria();
   <?php
   include 'header.php';
   ?>
+<<<<<<< HEAD
   <div id="banner-area" class="banner-area" style="background-image:url(../images/banner/banner.png)">
+=======
+  <div id="banner-area" class="banner-area" style="background-image:url(../images/banner/bombero2.jpg)">
+>>>>>>> f130c6424f5de327e97d429efac4d36f3c16fbcf
     <div class="banner-text">
       <div class="container">
         <div class="row">

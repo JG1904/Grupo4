@@ -1,3 +1,7 @@
+<<<<<<< HEAD
+=======
+
+>>>>>>> f130c6424f5de327e97d429efac4d36f3c16fbcf
 <?php
 
 require_once "conexion.php";
@@ -14,6 +18,7 @@ class rol
 
   public function rol()
   {
+<<<<<<< HEAD
     $query = "SELECT * FROM roles";
     $result = pg_query($this->con, $query);
     if ($result && pg_num_rows($result) > 0) {
@@ -22,6 +27,17 @@ class rol
              $data[] = $row;
       }
 
+=======
+    $this->obj->connect();
+      $query = "SELECT * FROM roles";
+      $result = $this->obj->select($query);
+    if ($result->num_rows > 0) {
+      $data = array();
+      while ($row = $this->obj->siguiente($result)) {
+             $data[] = $row;
+      }
+      $this->obj->cerrar();
+>>>>>>> f130c6424f5de327e97d429efac4d36f3c16fbcf
      return $data;
       }else
       {  $alerta1 = "<script>swal('No hay registros encontrados');</script>";

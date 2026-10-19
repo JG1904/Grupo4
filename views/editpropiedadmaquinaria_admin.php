@@ -45,7 +45,11 @@ if (isset($_POST['actualizar'])) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
 
   <!-- Favicon -->
+<<<<<<< HEAD
   <link rel="icon" type="image/png" href="../images/logopal.png">
+=======
+  <link rel="icon" type="image/png" href="../images/logopal.jpg">
+>>>>>>> f130c6424f5de327e97d429efac4d36f3c16fbcf
 
   <!-- CSS -->
   <link rel="stylesheet" href="../plugins/bootstrap/bootstrap.min.css">
@@ -64,7 +68,11 @@ if (isset($_POST['actualizar'])) {
 
   <?php include 'header.php'; ?>
 
+<<<<<<< HEAD
   <div id="banner-area" class="banner-area" style="background-image:url(../images/banner/banner.png)">
+=======
+  <div id="banner-area" class="banner-area" style="background-image:url(../images/banner/bombero2.jpg)">
+>>>>>>> f130c6424f5de327e97d429efac4d36f3c16fbcf
     <div class="banner-text">
       <div class="container">
         <div class="row">
@@ -80,6 +88,7 @@ if (isset($_POST['actualizar'])) {
 
   <section id="main-container" class="main-container pb-4">
     <div class="container">
+<<<<<<< HEAD
     <?php if (isset($_GET['error']) && $_GET['error'] == 'duplicado'): ?>
         <script>
           document.addEventListener("DOMContentLoaded", function() {
@@ -93,6 +102,8 @@ if (isset($_POST['actualizar'])) {
           </button>
         </div>
     <?php endif; ?>
+=======
+>>>>>>> f130c6424f5de327e97d429efac4d36f3c16fbcf
       <div class="row text-center">
         <div class="col-lg-12">
           <h3 class="section-sub-title">Editar información de empresa propietaria de maquinaria</h3>
@@ -105,7 +116,11 @@ if (isset($_POST['actualizar'])) {
           <div class="form-group">
             <label for="propiedad_maquinaria">Nombre de empresa propietaria de maquinaria:</label>
             <input type="text" class="form-control" name="propiedad_maquinaria" id="propiedad_maquinaria" value="<?php echo isset($b['propiedad_maquinaria']) ? htmlspecialchars($b['propiedad_maquinaria']) : ''; ?>">
+<<<<<<< HEAD
             <span class="text-danger"><?php echo $error_nombre; ?></span>
+=======
+            <span class="text-danger"><?php echo $error_propiedad; ?></span>
+>>>>>>> f130c6424f5de327e97d429efac4d36f3c16fbcf
           </div>
           
           <div class="form-group">

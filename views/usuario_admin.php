@@ -14,7 +14,11 @@ $cedula = $_SESSION['user']['cedula'];
      <!-- Basic Page Needs
    ================================================== -->
      <meta charset="utf-8">
+<<<<<<< HEAD
      <title>Listado de usuarios - Ingeniería Grupo 4</title>
+=======
+     <title>Listado de usuarios - CAPUCLA</title>
+>>>>>>> f130c6424f5de327e97d429efac4d36f3c16fbcf
    
      <!-- Mobile Specific Metas
    ================================================== -->
@@ -26,7 +30,11 @@ $cedula = $_SESSION['user']['cedula'];
    
      <!-- Favicon
    ================================================== -->
+<<<<<<< HEAD
      <link rel="icon" type="image/png" href="../images/logopal.png">
+=======
+     <link rel="icon" type="image/png" href="../images/logopal.jpg">
+>>>>>>> f130c6424f5de327e97d429efac4d36f3c16fbcf
    
      <!-- CSS
    ================================================== -->
@@ -53,7 +61,11 @@ $cedula = $_SESSION['user']['cedula'];
 <?php
    include 'header.php';
 ?>
+<<<<<<< HEAD
    <div id="banner-area" class="banner-area" style="background-image:url(../images/banner/banner.png)">
+=======
+   <div id="banner-area" class="banner-area" style="background-image:url(../images/banner/bombero2.jpg)">
+>>>>>>> f130c6424f5de327e97d429efac4d36f3c16fbcf
 <div class="banner-text">
 <div class="container">
     <div class="row">
@@ -117,6 +129,7 @@ $cedula = $_SESSION['user']['cedula'];
         
           <?php 
          
+<<<<<<< HEAD
           $pruebaObj = new usuario();
           $i=1;
           $pruebas = $pruebaObj->usuario(); 
@@ -133,6 +146,24 @@ $cedula = $_SESSION['user']['cedula'];
           echo"<td>";
             if($prueba['cedula']!=$cedula){
             echo"<a href='editusuario_admin.php?editId=". $prueba['cedula'] ."' style='color:green'>";
+=======
+          $deliveryObj = new usuario();
+          $i=1;
+          $deliverys = $deliveryObj->usuario(); 
+          $idadmin=1;
+          foreach ($deliverys as $delivery) {
+            $esadmin=($delivery['rol']==$idadmin);
+        echo"<tr>";
+        echo"<td>". $i++."</td>";
+        echo"<td>". $delivery['cedula']."</td>";
+        echo"<td>". $delivery['clave']."</td>";
+        echo"<td>". $delivery['estado']."</td>";
+        echo"<td>". $delivery['nombre']."</td>";
+
+          echo"<td>";
+            if($delivery['cedula']!=$cedula){
+            echo"<a href='editusuario_admin.php?editId=". $delivery['cedula'] ."' style='color:green'>";
+>>>>>>> f130c6424f5de327e97d429efac4d36f3c16fbcf
             echo"<i class='fas fa-edit' title ='Editar' aria-hidden='true'></i>";echo"</a>";
             }
           echo"</td>";

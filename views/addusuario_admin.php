@@ -50,7 +50,11 @@ if (isset($_POST['update']))
      <!-- Basic Page Needs
    ================================================== -->
      <meta charset="utf-8">
+<<<<<<< HEAD
      <title>Añadir usuario - Ingeniería Grupo 4</title>
+=======
+     <title>Añadir usuario - CAPUCLA</title>
+>>>>>>> f130c6424f5de327e97d429efac4d36f3c16fbcf
    
      <!-- Mobile Specific Metas
    ================================================== -->
@@ -62,7 +66,11 @@ if (isset($_POST['update']))
    
      <!-- Favicon
    ================================================== -->
+<<<<<<< HEAD
      <link rel="icon" type="image/png" href="../images/logopal.png">
+=======
+     <link rel="icon" type="image/png" href="../images/logopal.jpg">
+>>>>>>> f130c6424f5de327e97d429efac4d36f3c16fbcf
    
      <!-- CSS
    ================================================== -->
@@ -90,7 +98,11 @@ if (isset($_POST['update']))
 <?php
    include 'header.php';
 ?>
+<<<<<<< HEAD
    <div id="banner-area" class="banner-area" style="background-image:url(../images/banner/banner.png)">
+=======
+   <div id="banner-area" class="banner-area" style="background-image:url(../images/banner/bombero2.jpg)">
+>>>>>>> f130c6424f5de327e97d429efac4d36f3c16fbcf
 <div class="banner-text">
 <div class="container">
     <div class="row">
@@ -155,7 +167,11 @@ if (isset($_POST['update']))
                          $query = $g ->rol();
                         foreach ($query as $valores) :
  
+<<<<<<< HEAD
                             echo '<option  value="' . $valores['id'] . '">' . $valores["nombre"] . '</option>';
+=======
+                            echo '<option  value="' . $valores['id_rol'] . '">' . $valores["nombre"] . '</option>';
+>>>>>>> f130c6424f5de327e97d429efac4d36f3c16fbcf
                              endforeach;
                      ?>
             </select>
@@ -168,7 +184,11 @@ if (isset($_POST['update']))
                          $query = $f ->estado();
                         foreach ($query as $valores) :
  
+<<<<<<< HEAD
                             echo '<option  value="' . $valores['id'] . '">' . $valores["nombre"] . '</option>';
+=======
+                            echo '<option  value="' . $valores['codigo_estado'] . '">' . $valores["estado"] . '</option>';
+>>>>>>> f130c6424f5de327e97d429efac4d36f3c16fbcf
                              endforeach;
                      ?>
             </select>
