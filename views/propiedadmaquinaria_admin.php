@@ -26,11 +26,7 @@ $c = new propiedadmaquinaria();
 
   <!-- Favicon
    ================================================== -->
-<<<<<<< HEAD
   <link rel="icon" type="image/png" href="../images/logopal.png">
-=======
-  <link rel="icon" type="image/png" href="../images/logopal.jpg">
->>>>>>> f130c6424f5de327e97d429efac4d36f3c16fbcf
 
   <!-- CSS
    ================================================== -->
@@ -46,7 +42,7 @@ $c = new propiedadmaquinaria();
   <!-- Colorbox -->
   <link rel="stylesheet" href="../plugins/colorbox/colorbox.css">
   <!-- Template styles-->
-  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/style.css?v=<?php echo filemtime(dirname(__DIR__) . '/css/style.css'); ?>">
   <script type="text/javascript" src="../js/sorttable.js"></script>
   <script type="text/javascript" src="../js/myinput.js"></script>
   <script type="text/javascript" src="../js/input.js"></script>
@@ -58,11 +54,7 @@ $c = new propiedadmaquinaria();
   <?php
   include 'header.php';
   ?>
-<<<<<<< HEAD
   <div id="banner-area" class="banner-area" style="background-image:url(../images/banner/banner.png)">
-=======
-  <div id="banner-area" class="banner-area" style="background-image:url(../images/banner/bombero2.jpg)">
->>>>>>> f130c6424f5de327e97d429efac4d36f3c16fbcf
     <div class="banner-text">
       <div class="container">
         <div class="row">
@@ -113,7 +105,7 @@ $c = new propiedadmaquinaria();
       <br>
       <input type="text" class="form-control search-input" data-table="customers-list" id="myInput" name="myInput" placeholder="Ingrese el nombre de la empresa propietaria de maquinaria">
       <br>
-      <div class="table-responsive">
+      <div class="table-responsive category-records-table">
       <table class="table table-striped mt32 customers-list" id="myTable">
         <thead>
           <tr>

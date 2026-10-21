@@ -66,6 +66,19 @@ h5 {
 
 /* Global styles
 ================================================== */
+.category-records-table {
+  width: 70%;
+  max-width: 760px;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+@media (max-width: 767px) {
+  .category-records-table {
+    width: 100%;
+  }
+}
+
 html {
   overflow-x: hidden !important;
   width: 100%;

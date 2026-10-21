@@ -34,6 +34,93 @@ class obra_modulos
     return pg_fetch_assoc($result) ?: null;
   }
 
+  public function obtener_versiones_proyeccion($obraId)
+  {
+    if (filter_var($obraId, FILTER_VALIDATE_INT) === false || (int) $obraId < 1) {
+      return false;
+    }
+
+    $original = pg_query_params(
+      $this->con,
+      "INSERT INTO obra_proyeccion_version (obra_id, nombre, es_original)
+       VALUES ($1, 'Original', TRUE)
+       ON CONFLICT (obra_id, nombre) DO NOTHING",
+      array($obraId)
+    );
+    if (!$original) {
+      error_log("No se pudo asegurar la versión original de la obra " . $obraId . ": " . pg_last_error($this->con));
+      return false;
+    }
+
+    $result = pg_query_params(
+      $this->con,
+      "SELECT id, nombre, es_original, fecha_creacion
+       FROM obra_proyeccion_version
+       WHERE obra_id = $1
+       ORDER BY es_original DESC, fecha_creacion, id",
+      array($obraId)
+    );
+    if (!$result) {
+      error_log("No se pudieron consultar las versiones proyectadas de la obra " . $obraId . ": " . pg_last_error($this->con));
+      return false;
+    }
+
+    $versiones = array();
+    while ($version = pg_fetch_assoc($result)) {
+      $versiones[] = $version;
+    }
+    return $versiones;
+  }
+
+  public function crear_version_proyeccion($obraId, $nombre)
+  {
+    $nombre = trim((string) $nombre);
+    $longitudNombre = function_exists('mb_strlen') ? mb_strlen($nombre, 'UTF-8') : strlen($nombre);
+    if (filter_var($obraId, FILTER_VALIDATE_INT) === false || (int) $obraId < 1 ||
+        $nombre === '' || $longitudNombre > 120 || self::normalizarTexto($nombre) === 'original') {
+      return 'invalid';
+    }
+
+    $result = pg_query_params(
+      $this->con,
+      "INSERT INTO obra_proyeccion_version (obra_id, nombre, es_original)
+       VALUES ($1, $2, FALSE)
+       ON CONFLICT DO NOTHING
+       RETURNING id",
+      array($obraId, $nombre)
+    );
+    if (!$result) {
+      error_log("No se pudo crear la versión proyectada de la obra " . $obraId . ": " . pg_last_error($this->con));
+      return 'save';
+    }
+
+    if (pg_num_rows($result) === 0) {
+      return 'version_exists';
+    }
+
+    $versionId = pg_fetch_result($result, 0, 'id');
+    return $versionId === false ? 'save' : $versionId;
+  }
+
+  private function version_proyeccion_pertenece($obraId, $versionId)
+  {
+    if (filter_var($obraId, FILTER_VALIDATE_INT) === false || (int) $obraId < 1 ||
+        filter_var($versionId, FILTER_VALIDATE_INT) === false || (int) $versionId < 1) {
+      return false;
+    }
+
+    $result = pg_query_params(
+      $this->con,
+      "SELECT 1 FROM obra_proyeccion_version WHERE obra_id = $1 AND id = $2",
+      array($obraId, $versionId)
+    );
+    if (!$result) {
+      error_log("No se pudo validar la versión " . $versionId . " de la obra " . $obraId . ": " . pg_last_error($this->con));
+      return false;
+    }
+    return pg_num_rows($result) === 1;
+  }
+
   public function obtener_opciones($tipo)
   {
     $consultas = array(
@@ -298,7 +385,7 @@ class obra_modulos
     return $deduccionId !== '' ? 'deduction_updated' : 'deduction_saved';
   }
 
-  public function obtener_registros($obraId, $modulo)
+  public function obtener_registros($obraId, $modulo, $versionId = null)
   {
     $consultas = array(
       'ingresos' => "SELECT ingresos.id, ingresos.fecha_ingreso, ingresos.tipo_ingresos_id, tipo_ingresos.tipo_ingresos AS tipo, ingresos.monto_bruto, ingresos.tasa_bcv, ingresos.reconversion
@@ -309,18 +396,27 @@ class obra_modulos
                    WHERE gastos.obra_id = $1 ORDER BY gastos.fecha_gasto DESC, gastos.id DESC",
       'materiales' => "SELECT materiales_proyectados.descripcion, materiales_proyectados.cantidad, tipo_unidad.tipo_unidad AS unidad, materiales_proyectados.costo_proyectado
                        FROM materiales_proyectados INNER JOIN tipo_unidad ON materiales_proyectados.tipo_unidad_id = tipo_unidad.id
-                       WHERE materiales_proyectados.obra_id = $1 ORDER BY materiales_proyectados.id DESC",
+                       WHERE materiales_proyectados.obra_id = $1 AND materiales_proyectados.version_id = $2 ORDER BY materiales_proyectados.id DESC",
       'mano_obra' => "SELECT cargo, dias_estimados, costo_dia
-                      FROM mano_obra_proyectados WHERE obra_id = $1 ORDER BY id DESC",
+                      FROM mano_obra_proyectados WHERE obra_id = $1 AND version_id = $2 ORDER BY id DESC",
       'equipos' => "SELECT descripcion, horas_estimadas, tarifa_hora
-                    FROM equipos_proyectados WHERE obra_id = $1 ORDER BY id DESC"
+                    FROM equipos_proyectados WHERE obra_id = $1 AND version_id = $2 ORDER BY id DESC",
+      'admin_proyectado' => "SELECT id, costo_proyectado
+                             FROM admin_proyectado WHERE obra_id = $1 AND version_id = $2 ORDER BY id DESC",
+      'utilidad_proyectado' => "SELECT id, costo_proyectado
+                                FROM utilidad_proyectado WHERE obra_id = $1 AND version_id = $2 ORDER BY id DESC"
     );
 
     if (!isset($consultas[$modulo])) {
       return false;
     }
 
-    $result = pg_query_params($this->con, $consultas[$modulo], array($obraId));
+    $esProyectado = in_array($modulo, array('materiales', 'mano_obra', 'equipos', 'admin_proyectado', 'utilidad_proyectado'), true);
+    if ($esProyectado && !$this->version_proyeccion_pertenece($obraId, $versionId)) {
+      return false;
+    }
+    $parametros = $esProyectado ? array($obraId, $versionId) : array($obraId);
+    $result = pg_query_params($this->con, $consultas[$modulo], $parametros);
     if (!$result) {
       error_log("No se pudieron consultar los registros de " . $modulo . ": " . pg_last_error($this->con));
       return false;
@@ -333,8 +429,9 @@ class obra_modulos
     return $registros;
   }
 
-  public function registrar($obraId, $modulo, $postData)
+  public function registrar($obraId, $modulo, $postData, $versionId = null)
   {
+    $esProyectado = in_array($modulo, array('materiales', 'mano_obra', 'equipos', 'admin_proyectado', 'utilidad_proyectado'), true);
     $configuraciones = array(
       'ingresos' => array(
         'sql' => "INSERT INTO ingresos (obra_id, fecha_ingreso, tipo_ingresos_id, monto_bruto, tasa_bcv, reconversion)
@@ -347,23 +444,34 @@ class obra_modulos
         'campos' => array('tipo_gasto_id', 'fecha_gasto', 'monto_bruto_bs', 'fiscal')
       ),
       'materiales' => array(
-        'sql' => "INSERT INTO materiales_proyectados (obra_id, descripcion, cantidad, tipo_unidad_id, costo_proyectado)
-                  VALUES ($1, $2, $3, $4, $5)",
+        'sql' => "INSERT INTO materiales_proyectados (obra_id, version_id, descripcion, cantidad, tipo_unidad_id, costo_proyectado)
+                  VALUES ($1, $2, $3, $4, $5, $6)",
         'campos' => array('descripcion', 'cantidad', 'tipo_unidad_id', 'costo_proyectado')
       ),
       'mano_obra' => array(
-        'sql' => "INSERT INTO mano_obra_proyectados (obra_id, cargo, dias_estimados, costo_dia)
-                  VALUES ($1, $2, $3, $4)",
+        'sql' => "INSERT INTO mano_obra_proyectados (obra_id, version_id, cargo, dias_estimados, costo_dia)
+                  VALUES ($1, $2, $3, $4, $5)",
         'campos' => array('cargo', 'dias_estimados', 'costo_dia')
       ),
       'equipos' => array(
-        'sql' => "INSERT INTO equipos_proyectados (obra_id, descripcion, horas_estimadas, tarifa_hora)
-                  VALUES ($1, $2, $3, $4)",
+        'sql' => "INSERT INTO equipos_proyectados (obra_id, version_id, descripcion, horas_estimadas, tarifa_hora)
+                  VALUES ($1, $2, $3, $4, $5)",
         'campos' => array('descripcion', 'horas_estimadas', 'tarifa_hora')
+      ),
+      'admin_proyectado' => array(
+        'sql' => "INSERT INTO admin_proyectado (obra_id, version_id, costo_proyectado) VALUES ($1, $2, $3)",
+        'campos' => array('costo_proyectado')
+      ),
+      'utilidad_proyectado' => array(
+        'sql' => "INSERT INTO utilidad_proyectado (obra_id, version_id, costo_proyectado) VALUES ($1, $2, $3)",
+        'campos' => array('costo_proyectado')
       )
     );
 
     if (!isset($configuraciones[$modulo])) {
+      return 'invalid';
+    }
+    if ($esProyectado && !$this->version_proyeccion_pertenece($obraId, $versionId)) {
       return 'invalid';
     }
 
@@ -372,7 +480,9 @@ class obra_modulos
       'gastos' => array('tipo_gasto_id', 'fecha_gasto', 'monto_bruto_bs'),
       'materiales' => array('descripcion', 'cantidad', 'tipo_unidad_id', 'costo_proyectado'),
       'mano_obra' => array('cargo', 'dias_estimados', 'costo_dia'),
-      'equipos' => array('descripcion', 'horas_estimadas', 'tarifa_hora')
+      'equipos' => array('descripcion', 'horas_estimadas', 'tarifa_hora'),
+      'admin_proyectado' => array('costo_proyectado'),
+      'utilidad_proyectado' => array('costo_proyectado')
     );
 
     foreach ($camposObligatorios[$modulo] as $campo) {
@@ -399,6 +509,9 @@ class obra_modulos
     }
 
     $valores = array((string) $obraId);
+    if ($esProyectado) {
+      $valores[] = (string) $versionId;
+    }
     foreach ($configuraciones[$modulo]['campos'] as $campo) {
       $valor = self::postString($postData, $campo);
 
@@ -456,6 +569,117 @@ class obra_modulos
     }
 
     return 'ok';
+  }
+
+  public function registrar_lote($obraId, $modulo, $registros, $versionId)
+  {
+    if (!in_array($modulo, array('materiales', 'mano_obra', 'equipos', 'admin_proyectado', 'utilidad_proyectado'), true) ||
+        !is_array($registros) || count($registros) < 1 || count($registros) > 250 ||
+        !$this->version_proyeccion_pertenece($obraId, $versionId)) {
+      return 'invalid';
+    }
+
+    if (!pg_query($this->con, 'BEGIN')) {
+      error_log("No se pudo iniciar la importación de " . $modulo . ": " . pg_last_error($this->con));
+      return 'save';
+    }
+
+    foreach ($registros as $registro) {
+      if (!is_array($registro)) {
+        pg_query($this->con, 'ROLLBACK');
+        return 'invalid';
+      }
+
+      if ($modulo === 'materiales') {
+        $unidadId = $this->obtener_id_unidad_importada(self::unidad_documento(self::postString($registro, 'unidad_texto')));
+        if ($unidadId === false) {
+          pg_query($this->con, 'ROLLBACK');
+          return 'save';
+        }
+        $registro['tipo_unidad_id'] = $unidadId;
+      }
+
+      $resultado = $this->registrar($obraId, $modulo, $registro, $versionId);
+      if ($resultado !== 'ok') {
+        if (!pg_query($this->con, 'ROLLBACK')) {
+          error_log("No se pudo revertir la importación de " . $modulo . ": " . pg_last_error($this->con));
+        }
+        return $resultado;
+      }
+    }
+
+    if (!pg_query($this->con, 'COMMIT')) {
+      error_log("No se pudo confirmar la importación de " . $modulo . ": " . pg_last_error($this->con));
+      pg_query($this->con, 'ROLLBACK');
+      return 'save';
+    }
+
+    return 'ok';
+  }
+
+  public static function unidad_documento($unidad)
+  {
+    $unidad = self::normalizarTexto(trim((string) $unidad));
+    $equivalencias = array(
+      'kgs' => array('kg', 'kgs', 'kilogramo', 'kilogramos'),
+      'kgf' => array('kgf', 'kilogramo fuerza'),
+      'lts' => array('lt', 'lts', 'litro', 'litros'),
+      'ton' => array('ton', 'tons', 'tonelada', 'toneladas'),
+      'und' => array('und', 'unidad', 'unidades'),
+      'pza' => array('pza', 'pieza', 'piezas'),
+      'rollo' => array('rollo', 'rollos'),
+      'kms' => array('km', 'kms', 'kilometro', 'kilometros'),
+      'm3' => array('m3', 'metro cubico', 'metros cubicos'),
+      'm3xkm' => array('m3xkm', 'm3 x km'),
+      'metros' => array('ml', 'metro lineal', 'metros lineales', 'metro', 'metros'),
+      'galon' => array('gl', 'galon', 'galones'),
+      'juego' => array('juego', 'juegos')
+    );
+
+    foreach ($equivalencias as $nombre => $alias) {
+      if (in_array($unidad, $alias, true)) {
+        if ($nombre === 'm3xkm') {
+          return 'M3xKm';
+        }
+        return $nombre === 'kgs' ? 'Kgs' : ucfirst($nombre);
+      }
+    }
+
+    return false;
+  }
+
+  private function obtener_id_unidad_importada($nombreUnidad)
+  {
+    if (!is_string($nombreUnidad) || $nombreUnidad === '') {
+      return false;
+    }
+
+    $result = pg_query_params(
+      $this->con,
+      "SELECT id FROM tipo_unidad WHERE LOWER(tipo_unidad) = LOWER($1) ORDER BY id LIMIT 1",
+      array($nombreUnidad)
+    );
+    if (!$result) {
+      error_log("No se pudo consultar la unidad importada " . $nombreUnidad . ": " . pg_last_error($this->con));
+      return false;
+    }
+    $unidad = pg_fetch_assoc($result);
+    if ($unidad) {
+      return $unidad['id'];
+    }
+
+    $result = pg_query_params(
+      $this->con,
+      "INSERT INTO tipo_unidad (tipo_unidad) VALUES ($1) RETURNING id",
+      array($nombreUnidad)
+    );
+    if (!$result) {
+      error_log("No se pudo registrar la unidad importada " . $nombreUnidad . ": " . pg_last_error($this->con));
+      return false;
+    }
+
+    $unidad = pg_fetch_assoc($result);
+    return $unidad ? $unidad['id'] : false;
   }
 
   public function obtener_gasto($obraId, $gastoId)

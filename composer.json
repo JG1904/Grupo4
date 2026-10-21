@@ -5,6 +5,7 @@
         "smalot/pdfparser": "^2.9",
         "jossmp/pdftotext": "^1.1",
         "pltrm/phpword": "^0.18.1",
-        "mnvx/unoconv": "^1.0"
+        "mnvx/unoconv": "^1.0",
+        "phpoffice/phpspreadsheet": "^5.10"
     }
 }

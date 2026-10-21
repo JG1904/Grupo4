@@ -1,6 +1,7 @@
 <?php
 include "../bd/sesion.php";
 include "../bd/obra_modulos.php";
+include_once "../bd/obra_documentos.php";
 
 $session = new sesion();
 $session->sesion();
@@ -35,16 +36,31 @@ $modulos = array(
     'title' => 'Equipos proyectados',
     'description' => 'Registrar los equipos y costos previstos para la obra.',
     'columns' => array('descripcion' => 'Equipo', 'horas_estimadas' => 'Horas estimadas', 'tarifa_hora' => 'Tarifa por hora')
+  ),
+  'admin_proyectado' => array(
+    'title' => 'Gastos administrativos proyectados',
+    'description' => 'Registrar y consultar los montos proyectados para gastos administrativos.',
+    'columns' => array('costo_proyectado' => 'Costo proyectado (Bs.)')
+  ),
+  'utilidad_proyectado' => array(
+    'title' => 'Utilidades proyectadas',
+    'description' => 'Registrar y consultar los montos proyectados de utilidad.',
+    'columns' => array('costo_proyectado' => 'Costo proyectado (Bs.)')
   )
 );
+$modulosProyectados = array('materiales', 'mano_obra', 'equipos', 'admin_proyectado', 'utilidad_proyectado');
+$esModuloProyectado = in_array($moduloId, $modulosProyectados, true);
 $mensajes = array(
   'success' => 'Registro guardado correctamente.',
+  'imported' => 'La importación se guardó correctamente.',
   'updated' => 'Gasto actualizado correctamente.',
   'income_updated' => 'Ingreso actualizado correctamente.',
   'deduction_saved' => 'Deducción registrada correctamente.',
   'deduction_updated' => 'Deducción actualizada correctamente.',
   'required' => 'Completa todos los campos obligatorios.',
   'invalid' => 'Revisa los datos ingresados y sus formatos.',
+  'version_exists' => 'Ya existe un addendum con ese nombre en esta obra.',
+  'version_invalid' => 'Selecciona una versión válida de la proyección.',
   'save' => 'No se pudo guardar el registro. Verifica los datos e inténtalo nuevamente.',
   'rate_unavailable' => 'No se encontró la tasa oficial BCV para esa fecha o no fue posible consultarla. Intenta nuevamente.',
   'not_found' => 'No se encontró el registro solicitado dentro de esta obra.'
@@ -52,17 +68,123 @@ $mensajes = array(
 $obra = $modulosObra->obtener_obra($obraId);
 $messageCode = isset($_GET['msg']) && is_string($_GET['msg']) ? $_GET['msg'] : '';
 $mensaje = $mensajes[$messageCode] ?? '';
-$messageType = in_array($messageCode, array('success', 'updated', 'income_updated', 'deduction_saved', 'deduction_updated'), true) ? 'success' : 'danger';
+$messageType = in_array($messageCode, array('success', 'imported', 'updated', 'income_updated', 'deduction_saved', 'deduction_updated'), true) ? 'success' : 'danger';
 $opciones = array();
 $registros = array();
 $queryError = false;
+$versionesProyeccion = array();
+$versionProyeccionId = '';
+$versionProyeccionNombre = '';
 $editingGastoId = isset($_GET['editarGasto']) && is_string($_GET['editarGasto']) ? trim($_GET['editarGasto']) : '';
 $editingIngresoId = isset($_GET['editarIngreso']) && is_string($_GET['editarIngreso']) ? trim($_GET['editarIngreso']) : '';
 $editingDeduccionId = isset($_GET['editarDeduccion']) && is_string($_GET['editarDeduccion']) ? trim($_GET['editarDeduccion']) : '';
+$importPreview = array();
+$importMessages = array(
+  'preview_ready' => 'Revisa los datos extraídos y confirma la importación.'
+);
+$importMessage = '';
+$importMessageType = 'info';
+
+if (isset($modulos[$moduloId]) && $obra !== null && $esModuloProyectado) {
+  $versionesProyeccion = $modulosObra->obtener_versiones_proyeccion($obraId);
+  if ($versionesProyeccion === false) {
+    $queryError = true;
+  } else {
+    $versionSolicitada = '';
+    if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' &&
+        isset($_POST['version_proyeccion_id']) && is_string($_POST['version_proyeccion_id'])) {
+      $versionSolicitada = trim($_POST['version_proyeccion_id']);
+    } elseif (isset($_GET['versionId']) && is_string($_GET['versionId'])) {
+      $versionSolicitada = trim($_GET['versionId']);
+    }
+
+    foreach ($versionesProyeccion as $version) {
+      if (($versionSolicitada !== '' && (string) $version['id'] === $versionSolicitada) ||
+          ($versionSolicitada === '' && $version['es_original'] === 't')) {
+        $versionProyeccionId = (string) $version['id'];
+        $versionProyeccionNombre = $version['nombre'];
+        break;
+      }
+    }
+    if ($versionProyeccionId === '') {
+      $queryError = true;
+      $mensaje = $mensajes['version_invalid'];
+    }
+  }
+}
 
 if (isset($modulos[$moduloId]) && $obra !== null) {
-  if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['registrar'])) {
-    $resultadoRegistro = $modulosObra->registrar($obraId, $moduloId, $_POST);
+  if ($esModuloProyectado && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' &&
+      isset($_POST['crear_addendum']) && !$queryError) {
+    $resultadoVersion = $modulosObra->crear_version_proyeccion(
+      $obraId,
+      isset($_POST['nombre_addendum']) && is_string($_POST['nombre_addendum']) ? $_POST['nombre_addendum'] : ''
+    );
+    if (ctype_digit((string) $resultadoVersion)) {
+      header("Location: obra_modulo_admin.php?obraId=" . rawurlencode($obraId) . "&modulo=" . rawurlencode($moduloId) . "&versionId=" . rawurlencode((string) $resultadoVersion));
+      exit();
+    }
+    $mensaje = $mensajes[$resultadoVersion] ?? $mensajes['save'];
+    $messageType = 'danger';
+  } elseif (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['previsualizar_importacion']) && !$queryError) {
+    try {
+      $importPreview = obra_documentos::leer($moduloId, $_FILES['documento'] ?? array());
+      if ($moduloId === 'materiales') {
+        foreach ($importPreview as &$filaImportada) {
+          $filaImportada['unidad_nombre'] = obra_modulos::unidad_documento($filaImportada['unidad_texto'] ?? '');
+          if ($filaImportada['unidad_nombre'] === false) {
+            throw new RuntimeException('No se reconoce la unidad "' . ($filaImportada['unidad_texto'] ?? '') . '" en el PDF. Revisa el documento y vuelve a intentarlo.');
+          }
+        }
+        unset($filaImportada);
+      }
+      $importMessage = $importMessages['preview_ready'];
+    } catch (RuntimeException $exception) {
+      $importPreview = array();
+      $importMessage = $exception->getMessage();
+      $importMessageType = 'danger';
+    }
+  } elseif (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['confirmar_importacion']) && !$queryError) {
+    $filasEnviadas = isset($_POST['import_rows']) && is_array($_POST['import_rows']) ? $_POST['import_rows'] : array();
+    $filasValidas = true;
+    $camposImportables = array(
+      'materiales' => array('descripcion', 'cantidad', 'unidad_texto', 'costo_proyectado'),
+      'mano_obra' => array('cargo', 'dias_estimados', 'costo_dia'),
+      'equipos' => array('descripcion', 'horas_estimadas', 'tarifa_hora'),
+      'admin_proyectado' => array('costo_proyectado'),
+      'utilidad_proyectado' => array('costo_proyectado')
+    );
+    if (isset($camposImportables[$moduloId])) {
+      foreach ($filasEnviadas as $filaEnviada) {
+        if (!is_array($filaEnviada)) {
+          $filasValidas = false;
+          break;
+        }
+        if (!isset($filaEnviada['incluir']) || $filaEnviada['incluir'] !== '1') {
+          continue;
+        }
+        $filaImportada = array();
+        foreach ($camposImportables[$moduloId] as $campoImportable) {
+          $filaImportada[$campoImportable] = isset($filaEnviada[$campoImportable]) && is_string($filaEnviada[$campoImportable])
+            ? trim($filaEnviada[$campoImportable])
+            : '';
+        }
+        $importPreview[] = $filaImportada;
+      }
+    }
+    $resultadoImportacion = $filasValidas
+      ? $modulosObra->registrar_lote($obraId, $moduloId, $importPreview, $versionProyeccionId)
+      : 'invalid';
+    if ($resultadoImportacion === 'ok') {
+      header("Location: obra_modulo_admin.php?obraId=" . rawurlencode($obraId) . "&modulo=" . rawurlencode($moduloId) . "&versionId=" . rawurlencode($versionProyeccionId) . "&msg=imported");
+      exit();
+    }
+    $importMessage = $mensajes[$resultadoImportacion] ?? $mensajes['save'];
+    $importMessageType = 'danger';
+  } elseif (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['registrar'])) {
+    $resultadoRegistro = in_array($moduloId, array('ingresos', 'gastos'), true)
+      ? $modulosObra->registrar($obraId, $moduloId, $_POST)
+      : 'invalid';
     if ($resultadoRegistro === 'ok') {
       header("Location: obra_modulo_admin.php?obraId=" . rawurlencode($obraId) . "&modulo=" . rawurlencode($moduloId) . "&msg=success");
       exit();
@@ -132,7 +254,11 @@ if (isset($modulos[$moduloId]) && $obra !== null) {
     $opciones['unidades'] = $modulosObra->obtener_opciones('tipo_unidad');
   }
 
-  $registros = $modulosObra->obtener_registros($obraId, $moduloId);
+  $registros = $modulosObra->obtener_registros(
+    $obraId,
+    $moduloId,
+    $esModuloProyectado ? $versionProyeccionId : null
+  );
   $deduccionesIngresos = $moduloId === 'ingresos'
     ? $modulosObra->obtener_deducciones_ingreso($obraId)
     : array();
@@ -188,6 +314,33 @@ $escape = function ($value) {
 $importe = function ($value) {
   return $value === null || $value === '' ? '—' : number_format((float) $value, 2, ',', '.');
 };
+$decimalCompacto = function ($value) {
+  $formateado = number_format((float) $value, 4, ',', '.');
+  $separador = strrpos($formateado, ',');
+  if ($separador !== false) {
+    $formateado = rtrim(rtrim($formateado, '0'), ',');
+  }
+  return $formateado;
+};
+$decimalEntrada = function ($value) {
+  $formateado = rtrim(rtrim(number_format((float) $value, 4, '.', ''), '0'), '.');
+  return str_replace('.', ',', $formateado);
+};
+$camposTotalizables = array(
+  'materiales' => array('cantidad', 'costo_proyectado'),
+  'mano_obra' => array('dias_estimados', 'costo_dia'),
+  'equipos' => array('horas_estimadas', 'tarifa_hora'),
+  'admin_proyectado' => array('costo_proyectado'),
+  'utilidad_proyectado' => array('costo_proyectado')
+);
+$totalesProyectados = array();
+if ($esModuloProyectado) {
+  foreach ($camposTotalizables[$moduloId] as $campoTotal) {
+    $totalesProyectados[$campoTotal] = array_sum(array_map(function ($registro) use ($campoTotal) {
+      return (float) ($registro[$campoTotal] ?? 0);
+    }, $registros));
+  }
+}
 ?>
 
 <!DOCTYPE html>
@@ -208,8 +361,12 @@ $importe = function ($value) {
   <style>
     .obra-module-toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0; }
     .obra-module-form { max-width: 760px; margin-bottom: 36px; padding: 24px; background: #f7f9fb; border-radius: 10px; }
+    .obra-projection-version-form { max-width: 480px; margin-bottom: 20px; }
+    .obra-projection-version-form .form-group { margin-bottom: 12px; }
     .obra-module-table { overflow-x: auto; }
     .obra-module-table table { min-width: 720px; }
+    .obra-module-table.projected-summary-table { max-width: 420px; }
+    .obra-module-table.projected-summary-table table { min-width: 0; width: 100%; }
   </style>
 </head>
 <body>
@@ -239,7 +396,7 @@ $importe = function ($value) {
         <p><?php echo $escape($modulo['description']); ?></p>
 
         <div class="obra-module-toolbar">
-          <a href="obra_menu_admin.php?obraId=<?php echo rawurlencode($obraId); ?>" class="btn btn-secondary"><i class="fas fa-arrow-left" aria-hidden="true"></i> Menú de la obra</a>
+          <a href="obra_menu_admin.php?obraId=<?php echo rawurlencode($obraId); ?><?php echo $esModuloProyectado ? '&versionId=' . rawurlencode($versionProyeccionId) : ''; ?>" class="btn btn-secondary"><i class="fas fa-arrow-left" aria-hidden="true"></i> Menú de la obra</a>
           <a href="obra_admin.php" class="btn btn-outline-secondary">Listado de obras</a>
         </div>
 
@@ -249,7 +406,107 @@ $importe = function ($value) {
         <?php if ($queryError) { ?>
           <div class="alert alert-danger" role="alert">No se pudieron cargar los datos de esta sección. Intenta nuevamente.</div>
         <?php } ?>
+        <?php if ($esModuloProyectado && !$queryError) { ?>
+          <section class="obra-module-form" aria-labelledby="version-proyeccion-titulo">
+            <h4 id="version-proyeccion-titulo">Versión de los proyectados</h4>
+            <p class="text-muted">Versión activa: <strong><?php echo $escape($versionProyeccionNombre); ?></strong>. Consulta e importa registros sin mezclar los totales de otras versiones.</p>
+            <form class="obra-projection-version-form" method="GET" action="obra_modulo_admin.php">
+              <input type="hidden" name="obraId" value="<?php echo $escape($obraId); ?>">
+              <input type="hidden" name="modulo" value="<?php echo $escape($moduloId); ?>">
+              <div class="form-group">
+                <label for="version_proyeccion_id">Versión:</label>
+                <select class="form-control" id="version_proyeccion_id" name="versionId" required>
+                  <?php foreach ($versionesProyeccion as $version) { ?>
+                    <option value="<?php echo $escape($version['id']); ?>" <?php echo (string) $version['id'] === $versionProyeccionId ? 'selected' : ''; ?>>
+                      <?php echo $escape($version['nombre']); ?>
+                    </option>
+                  <?php } ?>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-outline-primary">Ver versión</button>
+            </form>
+            <form class="obra-projection-version-form" method="POST" action="obra_modulo_admin.php?obraId=<?php echo rawurlencode($obraId); ?>&modulo=<?php echo rawurlencode($moduloId); ?>">
+              <input type="hidden" name="version_proyeccion_id" value="<?php echo $escape($versionProyeccionId); ?>">
+              <div class="form-group">
+                <label for="nombre_addendum">Crear addendum:</label>
+                <input class="form-control" type="text" id="nombre_addendum" name="nombre_addendum" maxlength="120" placeholder="Ej. Addendum 1" required>
+              </div>
+              <button type="submit" name="crear_addendum" class="btn btn-primary">Crear y seleccionar addendum</button>
+            </form>
+          </section>
+        <?php } ?>
+        <?php if ($importMessage !== '') { ?>
+          <div class="alert alert-<?php echo $escape($importMessageType); ?>" role="status"><?php echo $escape($importMessage); ?></div>
+        <?php } ?>
 
+        <?php if (in_array($moduloId, array('materiales', 'equipos', 'mano_obra', 'admin_proyectado', 'utilidad_proyectado'), true)) { ?>
+          <section class="obra-module-form" aria-labelledby="importar-documento-titulo">
+            <h4 id="importar-documento-titulo">Importar desde documento</h4>
+            <p class="text-muted">
+              <?php if (in_array($moduloId, array('admin_proyectado', 'utilidad_proyectado'), true)) { ?>
+                Selecciona el resumen de presupuesto en Excel. Se extraerá el monto de esta sección.
+              <?php } else { ?>
+                Selecciona el PDF de <?php echo $escape($modulo['title']); ?>. Podrás revisar y corregir los datos antes de guardarlos.
+              <?php } ?>
+            </p>
+            <form method="POST" enctype="multipart/form-data" action="obra_modulo_admin.php?obraId=<?php echo rawurlencode($obraId); ?>&modulo=<?php echo rawurlencode($moduloId); ?>">
+              <input type="hidden" name="version_proyeccion_id" value="<?php echo $escape($versionProyeccionId); ?>">
+              <div class="form-group">
+                <label for="documento">Documento (máximo 10 MB):</label>
+                <input class="form-control" type="file" id="documento" name="documento" accept="<?php echo in_array($moduloId, array('admin_proyectado', 'utilidad_proyectado'), true) ? '.xls,.xlsx' : '.pdf'; ?>" required>
+              </div>
+              <button type="submit" name="previsualizar_importacion" class="btn btn-outline-primary">Leer y revisar</button>
+            </form>
+
+            <?php if (count($importPreview) > 0) {
+              $camposVistaPrevia = array(
+                'materiales' => array('descripcion' => 'Material', 'cantidad' => 'Cantidad', 'unidad_texto' => 'Unidad', 'costo_proyectado' => 'Costo proyectado'),
+                'mano_obra' => array('cargo' => 'Cargo', 'dias_estimados' => 'Días estimados (salario día del PDF)', 'costo_dia' => 'Costo por día (costo total directo del PDF)'),
+                'equipos' => array('descripcion' => 'Equipo', 'horas_estimadas' => 'Horas estimadas (días del PDF)', 'tarifa_hora' => 'Tarifa por hora (costo directo del PDF)'),
+                'admin_proyectado' => array('costo_proyectado' => 'Monto proyectado (Bs.)'),
+                'utilidad_proyectado' => array('costo_proyectado' => 'Monto proyectado (Bs.)')
+              );
+            ?>
+              <h5 class="mt-4">Vista previa: <?php echo count($importPreview); ?> registro(s)</h5>
+              <form method="POST" action="obra_modulo_admin.php?obraId=<?php echo rawurlencode($obraId); ?>&modulo=<?php echo rawurlencode($moduloId); ?>">
+                <input type="hidden" name="version_proyeccion_id" value="<?php echo $escape($versionProyeccionId); ?>">
+                <div class="obra-module-table">
+                  <table class="table table-bordered table-striped">
+                    <thead>
+                      <tr><th>Importar</th><?php foreach ($camposVistaPrevia[$moduloId] as $campo => $etiqueta) { ?><th><?php echo $escape($etiqueta); ?></th><?php } ?></tr>
+                    </thead>
+                    <tbody>
+                      <?php foreach ($importPreview as $indice => $filaImportada) { ?>
+                        <tr>
+                          <td><input type="checkbox" name="import_rows[<?php echo (int) $indice; ?>][incluir]" value="1" checked aria-label="Importar este registro"></td>
+                          <?php foreach ($camposVistaPrevia[$moduloId] as $campo => $etiqueta) { ?>
+                            <td>
+                              <?php if ($campo === 'unidad_texto') { ?>
+                                <input type="hidden" name="import_rows[<?php echo (int) $indice; ?>][unidad_texto]" value="<?php echo $escape($filaImportada['unidad_texto'] ?? ''); ?>">
+                                <?php echo $escape($filaImportada['unidad_nombre'] ?? ''); ?>
+                              <?php } else { ?>
+                                <?php
+                                  $valorImportado = $filaImportada[$campo] ?? '';
+                                  if (in_array($campo, array('cantidad', 'dias_estimados', 'horas_estimadas'), true) && is_numeric($valorImportado)) {
+                                    $valorImportado = $decimalEntrada($valorImportado);
+                                  }
+                                ?>
+                                <input class="form-control" type="text" name="import_rows[<?php echo (int) $indice; ?>][<?php echo $escape($campo); ?>]" value="<?php echo $escape($valorImportado); ?>" required>
+                              <?php } ?>
+                            </td>
+                          <?php } ?>
+                        </tr>
+                      <?php } ?>
+                    </tbody>
+                  </table>
+                </div>
+                <button type="submit" name="confirmar_importacion" class="btn btn-primary">Confirmar e importar</button>
+              </form>
+            <?php } ?>
+          </section>
+        <?php } ?>
+
+        <?php if (in_array($moduloId, array('ingresos', 'gastos'), true)) { ?>
         <h4><?php echo $editingGastoId !== '' ? 'Editar gasto' : ($editingIngresoId !== '' ? 'Editar ingreso' : 'Registrar información'); ?></h4>
         <form class="obra-module-form" method="POST" action="obra_modulo_admin.php?obraId=<?php echo rawurlencode($obraId); ?>&modulo=<?php echo rawurlencode($moduloId); ?><?php echo $editingGastoId !== '' ? '&editarGasto=' . rawurlencode($editingGastoId) : ($editingIngresoId !== '' ? '&editarIngreso=' . rawurlencode($editingIngresoId) : ''); ?>">
           <?php if ($moduloId === 'ingresos') { ?>
@@ -306,54 +563,6 @@ $importe = function ($value) {
               <input class="form-check-input" type="checkbox" id="fiscal" name="fiscal" value="1" <?php echo (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' ? isset($_POST['fiscal']) : (isset($gastoEditar['fiscal']) && $gastoEditar['fiscal'] === 't')) ? 'checked' : ''; ?>>
               <label class="form-check-label" for="fiscal">Gasto fiscal</label>
             </div>
-          <?php } elseif ($moduloId === 'materiales') { ?>
-            <div class="form-group">
-              <label for="descripcion">Descripción del material:</label>
-              <input class="form-control" type="text" id="descripcion" name="descripcion" value="<?php echo $escape($_POST['descripcion'] ?? ''); ?>" required>
-            </div>
-            <div class="form-group">
-              <label for="cantidad">Cantidad:</label>
-              <input class="form-control" type="text" inputmode="decimal" id="cantidad" name="cantidad" maxlength="13" pattern="[0-9]+([,][0-9]{1,4})?" value="<?php echo $escape($_POST['cantidad'] ?? ''); ?>" required>
-            </div>
-            <div class="form-group">
-              <label for="tipo_unidad_id">Unidad:</label>
-              <select class="form-control" id="tipo_unidad_id" name="tipo_unidad_id" required>
-                <option value="" disabled selected>Seleccione</option>
-                <?php foreach (is_array($opciones['unidades'] ?? null) ? $opciones['unidades'] : array() as $option) { ?>
-                  <option value="<?php echo $escape($option['id']); ?>" <?php echo (string) ($_POST['tipo_unidad_id'] ?? '') === (string) $option['id'] ? 'selected' : ''; ?>><?php echo $escape($option['nombre']); ?></option>
-                <?php } ?>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="costo_proyectado">Costo proyectado:</label>
-              <input class="form-control" type="text" inputmode="decimal" id="costo_proyectado" name="costo_proyectado" maxlength="16" pattern="[0-9]+([,][0-9]{1,2})?" value="<?php echo $escape($_POST['costo_proyectado'] ?? ''); ?>" required>
-            </div>
-          <?php } elseif ($moduloId === 'mano_obra') { ?>
-            <div class="form-group">
-              <label for="cargo">Cargo:</label>
-              <input class="form-control" type="text" id="cargo" name="cargo" maxlength="100" value="<?php echo $escape($_POST['cargo'] ?? ''); ?>" required>
-            </div>
-            <div class="form-group">
-              <label for="dias_estimados">Días estimados:</label>
-              <input class="form-control" type="text" inputmode="decimal" id="dias_estimados" name="dias_estimados" maxlength="9" pattern="[0-9]+([,][0-9]{1,2})?" value="<?php echo $escape($_POST['dias_estimados'] ?? ''); ?>" required>
-            </div>
-            <div class="form-group">
-              <label for="costo_dia">Costo por día:</label>
-              <input class="form-control" type="text" inputmode="decimal" id="costo_dia" name="costo_dia" maxlength="16" pattern="[0-9]+([,][0-9]{1,2})?" value="<?php echo $escape($_POST['costo_dia'] ?? ''); ?>" required>
-            </div>
-          <?php } elseif ($moduloId === 'equipos') { ?>
-            <div class="form-group">
-              <label for="descripcion">Descripción del equipo:</label>
-              <input class="form-control" type="text" id="descripcion" name="descripcion" value="<?php echo $escape($_POST['descripcion'] ?? ''); ?>" required>
-            </div>
-            <div class="form-group">
-              <label for="horas_estimadas">Horas estimadas:</label>
-              <input class="form-control" type="text" inputmode="decimal" id="horas_estimadas" name="horas_estimadas" maxlength="11" pattern="[0-9]+([,][0-9]{1,2})?" value="<?php echo $escape($_POST['horas_estimadas'] ?? ''); ?>" required>
-            </div>
-            <div class="form-group">
-              <label for="tarifa_hora">Tarifa por hora:</label>
-              <input class="form-control" type="text" inputmode="decimal" id="tarifa_hora" name="tarifa_hora" maxlength="16" pattern="[0-9]+([,][0-9]{1,2})?" value="<?php echo $escape($_POST['tarifa_hora'] ?? ''); ?>" required>
-            </div>
           <?php } ?>
           <?php if ($editingGastoId !== '') { ?>
             <input type="hidden" name="gasto_id" value="<?php echo $escape($editingGastoId); ?>">
@@ -367,23 +576,38 @@ $importe = function ($value) {
             <button type="submit" name="registrar" class="btn btn-primary">Registrar</button>
           <?php } ?>
         </form>
+        <?php } ?>
 
-        <h4>Registros de <?php echo $escape($modulo['title']); ?></h4>
+        <h4>Registros de <?php echo $escape($modulo['title']); ?><?php echo $esModuloProyectado ? ' - ' . $escape($versionProyeccionNombre) : ''; ?></h4>
         <?php if (!$queryError && count($registros) === 0) { ?>
           <p class="text-muted">Todavía no hay información registrada en esta sección.</p>
         <?php } elseif (!$queryError) { ?>
-          <div class="obra-module-table">
-            <table class="table table-bordered table-striped">
+          <div class="obra-module-table<?php echo in_array($moduloId, array('admin_proyectado', 'utilidad_proyectado'), true) ? ' projected-summary-table' : ''; ?>">
+            <table class="table table-bordered table-striped" <?php echo $esModuloProyectado ? 'id="tabla-proyectados"' : ''; ?>>
               <thead>
-                <tr><?php foreach ($modulo['columns'] as $label) { ?><th><?php echo $escape($label); ?></th><?php } ?><?php if (!empty($modulo['editable'])) { ?><th>Acciones</th><?php } ?></tr>
+                <tr>
+                  <?php foreach ($modulo['columns'] as $indiceColumna => $label) { ?>
+                    <th>
+                      <?php if ($esModuloProyectado) { ?>
+                        <button type="button" class="btn btn-link p-0 projected-sort" data-column="<?php echo (int) array_search($indiceColumna, array_keys($modulo['columns']), true); ?>" data-numeric="<?php echo isset($totalesProyectados[$indiceColumna]) ? 'true' : 'false'; ?>" aria-sort="none"><?php echo $escape($label); ?> <span aria-hidden="true">↕</span></button>
+                      <?php } else { ?>
+                        <?php echo $escape($label); ?>
+                      <?php } ?>
+                    </th>
+                  <?php } ?>
+                  <?php if (!empty($modulo['editable'])) { ?><th>Acciones</th><?php } ?>
+                </tr>
               </thead>
               <tbody>
                 <?php foreach ($registros as $registro) { ?>
                   <tr>
                     <?php foreach ($modulo['columns'] as $field => $label) {
                       $valor = $registro[$field] ?? null;
+                      $valorOrden = $valor === null ? '' : (string) $valor;
                       if ($field === 'fiscal') {
                         $valor = $valor === null ? '—' : ($valor === 't' ? 'Sí' : 'No');
+                      } elseif ($moduloId === 'materiales' && $field === 'cantidad' && $valor !== null && $valor !== '') {
+                        $valor = $decimalCompacto($valor);
                       } elseif ($field === 'monto_bruto_dolares' && $valor !== null && $valor !== '') {
                         $valor = rtrim(rtrim(number_format((float) $valor, 8, ',', '.'), '0'), ',');
                         $separadorDecimal = strrpos($valor, ',');
@@ -408,7 +632,7 @@ $importe = function ($value) {
                         $valor = date('d/m/Y', strtotime($valor));
                       }
                     ?>
-                      <td><?php echo $escape($valor === null || $valor === '' ? '—' : $valor); ?></td>
+                      <td<?php echo $esModuloProyectado ? ' data-sort-value="' . $escape($valorOrden) . '"' : ''; ?>><?php echo $escape($valor === null || $valor === '' ? '—' : $valor); ?></td>
                     <?php } ?>
                     <?php if (!empty($modulo['editable'])) { ?>
                       <td><a href="obra_modulo_admin.php?obraId=<?php echo rawurlencode($obraId); ?>&modulo=<?php echo rawurlencode($moduloId); ?>&<?php echo $moduloId === 'ingresos' ? 'editarIngreso=' : 'editarGasto='; ?><?php echo rawurlencode($registro['id']); ?>" style="color: green" aria-label="Editar <?php echo $moduloId === 'ingresos' ? 'ingreso' : 'gasto'; ?>" title="Editar <?php echo $moduloId === 'ingresos' ? 'ingreso' : 'gasto'; ?>"><i class="fas fa-edit" aria-hidden="true"></i></a></td>
@@ -416,6 +640,29 @@ $importe = function ($value) {
                   </tr>
                 <?php } ?>
               </tbody>
+              <?php if ($esModuloProyectado) { ?>
+                <tfoot>
+                  <tr>
+                    <?php if (count($modulo['columns']) === 1) {
+                      $campoTotalUnico = array_key_first($modulo['columns']);
+                    ?>
+                      <th>Total proyectado: <?php echo $escape($importe($totalesProyectados[$campoTotalUnico] ?? 0)); ?> Bs.</th>
+                    <?php } else { ?>
+                    <?php foreach ($modulo['columns'] as $campo => $etiqueta) { ?>
+                      <th>
+                        <?php if ($campo === 'descripcion' || $campo === 'cargo') { ?>
+                          Totales
+                        <?php } elseif (isset($totalesProyectados[$campo])) { ?>
+                          <?php echo $escape($campo === 'cantidad' || $campo === 'dias_estimados' || $campo === 'horas_estimadas'
+                            ? $decimalCompacto($totalesProyectados[$campo])
+                            : $importe($totalesProyectados[$campo]) . ' Bs.'); ?>
+                        <?php } ?>
+                      </th>
+                    <?php } ?>
+                    <?php } ?>
+                  </tr>
+                </tfoot>
+              <?php } ?>
             </table>
           </div>
         <?php } ?>
@@ -528,6 +775,38 @@ $importe = function ($value) {
   <?php } elseif ($moduloId === 'ingresos') { ?>
     <script src="../js/formulario_ingreso.js"></script>
     <script src="../js/deducciones_ingreso.js?v=<?php echo rawurlencode((string) filemtime(dirname(__DIR__) . '/js/deducciones_ingreso.js')); ?>"></script>
+  <?php } ?>
+  <?php if ($esModuloProyectado) { ?>
+    <script>
+      document.querySelectorAll('.projected-sort').forEach(function (button) {
+        button.addEventListener('click', function () {
+          var table = document.getElementById('tabla-proyectados');
+          var body = table.querySelector('tbody');
+          var columnIndex = Number(button.dataset.column);
+          var ascending = button.dataset.direction !== 'ascending';
+          var rows = Array.prototype.slice.call(body.querySelectorAll('tr'));
+          rows.sort(function (left, right) {
+            var leftValue = left.children[columnIndex].dataset.sortValue || '';
+            var rightValue = right.children[columnIndex].dataset.sortValue || '';
+            var comparison = button.dataset.numeric === 'true'
+              ? Number(leftValue) - Number(rightValue)
+              : leftValue.localeCompare(rightValue, 'es', {numeric: true, sensitivity: 'base'});
+            return ascending ? comparison : -comparison;
+          });
+          rows.forEach(function (row) {
+            body.appendChild(row);
+          });
+          table.querySelectorAll('.projected-sort').forEach(function (sortButton) {
+            sortButton.dataset.direction = '';
+            sortButton.setAttribute('aria-sort', 'none');
+            sortButton.querySelector('span').textContent = '↕';
+          });
+          button.dataset.direction = ascending ? 'ascending' : 'descending';
+          button.setAttribute('aria-sort', ascending ? 'ascending' : 'descending');
+          button.querySelector('span').textContent = ascending ? '↑' : '↓';
+        });
+      });
+    </script>
   <?php } ?>
 </body>
 </html>

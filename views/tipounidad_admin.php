@@ -42,7 +42,7 @@ $c = new tipounidad();
   <!-- Colorbox -->
   <link rel="stylesheet" href="../plugins/colorbox/colorbox.css">
   <!-- Template styles-->
-  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/style.css?v=<?php echo filemtime(dirname(__DIR__) . '/css/style.css'); ?>">
   <script type="text/javascript" src="../js/sorttable.js"></script>
   <script type="text/javascript" src="../js/myinput.js"></script>
   <script type="text/javascript" src="../js/input.js"></script>
@@ -105,7 +105,7 @@ $c = new tipounidad();
       <br>
       <input type="text" class="form-control search-input" data-table="customers-list" id="myInput" name="myInput" placeholder="Ingrese el nombre del tipo de unidad de material">
       <br>
-      <div class="table-responsive">
+      <div class="table-responsive category-records-table">
       <table class="table table-striped mt32 customers-list" id="myTable">
         <thead>
           <tr>
