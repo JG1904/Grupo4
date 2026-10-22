@@ -105,7 +105,7 @@ if (isset($_POST['registrar'])) {
         }
         ?>
 
-<form action="addtipodeduccion_admin.php" onsubmit="return funcion()" id="formulario" name="formulario" method="POST">
+<form action="addtipodeduccion_admin.php" onsubmit="return validarTipoDeduccion()" id="formulario" name="formulario" method="POST">
   
   <div class="form-group">
     <label for="tipo_deduccion">Nombre del tipo de deducción:</label>
@@ -115,7 +115,7 @@ if (isset($_POST['registrar'])) {
 
   <div class="form-group form-check">
     <input type="checkbox" class="form-check-input" name="obra_publica" id="obra_publica" value="1" <?php echo (isset($b['obra_publica']) && $b['obra_publica'] == 1) ? 'checked' : ''; ?>>
-    <label class="form-check-label" for="obra_publica">Aplica para obra pública</label>
+    <label class="form-check-label" for="obra_publica">Aplica para obra privada</label>
   </div>
 
   <div class="form-group form-check">
@@ -161,7 +161,7 @@ if (isset($_POST['registrar'])) {
 
   <!-- Template custom -->
   <script src="js/script.js"></script>
-
+  <script src="../js/validaciones_catalogo.js"></script>
   </div><!-- Body inner end -->
 </body>
 

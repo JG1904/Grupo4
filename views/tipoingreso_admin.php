@@ -77,19 +77,19 @@ $c = new tipoingreso();
       </div>
 
       <?php
-      if (isset($_GET['msg1']) == "insert") {
+      if (isset($_GET['msg1']) && $_GET['msg1'] == "insert") {
         echo "<div class='alert alert-success alert-dismissible'>
               <button type='button' class='close' data-dismiss='alert'>&times;</button>
              Tipo de ingreso agregado exitosamente
             </div>";
       }
-      if (isset($_GET['msg2']) == "update") {
+      if (isset($_GET['msg2']) && $_GET['msg2'] == "update") {
         echo "<div class='alert alert-success alert-dismissible'>
               <button type='button' class='close' data-dismiss='alert'>&times;</button>
               Información de tipo de ingreso actualizada exitosamente
             </div>";
       }
-      if (isset($_GET['msg3']) == "warning") {
+      if (isset($_GET['msg3']) && $_GET['msg3'] == "warning") {
         echo "<div class='alert alert-danger alert-dismissible'>
               <button type='button' class='close' data-dismiss='alert'>&times;</button>
               El tipo de ingreso ya fue agregado previamente
@@ -97,11 +97,9 @@ $c = new tipoingreso();
       }
       ?>
 
-      <!--/ Title row end -->
       <h2>
         <a href="addtipoingreso_admin.php" class="btn btn-primary" style="float:right;">Añadir tipo de ingreso</a>
       </h2>
-      <br>
       <br>
       <input type="text" class="form-control search-input" data-table="customers-list" id="myInput" name="myInput" placeholder="Ingrese el nombre del tipo de ingreso">
       <br>
@@ -115,21 +113,20 @@ $c = new tipoingreso();
           </tr>
         </thead>
         <tbody>
-          <tr>
             <?php
-            $i = 1;
             $pruebas = $c->tipoingreso();
             if (is_array($pruebas) || is_object($pruebas))
               foreach ($pruebas as $prueba) {
             ?>
-              <!-- <td><?php echo $i++; ?></td> -->
-              <td><?php echo $prueba['tipo_ingresos'] ?></td>
-              <td>
-                <a href="edittipoingreso_admin.php?editId=<?php echo $prueba['id']; ?>" style="color:green">
-                  <i class="fas fa-edit" title="Editar" aria-hidden="true"></i></a>
-              </td>
-          </tr>
-        <?php } ?>
+              <tr>
+                <td><?php echo htmlspecialchars($prueba['tipo_ingresos'], ENT_QUOTES, 'UTF-8'); ?></td>
+                <td>
+                  <a href="edittipoingreso_admin.php?editId=<?php echo (int) $prueba['id']; ?>" style="color:green">
+                    <i class="fas fa-edit" title="Editar" aria-hidden="true"></i>
+                  </a>
+                </td>
+              </tr>
+            <?php } ?>
         </tbody>
       </table>
       </div>  

@@ -125,8 +125,17 @@ class obra_modulos
   {
     $consultas = array(
       'tipo_ingresos' => "SELECT id, tipo_ingresos AS nombre FROM tipo_ingresos ORDER BY tipo_ingresos",
-      'tipo_gasto' => "SELECT id, tipo_gasto AS nombre FROM tipo_gasto ORDER BY tipo_gasto",
-      'tipo_unidad' => "SELECT id, tipo_unidad AS nombre FROM tipo_unidad ORDER BY tipo_unidad"
+      'tipo_gasto' => "SELECT id, tipo_gasto AS nombre FROM tipo_gasto
+                       WHERE tipo_gasto IN ('Administrativos', 'Materiales', 'Equipos', 'Utilidades', 'Mano de Obra')
+                       ORDER BY CASE tipo_gasto
+                         WHEN 'Administrativos' THEN 1
+                         WHEN 'Materiales' THEN 2
+                         WHEN 'Equipos' THEN 3
+                         WHEN 'Utilidades' THEN 4
+                         WHEN 'Mano de Obra' THEN 5
+                       END",
+      'tipo_unidad' => "SELECT id, tipo_unidad AS nombre FROM tipo_unidad ORDER BY tipo_unidad",
+      'tipo_etapa' => "SELECT id, tipo_etapa AS nombre FROM tipo_etapa ORDER BY tipo_etapa"
     );
 
     if (!isset($consultas[$tipo])) {
@@ -146,13 +155,18 @@ class obra_modulos
     return $opciones;
   }
 
-  public function obtener_tipos_deduccion($obra)
+  public function obtener_tipos_deduccion($obra, $obraId = null)
   {
     if (!is_array($obra) || !isset($obra['es_publico'])) {
       return false;
     }
 
-    $result = pg_query($this->con, "SELECT id, tipo_deduccion, activo, aplica_publico FROM tipo_deduccion ORDER BY tipo_deduccion");
+    $basesIngresos = $obraId === null ? null : $this->obtener_bases_deduccion_ingreso($obraId);
+    if ($basesIngresos === false) {
+      return false;
+    }
+
+    $result = pg_query($this->con, "SELECT id, tipo_deduccion, activo, aplica_publico AS aplica_privada FROM tipo_deduccion ORDER BY tipo_deduccion");
     if (!$result) {
       error_log("No se pudieron consultar los tipos de deducción: " . pg_last_error($this->con));
       return false;
@@ -161,8 +175,7 @@ class obra_modulos
     $tipos = array();
     while ($tipo = pg_fetch_assoc($result)) {
       if ($tipo['activo'] !== 't' ||
-          ($obra['es_publico'] === 't' && $tipo['aplica_publico'] !== 't') ||
-          ($obra['es_publico'] !== 't' && $tipo['aplica_publico'] === 't')) {
+          ($obra['es_publico'] !== 't' && $tipo['aplica_privada'] !== 't')) {
         continue;
       }
 
@@ -173,6 +186,12 @@ class obra_modulos
       if ($obra['aplica_timbre_fiscal'] !== 't' && self::esTipoDeduccion($nombre, 'timbre fiscal')) {
         continue;
       }
+      if ($basesIngresos !== null) {
+        $base = self::baseParaDeduccion($tipo['tipo_deduccion'], $basesIngresos);
+        $tipo['base_bs'] = $base['total_bs'];
+        $tipo['base_divisa'] = $base['total_divisa'];
+        $tipo['base_disponible'] = self::baseDisponibleParaDeduccion($tipo['tipo_deduccion'], $basesIngresos);
+      }
 
       $tipos[] = $tipo;
     }
@@ -180,22 +199,130 @@ class obra_modulos
     return $tipos;
   }
 
+  private function obtener_bases_deduccion_ingreso($obraId)
+  {
+    $result = pg_query_params(
+      $this->con,
+      "SELECT UPPER(TRIM(tipo_ingresos.tipo_ingresos)) AS tipo,
+              COALESCE(SUM(ingresos.monto_bruto), 0) AS total_bs,
+              COALESCE(SUM(ingresos.reconversion), 0) AS total_divisa,
+              COUNT(ingresos.id) AS cantidad
+       FROM ingresos
+       INNER JOIN tipo_ingresos ON tipo_ingresos.id = ingresos.tipo_ingresos_id
+       WHERE ingresos.obra_id = $1
+       GROUP BY UPPER(TRIM(tipo_ingresos.tipo_ingresos))",
+      array($obraId)
+    );
+    if (!$result) {
+      error_log("No se pudieron consultar las bases por tipo de ingreso de la obra " . $obraId . ": " . pg_last_error($this->con));
+      return false;
+    }
+
+    $bases = array(
+      'facturacion' => array('total_bs' => 0, 'total_divisa' => 0, 'cantidad' => 0),
+      'anticipo_50' => array('total_bs' => 0, 'total_divisa' => 0, 'cantidad' => 0),
+      'anticipo_20' => array('total_bs' => 0, 'total_divisa' => 0, 'cantidad' => 0)
+    );
+    while ($row = pg_fetch_assoc($result)) {
+      $clave = self::claveTipoIngresoDeduccion($row['tipo']);
+      if ($clave !== null) {
+        $bases[$clave]['total_bs'] += (float) $row['total_bs'];
+        $bases[$clave]['total_divisa'] += (float) $row['total_divisa'];
+        $bases[$clave]['cantidad'] += (int) $row['cantidad'];
+      }
+    }
+    return $bases;
+  }
+
+  private static function claveTipoIngresoDeduccion($tipo)
+  {
+    $tipo = self::normalizarTexto($tipo);
+    if ($tipo === 'facturacion') {
+      return 'facturacion';
+    }
+    if ($tipo === 'anticipo-50%' || $tipo === 'anticipo 50%') {
+      return 'anticipo_50';
+    }
+    if ($tipo === 'anticipo-20%' || $tipo === 'anticipo 20%') {
+      return 'anticipo_20';
+    }
+    return null;
+  }
+
+  private static function requisitoDeduccion($nombre)
+  {
+    $nombre = self::normalizarTexto($nombre);
+    if (self::esTipoDeduccion($nombre, 'timbre fiscal')) {
+      if (strpos($nombre, '50') !== false) {
+        return 'anticipo_50';
+      }
+      if (strpos($nombre, '20') !== false) {
+        return 'anticipo_20';
+      }
+      return 'anticipos';
+    }
+    if (self::esTipoDeduccion($nombre, 'fianza') && strpos($nombre, '50') !== false) {
+      return 'anticipo_50';
+    }
+    if (self::esTipoDeduccion($nombre, 'fianza') && strpos($nombre, '20') !== false) {
+      return 'anticipo_20';
+    }
+    if (self::esTipoDeduccion($nombre, 'ret fiscal')) {
+      return 'facturacion_y_anticipo';
+    }
+    return 'facturacion';
+  }
+
+  private static function baseDisponibleParaDeduccion($nombre, $bases)
+  {
+    $requisito = self::requisitoDeduccion($nombre);
+    if ($requisito === 'facturacion') {
+      return $bases['facturacion']['cantidad'] > 0;
+    }
+    if ($requisito === 'anticipo_50' || $requisito === 'anticipo_20') {
+      return $bases[$requisito]['cantidad'] > 0;
+    }
+    if ($requisito === 'anticipos') {
+      return $bases['anticipo_50']['cantidad'] > 0 || $bases['anticipo_20']['cantidad'] > 0;
+    }
+    return $bases['facturacion']['cantidad'] > 0 &&
+      ($bases['anticipo_50']['cantidad'] > 0 || $bases['anticipo_20']['cantidad'] > 0);
+  }
+
+  private static function baseParaDeduccion($nombre, $bases)
+  {
+    $requisito = self::requisitoDeduccion($nombre);
+    if ($requisito === 'anticipo_50' || $requisito === 'anticipo_20') {
+      return $bases[$requisito];
+    }
+    if ($requisito === 'anticipos') {
+      return array(
+        'total_bs' => $bases['anticipo_50']['total_bs'] + $bases['anticipo_20']['total_bs'],
+        'total_divisa' => $bases['anticipo_50']['total_divisa'] + $bases['anticipo_20']['total_divisa'],
+        'cantidad' => $bases['anticipo_50']['cantidad'] + $bases['anticipo_20']['cantidad']
+      );
+    }
+    if ($requisito === 'facturacion_y_anticipo') {
+      return array(
+        'total_bs' => $bases['facturacion']['total_bs'] - $bases['anticipo_50']['total_bs'] - $bases['anticipo_20']['total_bs'],
+        'total_divisa' => $bases['facturacion']['total_divisa'] - $bases['anticipo_50']['total_divisa'] - $bases['anticipo_20']['total_divisa'],
+        'cantidad' => $bases['facturacion']['cantidad']
+      );
+    }
+    return $bases['facturacion'];
+  }
+
   public function obtener_deducciones_ingreso($obraId)
   {
     $result = pg_query_params(
       $this->con,
-      "SELECT ingreso_deducciones.id, ingreso_deducciones.ingreso_id,
-              ingresos.fecha_ingreso, ingresos.monto_bruto,
-              tipo_ingresos.tipo_ingresos AS tipo_ingreso,
-              tipo_deduccion.id AS tipo_deduccion_id, tipo_deduccion.tipo_deduccion,
-              ingreso_deducciones.porcentaje, ingreso_deducciones.monto_divisa,
-              ingreso_deducciones.monto_deducciones_bs
-       FROM ingreso_deducciones
-       INNER JOIN ingresos ON ingresos.id = ingreso_deducciones.ingreso_id
-       INNER JOIN tipo_ingresos ON tipo_ingresos.id = ingresos.tipo_ingresos_id
-       INNER JOIN tipo_deduccion ON tipo_deduccion.id = ingreso_deducciones.tipo_deduccion
-       WHERE ingresos.obra_id = $1
-       ORDER BY ingresos.fecha_ingreso DESC, ingreso_deducciones.id DESC",
+      "SELECT obra_deducciones.id, obra_deducciones.tipo_deduccion AS tipo_deduccion_id,
+              tipo_deduccion.tipo_deduccion, obra_deducciones.porcentaje,
+              obra_deducciones.monto_divisa AS monto_fijo_divisa
+       FROM obra_deducciones
+       INNER JOIN tipo_deduccion ON tipo_deduccion.id = obra_deducciones.tipo_deduccion
+       WHERE obra_deducciones.obra_id = $1
+       ORDER BY tipo_deduccion.tipo_deduccion",
       array($obraId)
     );
     if (!$result) {
@@ -203,11 +330,47 @@ class obra_modulos
       return false;
     }
 
+    $basesIngresos = $this->obtener_bases_deduccion_ingreso($obraId);
+    if ($basesIngresos === false) {
+      return false;
+    }
+
     $deducciones = array();
     while ($row = pg_fetch_assoc($result)) {
+      $base = self::baseParaDeduccion($row['tipo_deduccion'], $basesIngresos);
+      $row['total_bs'] = $base['total_bs'];
+      $row['total_divisa'] = $base['total_divisa'];
+      $row['base_disponible'] = self::baseDisponibleParaDeduccion($row['tipo_deduccion'], $basesIngresos);
+      if ($row['porcentaje'] !== null) {
+        $row['monto_divisa'] = $base['total_divisa'] * (float) $row['porcentaje'] / 100;
+        $row['monto_deducciones_bs'] = $base['total_bs'] * (float) $row['porcentaje'] / 100;
+      } else {
+        $row['monto_divisa'] = $row['monto_fijo_divisa'];
+        $row['monto_deducciones_bs'] = (float) $base['total_divisa'] > 0
+          ? (float) $row['monto_fijo_divisa'] * $base['total_bs'] / $base['total_divisa']
+          : 0;
+      }
       $deducciones[] = $row;
     }
     return $deducciones;
+  }
+
+  public function obtener_base_ingresos($obraId)
+  {
+    $result = pg_query_params(
+      $this->con,
+      "SELECT COALESCE(SUM(monto_bruto), 0) AS total_bs,
+              COALESCE(SUM(reconversion), 0) AS total_divisa
+       FROM ingresos
+       WHERE obra_id = $1",
+      array($obraId)
+    );
+    if (!$result) {
+      error_log("No se pudo calcular la base acumulada de ingresos de la obra " . $obraId . ": " . pg_last_error($this->con));
+      return false;
+    }
+
+    return pg_fetch_assoc($result);
   }
 
   public function obtener_deduccion_ingreso($obraId, $deduccionId)
@@ -219,12 +382,9 @@ class obra_modulos
 
     $result = pg_query_params(
       $this->con,
-      "SELECT ingreso_deducciones.id, ingreso_deducciones.ingreso_id,
-              ingreso_deducciones.tipo_deduccion, ingreso_deducciones.porcentaje,
-              ingreso_deducciones.monto_divisa
-       FROM ingreso_deducciones
-       INNER JOIN ingresos ON ingresos.id = ingreso_deducciones.ingreso_id
-       WHERE ingreso_deducciones.id = $1 AND ingresos.obra_id = $2",
+      "SELECT id, tipo_deduccion, porcentaje, monto_divisa
+       FROM obra_deducciones
+       WHERE id = $1 AND obra_id = $2",
       array($deduccionId, $obraId)
     );
     if (!$result) {
@@ -235,20 +395,19 @@ class obra_modulos
     return pg_fetch_assoc($result) ?: null;
   }
 
-  public function registrar_deduccion_ingreso($obraId, $ingresoId, $tipoDeduccionId, $porcentaje, $montoDivisa)
+  public function registrar_deduccion_ingreso($obraId, $tipoDeduccionId, $porcentaje, $montoDivisa)
   {
-    return $this->guardar_deduccion_ingreso($obraId, $ingresoId, $tipoDeduccionId, $porcentaje, $montoDivisa, '');
+    return $this->guardar_deduccion_ingreso($obraId, '', $tipoDeduccionId, $porcentaje, $montoDivisa);
   }
 
-  public function actualizar_deduccion_ingreso($obraId, $deduccionId, $ingresoId, $tipoDeduccionId, $porcentaje, $montoDivisa)
+  public function actualizar_deduccion_ingreso($obraId, $deduccionId, $tipoDeduccionId, $porcentaje, $montoDivisa)
   {
-    return $this->guardar_deduccion_ingreso($obraId, $ingresoId, $tipoDeduccionId, $porcentaje, $montoDivisa, $deduccionId);
+    return $this->guardar_deduccion_ingreso($obraId, $deduccionId, $tipoDeduccionId, $porcentaje, $montoDivisa);
   }
 
-  private function guardar_deduccion_ingreso($obraId, $ingresoId, $tipoDeduccionId, $porcentaje, $montoDivisa, $deduccionId)
+  private function guardar_deduccion_ingreso($obraId, $deduccionId, $tipoDeduccionId, $porcentaje, $montoDivisa)
   {
     if (filter_var($obraId, FILTER_VALIDATE_INT) === false || (int) $obraId < 1 ||
-        filter_var($ingresoId, FILTER_VALIDATE_INT) === false || (int) $ingresoId < 1 ||
         filter_var($tipoDeduccionId, FILTER_VALIDATE_INT) === false || (int) $tipoDeduccionId < 1) {
       return 'invalid';
     }
@@ -291,96 +450,64 @@ class obra_modulos
       return 'save';
     }
 
-    $tiposDeduccion = $this->obtener_tipos_deduccion($obra);
+    $tiposDeduccion = $this->obtener_tipos_deduccion($obra, $obraId);
     if ($tiposDeduccion === false) {
       return 'save';
     }
-    $tipoPermitido = false;
+    $tipoSeleccionado = null;
     foreach ($tiposDeduccion as $tipo) {
       if ((string) $tipo['id'] === (string) $tipoDeduccionId) {
-        $tipoPermitido = true;
+        $tipoSeleccionado = $tipo;
         break;
       }
     }
-    if (!$tipoPermitido) {
+    if ($tipoSeleccionado === null) {
       return 'invalid';
     }
+    if (isset($tipoSeleccionado['base_disponible']) && $tipoSeleccionado['base_disponible'] !== true) {
+      return 'income_required';
+    }
 
-    $ingresoResult = pg_query_params(
+    $duplicado = pg_query_params(
       $this->con,
-      "SELECT monto_bruto, tasa_bcv
-       FROM ingresos WHERE id = $1 AND obra_id = $2",
-      array($ingresoId, $obraId)
+      "SELECT 1 FROM obra_deducciones
+       WHERE obra_id = $1 AND tipo_deduccion = $2 AND id <> $3",
+      array($obraId, $tipoDeduccionId, $deduccionId === '' ? 0 : $deduccionId)
     );
-    if (!$ingresoResult) {
-      error_log("No se pudo validar el ingreso " . $ingresoId . " para su deducción: " . pg_last_error($this->con));
+    if (!$duplicado) {
+      error_log("No se pudo validar si la deducción ya existe para la obra " . $obraId . ": " . pg_last_error($this->con));
       return 'save';
     }
-    $ingreso = pg_fetch_assoc($ingresoResult);
-    if (!$ingreso) {
-      return 'not_found';
-    }
-
-    $montoIngresoBs = (float) $ingreso['monto_bruto'];
-    $tasa = (float) $ingreso['tasa_bcv'];
-    if ($tasa <= 0) {
-      return 'invalid';
-    }
-    $montoIngresoDivisa = $montoIngresoBs / $tasa;
-
-    if ($porcentajeNormalizado !== null) {
-      $porcentajeCalculado = (float) $porcentajeNormalizado;
-      $montoDeduccionDivisa = $montoIngresoDivisa * $porcentajeCalculado / 100;
-      $montoDeduccionBs = $montoIngresoBs * $porcentajeCalculado / 100;
-    } else {
-      $montoDeduccionDivisa = (float) $montoDivisaNormalizado;
-      if ($montoIngresoDivisa <= 0 || $montoDeduccionDivisa > $montoIngresoDivisa) {
-        return 'invalid';
-      }
-      $porcentajeCalculado = $montoDeduccionDivisa / $montoIngresoDivisa * 100;
-      $montoDeduccionBs = $montoDeduccionDivisa * $tasa;
+    if (pg_num_rows($duplicado) > 0) {
+      return 'duplicate';
     }
 
     if ($deduccionId !== '') {
       $result = pg_query_params(
         $this->con,
-        "UPDATE ingreso_deducciones
-         SET ingreso_id = $1, tipo_deduccion = $2, porcentaje = $3::double precision,
-             monto_divisa = $4::double precision, monto_deducciones_bs = $5::double precision
-         WHERE id = $6 AND ingreso_id IN (SELECT id FROM ingresos WHERE obra_id = $7)",
-        array(
-          $ingresoId,
-          $tipoDeduccionId,
-          sprintf('%.10F', $porcentajeCalculado),
-          sprintf('%.12F', $montoDeduccionDivisa),
-          sprintf('%.8F', $montoDeduccionBs),
-          $deduccionId,
-          $obraId
-        )
+        "UPDATE obra_deducciones
+         SET tipo_deduccion = $1, porcentaje = $2::numeric, monto_divisa = $3::numeric
+         WHERE id = $4 AND obra_id = $5",
+        array($tipoDeduccionId, $porcentajeNormalizado, $montoDivisaNormalizado, $deduccionId, $obraId)
       );
     } else {
       $result = pg_query_params(
         $this->con,
-        "INSERT INTO ingreso_deducciones
-           (ingreso_id, tipo_deduccion, porcentaje, monto_divisa, monto_deducciones_bs)
-         VALUES ($1, $2, $3::double precision, $4::double precision, $5::double precision)",
-        array(
-          $ingresoId,
-          $tipoDeduccionId,
-          sprintf('%.10F', $porcentajeCalculado),
-          sprintf('%.12F', $montoDeduccionDivisa),
-          sprintf('%.8F', $montoDeduccionBs)
-        )
+        "INSERT INTO obra_deducciones
+           (obra_id, tipo_deduccion, porcentaje, monto_divisa)
+         VALUES ($1, $2, $3::numeric, $4::numeric)
+         ON CONFLICT (obra_id, tipo_deduccion) DO NOTHING",
+        array($obraId, $tipoDeduccionId, $porcentajeNormalizado, $montoDivisaNormalizado)
       );
     }
 
     if (!$result) {
-      error_log("No se pudo guardar la deducción del ingreso " . $ingresoId . ": " . pg_last_error($this->con));
+      error_log("No se pudo guardar la deducción acumulada de la obra " . $obraId . ": " . pg_last_error($this->con));
       return 'save';
     }
 
     if (pg_affected_rows($result) !== 1) {
-      return 'not_found';
+      return $deduccionId === '' ? 'duplicate' : 'not_found';
     }
     return $deduccionId !== '' ? 'deduction_updated' : 'deduction_saved';
   }
@@ -391,8 +518,12 @@ class obra_modulos
       'ingresos' => "SELECT ingresos.id, ingresos.fecha_ingreso, ingresos.tipo_ingresos_id, tipo_ingresos.tipo_ingresos AS tipo, ingresos.monto_bruto, ingresos.tasa_bcv, ingresos.reconversion
                      FROM ingresos INNER JOIN tipo_ingresos ON ingresos.tipo_ingresos_id = tipo_ingresos.id
                      WHERE ingresos.obra_id = $1 ORDER BY ingresos.fecha_ingreso DESC, ingresos.id DESC",
-      'gastos' => "SELECT gastos.id, gastos.fecha_gasto, gastos.tipo_gasto_id, tipo_gasto.tipo_gasto AS tipo, gastos.monto_bruto_bs, gastos.monto_bruto_dolares, gastos.fiscal
-                   FROM gastos INNER JOIN tipo_gasto ON gastos.tipo_gasto_id = tipo_gasto.id
+      'gastos' => "SELECT gastos.id, gastos.fecha_gasto, gastos.tipo_gasto_id, tipo_gasto.tipo_gasto AS tipo,
+                          tipo_etapa.tipo_etapa, gastos.proveedor_nombre,
+                          gastos.monto_bruto_bs, gastos.monto_bruto_dolares, gastos.fiscal, gastos.estado_libro
+                   FROM gastos
+                   INNER JOIN tipo_gasto ON gastos.tipo_gasto_id = tipo_gasto.id
+                   LEFT JOIN tipo_etapa ON gastos.tipo_etapa_id = tipo_etapa.id
                    WHERE gastos.obra_id = $1 ORDER BY gastos.fecha_gasto DESC, gastos.id DESC",
       'materiales' => "SELECT materiales_proyectados.descripcion, materiales_proyectados.cantidad, tipo_unidad.tipo_unidad AS unidad, materiales_proyectados.costo_proyectado
                        FROM materiales_proyectados INNER JOIN tipo_unidad ON materiales_proyectados.tipo_unidad_id = tipo_unidad.id
@@ -427,6 +558,179 @@ class obra_modulos
       $registros[] = $row;
     }
     return $registros;
+  }
+
+  public function obtener_clasificaciones_gasto()
+  {
+    $result = pg_query(
+      $this->con,
+      "SELECT clave_normalizada, clave_visible, tipo_gasto_id
+       FROM obra_gasto_clasificacion ORDER BY clave_visible"
+    );
+    if (!$result) {
+      error_log("No se pudieron consultar las reglas de clasificación de gastos: " . pg_last_error($this->con));
+      return false;
+    }
+
+    $reglas = array();
+    while ($regla = pg_fetch_assoc($result)) {
+      $reglas[$regla['clave_normalizada']] = $regla;
+    }
+    return $reglas;
+  }
+
+  public static function normalizar_clave_clasificacion($clave)
+  {
+    $clave = self::normalizarTexto(trim((string) $clave));
+    if (function_exists('iconv')) {
+      $transliterado = iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $clave);
+      if ($transliterado !== false) {
+        $clave = $transliterado;
+      }
+    }
+    $clave = preg_replace('/[^a-z0-9]+/', ' ', $clave);
+    return trim(substr($clave, 0, 180));
+  }
+
+  public function registrar_gastos_importados($obraId, $registros)
+  {
+    if (filter_var($obraId, FILTER_VALIDATE_INT) === false || (int) $obraId < 1 ||
+        !is_array($registros) || count($registros) < 1 || count($registros) > 250) {
+      return 'invalid';
+    }
+
+    $fechas = array();
+    $reglasSeleccionadas = array();
+    foreach ($registros as $registro) {
+      if (!is_array($registro)) {
+        return 'invalid';
+      }
+      $fecha = self::postString($registro, 'fecha_gasto');
+      if (!self::isImportDate($fecha)) {
+        return 'invalid';
+      }
+      $fechas[$fecha] = true;
+
+      $tipoGastoId = self::postString($registro, 'tipo_gasto_id');
+      $tipoEtapaId = self::postString($registro, 'tipo_etapa_id');
+      $fiscal = self::postString($registro, 'fiscal');
+      $monto = self::normalizeAmount(self::postString($registro, 'monto_bruto_bs'), 13, 2);
+      if (filter_var($tipoGastoId, FILTER_VALIDATE_INT) === false || (int) $tipoGastoId < 1 ||
+          ($tipoEtapaId !== '' && (filter_var($tipoEtapaId, FILTER_VALIDATE_INT) === false || (int) $tipoEtapaId < 1)) ||
+          !in_array($fiscal, array('0', '1'), true) ||
+          $monto === false || (float) $monto <= 0) {
+        return 'invalid';
+      }
+      $tipoGastoValido = pg_query_params(
+        $this->con,
+        "SELECT 1 FROM tipo_gasto
+         WHERE id = $1
+           AND tipo_gasto IN ('Administrativos', 'Materiales', 'Equipos', 'Utilidades', 'Mano de Obra')",
+        array($tipoGastoId)
+      );
+      if (!$tipoGastoValido) {
+        error_log("No se pudo validar el tipo de gasto de la importación: " . pg_last_error($this->con));
+        return 'save';
+      }
+      if (pg_num_rows($tipoGastoValido) !== 1) {
+        return 'invalid';
+      }
+
+      if (isset($registro['guardar_regla']) && $registro['guardar_regla'] === '1' &&
+          self::normalizar_clave_clasificacion(self::postString($registro, 'clave_regla')) === '') {
+        return 'invalid';
+      }
+      if (isset($registro['guardar_regla']) && $registro['guardar_regla'] === '1') {
+        $claveNormalizada = self::normalizar_clave_clasificacion(self::postString($registro, 'clave_regla'));
+        if (isset($reglasSeleccionadas[$claveNormalizada]) && $reglasSeleccionadas[$claveNormalizada] !== $tipoGastoId) {
+          return 'invalid';
+        }
+        $reglasSeleccionadas[$claveNormalizada] = $tipoGastoId;
+      }
+    }
+
+    $consultaTasas = consultar_tasas_bcv_historicas(array_keys($fechas));
+    if (!$consultaTasas['ok']) {
+      return 'rate_unavailable';
+    }
+    $tasas = $consultaTasas['tasas'];
+
+    if (!pg_query($this->con, 'BEGIN')) {
+      error_log("No se pudo iniciar la importación de gastos: " . pg_last_error($this->con));
+      return 'save';
+    }
+
+    foreach ($registros as $registro) {
+      $factura = is_array($registro['factura_libro'] ?? null) ? $registro['factura_libro'] : null;
+      $retencion = $factura !== null ? (string) $factura['retencion_iva_bs'] : null;
+      $netoPdf = isset($registro['monto_neto_pdf_bs']) ? (string) $registro['monto_neto_pdf_bs'] : null;
+      $parametros = array(
+        (string) $obraId,
+        self::postString($registro, 'tipo_gasto_id'),
+        self::postString($registro, 'fecha_gasto'),
+        self::normalizeAmount(self::postString($registro, 'monto_bruto_bs'), 13, 2),
+        $tasas[self::postString($registro, 'fecha_gasto')],
+        self::postString($registro, 'fiscal') === '1' ? 'true' : 'false',
+        self::postString($registro, 'tipo_etapa_id') !== '' ? self::postString($registro, 'tipo_etapa_id') : null,
+        self::postString($registro, 'rif_proveedor'),
+        self::postString($registro, 'proveedor'),
+        self::postString($registro, 'descripcion'),
+        self::postString($registro, 'numero_documento_pdf'),
+        $factura !== null ? $factura['numero_factura'] : null,
+        $factura !== null ? $factura['numero_control'] : null,
+        $netoPdf,
+        $retencion,
+        self::postString($registro, 'estado_libro')
+      );
+      $result = pg_query_params(
+        $this->con,
+        "INSERT INTO gastos
+           (obra_id, tipo_gasto_id, fecha_gasto, monto_bruto_bs, monto_bruto_dolares, fiscal,
+            tipo_etapa_id, proveedor_rif, proveedor_nombre, descripcion_documento,
+            numero_documento_pdf, numero_factura_libro, numero_control_libro, monto_neto_pdf_bs,
+            retencion_iva_bs, estado_libro)
+         VALUES ($1, $2, $3, $4, $4::numeric / $5::numeric, $6, $7::integer,
+                 $8, $9, $10, $11, $12, $13, $14, $15, $16)",
+        $parametros
+      );
+      if (!$result) {
+        error_log("No se pudo importar un gasto de la obra " . $obraId . ": " . pg_last_error($this->con));
+        pg_query($this->con, 'ROLLBACK');
+        return 'save';
+      }
+
+      if (isset($registro['guardar_regla']) && $registro['guardar_regla'] === '1') {
+        $claveVisible = trim(self::postString($registro, 'clave_regla'));
+        $claveNormalizada = self::normalizar_clave_clasificacion($claveVisible);
+        $regla = pg_query_params(
+          $this->con,
+          "INSERT INTO obra_gasto_clasificacion
+             (clave_normalizada, clave_visible, tipo_gasto_id, actualizado_en)
+           VALUES ($1, $2, $3, CURRENT_TIMESTAMP)
+           ON CONFLICT (clave_normalizada) DO UPDATE
+           SET clave_visible = EXCLUDED.clave_visible,
+               tipo_gasto_id = EXCLUDED.tipo_gasto_id,
+               actualizado_en = CURRENT_TIMESTAMP",
+          array(
+            $claveNormalizada,
+            substr($claveVisible, 0, 255),
+            self::postString($registro, 'tipo_gasto_id')
+          )
+        );
+        if (!$regla) {
+          error_log("No se pudo guardar la regla de clasificación de gastos: " . pg_last_error($this->con));
+          pg_query($this->con, 'ROLLBACK');
+          return 'save';
+        }
+      }
+    }
+
+    if (!pg_query($this->con, 'COMMIT')) {
+      error_log("No se pudo confirmar la importación de gastos: " . pg_last_error($this->con));
+      pg_query($this->con, 'ROLLBACK');
+      return 'save';
+    }
+    return 'ok';
   }
 
   public function registrar($obraId, $modulo, $postData, $versionId = null)
@@ -839,6 +1143,12 @@ class obra_modulos
     return $parsedDate &&
       $parsedDate->format('Y-m-d') === $date &&
       $date <= date('Y-m-d');
+  }
+
+  private static function isImportDate($date)
+  {
+    $parsedDate = DateTime::createFromFormat('!Y-m-d', $date);
+    return $parsedDate && $parsedDate->format('Y-m-d') === $date;
   }
 
   private static function normalizeAmount($value, $integerDigits, $decimalDigits)

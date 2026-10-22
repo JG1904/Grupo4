@@ -28,11 +28,7 @@ if (isset($_POST['update']))
      <!-- Basic Page Needs
    ================================================== -->
      <meta charset="utf-8">
-<<<<<<< HEAD
      <title>Editar información personal - Ingeniería Grupo 4</title>
-=======
-     <title>Editar información personal - CAPUCLA</title>
->>>>>>> f130c6424f5de327e97d429efac4d36f3c16fbcf
    
      <!-- Mobile Specific Metas
    ================================================== -->
@@ -44,11 +40,7 @@ if (isset($_POST['update']))
    
      <!-- Favicon
    ================================================== -->
-<<<<<<< HEAD
      <link rel="icon" type="image/png" href="../images/logopal.png">
-=======
-     <link rel="icon" type="image/png" href="../images/logopal.jpg">
->>>>>>> f130c6424f5de327e97d429efac4d36f3c16fbcf
    
      <!-- CSS
    ================================================== -->
@@ -72,11 +64,7 @@ if (isset($_POST['update']))
 <?php
    include 'header.php';
 ?>
-<<<<<<< HEAD
    <div id="banner-area" class="banner-area" style="background-image:url(../images/banner/banner.png)">
-=======
-   <div id="banner-area" class="banner-area" style="background-image:url(../images/banner/bombero2.jpg)">
->>>>>>> f130c6424f5de327e97d429efac4d36f3c16fbcf
 <div class="banner-text">
 <div class="container">
     <div class="row">
@@ -172,17 +160,6 @@ if (isset($_POST['update']))
                </div>
              </div>
    
-             <!-- <div class="col-md-6">
-               <div class="footer-menu text-center text-md-right">
-                 <ul class="list-unstyled">
-                   <li><a href="about.html">About</a></li>
-                   <li><a href="team.html">Our people</a></li>
-                   <li><a href="faq.html">Faq</a></li>
-                   <li><a href="news-left-sidebar.html">Blog</a></li>
-                   <li><a href="pricing.html">Pricing</a></li>
-                 </ul>
-               </div>
-             </div> -->
            </div><!-- Row end -->
    
            <div id="back-to-top" data-spy="affix" data-offset-top="10" class="back-to-top position-fixed">

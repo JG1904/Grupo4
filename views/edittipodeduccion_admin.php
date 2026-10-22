@@ -100,7 +100,7 @@ if (isset($_POST['actualizar'])) {
       </div>
 
       <div class="container">
-        <form action="edittipodeduccion_admin.php?editId=<?php echo htmlspecialchars($editId); ?>" onsubmit="return funcion()" id="formulario" name="formulario" method="POST">
+        <form action="edittipodeduccion_admin.php?editId=<?php echo htmlspecialchars($editId); ?>" onsubmit="return validarTipoDeduccion()" id="formulario" name="formulario" method="POST">
           
           <div class="form-group">
             <label for="tipo_deduccion">Nombre de tipo de deducción:</label>
@@ -111,7 +111,7 @@ if (isset($_POST['actualizar'])) {
           <div class="form-group form-check">
             <input type="checkbox" class="form-check-input" name="obra_publica" id="obra_publica" value="1" 
               <?php echo (isset($b['aplica_publico']) && ($b['aplica_publico'] == 't' || $b['aplica_publico'] == 1)) ? 'checked' : ''; ?>>
-            <label class="form-check-label" for="obra_publica">Aplica para obra pública</label>
+            <label class="form-check-label" for="obra_publica">Aplica para obra privada</label>
           </div>
 
           <div class="form-group form-check">
@@ -143,6 +143,6 @@ if (isset($_POST['actualizar'])) {
   <script src="../plugins/colorbox/jquery.colorbox.js"></script>
   <script src="../plugins/shuffle/shuffle.min.js" defer></script>
   <script src="../js/script.js"></script>
-
+  <script src="../js/validaciones_catalogo.js"></script>
 </body>
 </html>

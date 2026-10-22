@@ -99,7 +99,7 @@ if (isset($_POST['actualizar'])) {
       </div>
 
       <div class="container">
-        <form action="edittipoingreso_admin.php?editId=<?php echo htmlspecialchars($editId); ?>" onsubmit="return funcion()" id="formulario" name="formulario" method="POST">
+        <form action="edittipoingreso_admin.php?editId=<?php echo htmlspecialchars($editId); ?>" onsubmit="return validarTipoIngreso()" id="formulario" name="formulario" method="POST">
           
           <div class="form-group">
             <label for="tipo_ingreso">Nombre de tipo de ingreso registrado:</label>
@@ -130,6 +130,6 @@ if (isset($_POST['actualizar'])) {
   <script src="../plugins/colorbox/jquery.colorbox.js"></script>
   <script src="../plugins/shuffle/shuffle.min.js" defer></script>
   <script src="../js/script.js"></script>
-
+  <script src="../js/validaciones_catalogo.js"></script>
 </body>
 </html>

@@ -100,7 +100,7 @@ if (isset($_POST['actualizar'])) {
       </div>
 
       <div class="container">
-        <form action="edittipoetapa_admin.php?editId=<?php echo htmlspecialchars($editId); ?>" onsubmit="return funcion()" id="formulario" name="formulario" method="POST">
+        <form action="edittipoetapa_admin.php?editId=<?php echo htmlspecialchars($editId); ?>" onsubmit="return validarTipoEtapa()" id="formulario" name="formulario" method="POST">
           
           <div class="form-group">
             <label for="tipo_etapa">Nombre de tipo de etapa de proyecto:</label>
@@ -131,6 +131,6 @@ if (isset($_POST['actualizar'])) {
   <script src="../plugins/colorbox/jquery.colorbox.js"></script>
   <script src="../plugins/shuffle/shuffle.min.js" defer></script>
   <script src="../js/script.js"></script>
-
+  <script src="../js/validaciones_catalogo.js"></script>
 </body>
 </html>

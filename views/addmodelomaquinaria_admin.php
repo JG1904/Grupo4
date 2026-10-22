@@ -44,11 +44,7 @@ if (isset($_POST['registrar'])) {
 
   <!-- Favicon
    ================================================== -->
-<<<<<<< HEAD
   <link rel="icon" type="image/png" href="../images/logopal.png">
-=======
-  <link rel="icon" type="image/png" href="../images/logopal.jpg">
->>>>>>> f130c6424f5de327e97d429efac4d36f3c16fbcf
 
   <!-- CSS
    ================================================== -->
@@ -75,11 +71,7 @@ if (isset($_POST['registrar'])) {
   <?php
   include 'header.php';
   ?>
-<<<<<<< HEAD
   <div id="banner-area" class="banner-area" style="background-image:url(../images/banner/banner.png)">
-=======
-  <div id="banner-area" class="banner-area" style="background-image:url(../images/banner/bombero2.jpg)">
->>>>>>> f130c6424f5de327e97d429efac4d36f3c16fbcf
     <div class="banner-text">
       <div class="container">
 
@@ -113,7 +105,7 @@ if (isset($_POST['registrar'])) {
         }
         ?>
 
-        <form action="addmodelomaquinaria_admin.php" onsubmit="return funcion()" id="formulario" name="formulario" method="POST">
+        <form action="addmodelomaquinaria_admin.php" onsubmit="return validarModelo()" id="formulario" name="formulario" method="POST">
           <div class="form-group">
             <label for="modelo_maquinaria">Nombre de modelo de maquinaria:</label>
             <input type="text" class="form-control" name="modelo_maquinaria" id="modelo_maquinaria" value="<?php echo isset($b['modelo_maquinaria']) ? $b['modelo_maquinaria'] : ''; ?>">
@@ -156,7 +148,7 @@ if (isset($_POST['registrar'])) {
 
   <!-- Template custom -->
   <script src="js/script.js"></script>
-
+  <script src="../js/validaciones_catalogo.js"></script>
   </div><!-- Body inner end -->
 </body>
 

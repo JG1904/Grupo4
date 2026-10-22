@@ -112,7 +112,7 @@ $c = new tipodeduccion();
             <!-- <th onclick="sortTable(0)">N°</th> -->
             <th onclick="sortTable(1)">Nombre del tipo de deducción</th>
             <th onclick="sortTable(2)">Estado</th>
-            <th onclick="sortTable(3)">Aplica para Obra Pública</th>
+            <th onclick="sortTable(3)">Aplica para Obra Privada</th>
             <th>Acción</th>
           </tr>
         </thead>

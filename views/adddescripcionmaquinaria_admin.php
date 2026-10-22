@@ -1,22 +1,19 @@
 <?php
 include "../bd/insertar_descripcionmaquinaria.php";
 include "../bd/sesion.php";
-include "../bd/estado.php";
 $a = new insertar_descripcionmaquinaria();
 $d = new sesion();
 $b = $d->sesion();
-$f = new estado();
 $error_modelo = '';
+$descripcion_maquinaria = '';
 if (isset($_POST['registrar'])) {
-  if (empty($_POST["descripcion_maquinaria"])) {
-    $error_modelo = "<p>Ingrese la clasificación de la maquinaria</p>";
-    $code = 1;
-  } else if (strlen($_POST["descripcion_maquinaria"]) < 2) {
+  $descripcion_maquinaria = trim((string) ($_POST["descripcion_maquinaria"] ?? ''));
+  if ($descripcion_maquinaria === '') {
+    $error_modelo = "<p>Este campo es obligatorio. Ingresa la clasificación de la maquinaria.</p>";
+  } else if (strlen($descripcion_maquinaria) < 2) {
     $error_modelo = "<p>El número de caracteres en el campo de clasificación no puede ser menor a 2.</p>";
-    $code = 1;
-  } else if (strlen($_POST["descripcion_maquinaria"]) > 100) {
+  } else if (strlen($descripcion_maquinaria) > 100) {
     $error_modelo = "<p>El número de caracteres en el campo de clasificación no puede ser mayor a 100</p>";
-    $code = 1;
   } else {
     $ciudad = $a->insertar_descripcionmaquinaria();
   }
@@ -44,11 +41,7 @@ if (isset($_POST['registrar'])) {
 
   <!-- Favicon
    ================================================== -->
-<<<<<<< HEAD
   <link rel="icon" type="image/png" href="../images/logopal.png">
-=======
-  <link rel="icon" type="image/png" href="../images/logopal.jpg">
->>>>>>> f130c6424f5de327e97d429efac4d36f3c16fbcf
 
   <!-- CSS
    ================================================== -->
@@ -66,7 +59,6 @@ if (isset($_POST['registrar'])) {
   <!-- Template styles-->
   <link rel="stylesheet" href="../css/style.css">
   <script src="../js/sweetalert.js"></script>
-  <script type="text/javascript" src="../js/formulariomarca.js"></script>
 
 </head>
 
@@ -75,11 +67,7 @@ if (isset($_POST['registrar'])) {
   <?php
   include 'header.php';
   ?>
-<<<<<<< HEAD
   <div id="banner-area" class="banner-area" style="background-image:url(../images/banner/banner.png)">
-=======
-  <div id="banner-area" class="banner-area" style="background-image:url(../images/banner/bombero2.jpg)">
->>>>>>> f130c6424f5de327e97d429efac4d36f3c16fbcf
     <div class="banner-text">
       <div class="container">
 
@@ -105,7 +93,7 @@ if (isset($_POST['registrar'])) {
       <!--/ Title row end -->
       <div class="container">
         <?php
-        if (isset($_GET['msg1']) == "insert") {
+        if (($_GET['msg1'] ?? '') === "insert") {
           echo "<div class='alert alert-danger alert-dismissible'>
               <button type='button' class='close' data-dismiss='alert'>&times;</button>
               La clasificación de maquinaria ya fue agregada previamente
@@ -113,11 +101,11 @@ if (isset($_POST['registrar'])) {
         }
         ?>
 
-        <form action="adddescripcionmaquinaria_admin.php" onsubmit="return funcion()" id="formulario" name="formulario" method="POST">
+        <form action="adddescripcionmaquinaria_admin.php" onsubmit="return validarClasificacion()" id="formulario" name="formulario" method="POST" novalidate>
           <div class="form-group">
             <label for="descripcion_maquinaria">Nombre de clasificación de maquinaria:</label>
-            <input type="text" class="form-control" name="descripcion_maquinaria" id="descripcion_maquinaria" value="<?php echo isset($b['descripcion_maquinaria']) ? $b['descripcion_maquinaria'] : ''; ?>">
-            <span class="text-danger"><?php echo $error_modelo; ?></span>
+            <input type="text" class="form-control" name="descripcion_maquinaria" id="descripcion_maquinaria" minlength="2" maxlength="100" value="<?php echo htmlspecialchars($descripcion_maquinaria, ENT_QUOTES, 'UTF-8'); ?>" required aria-describedby="descripcion-error">
+            <span class="text-danger" id="descripcion-error" role="alert"><?php echo $error_modelo; ?></span>
           </div>
 
           <div class="form-group">
@@ -156,6 +144,7 @@ if (isset($_POST['registrar'])) {
 
   <!-- Template custom -->
   <script src="js/script.js"></script>
+  <script src="../js/validarclasificacion.js"></script>
 
   </div><!-- Body inner end -->
 </body>

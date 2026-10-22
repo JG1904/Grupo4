@@ -39,7 +39,7 @@ class insertar_tipodeduccion
         }
 
       } else {
-        header("Location: addtipodeduccion_admin.php?msg3=danger");
+        header("Location: addtipodeduccion_admin.php?msg1=insert");
         exit();
       }
     }

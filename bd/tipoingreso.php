@@ -14,20 +14,20 @@ class tipoingreso
 
   public function tipoingreso()
   {
-      $query = "SELECT * FROM tipo_ingresos ORDER BY tipo_ingresos ASC";
-      $result = pg_query($this->con, $query);
+    $query = "SELECT * FROM tipo_ingresos ORDER BY tipo_ingresos ASC";
+    $result = pg_query($this->con, $query);
       
-      if ($result && pg_num_rows($result) > 0) {
+    if ($result && pg_num_rows($result) > 0) {
 
-        $data = array();
-        while ($row = pg_fetch_assoc($result)) {
-               $data[] = $row;
-        }
+      $data = array();
+      while ($row = pg_fetch_assoc($result)) {
+        $data[] = $row;
+      }
 
-        return $data;
-      } else {  
-          echo "<script>swal('No hay registros encontrados');</script>";
-          return [];
+      return $data;
+    } else {
+        echo "<script>swal('No hay registros encontrados');</script>";
+        return [];
       }
   }
 }

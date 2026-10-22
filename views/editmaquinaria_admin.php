@@ -44,11 +44,7 @@ if ($machinery !== null) {
   <title>Editar maquinaria - Ingeniería Grupo 4</title>
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<<<<<<< HEAD
   <link rel="icon" type="image/png" href="../images/logopal.png">
-=======
-  <link rel="icon" type="image/png" href="../images/logopal.jpg">
->>>>>>> f130c6424f5de327e97d429efac4d36f3c16fbcf
   <link rel="stylesheet" href="../plugins/bootstrap/bootstrap.min.css">
   <link rel="stylesheet" href="../plugins/fontawesome/css/all.min.css">
   <link rel="stylesheet" href="../plugins/animate-css/animate.css">
@@ -61,11 +57,7 @@ if ($machinery !== null) {
 <body>
   <?php include 'header.php'; ?>
 
-<<<<<<< HEAD
   <div id="banner-area" class="banner-area" style="background-image:url(../images/banner/banner.png)">
-=======
-  <div id="banner-area" class="banner-area" style="background-image:url(../images/banner/bombero2.jpg)">
->>>>>>> f130c6424f5de327e97d429efac4d36f3c16fbcf
     <div class="banner-text">
       <div class="container">
         <div class="row">
@@ -101,7 +93,7 @@ if ($machinery !== null) {
           <div class="form-group">
             <label for="descripcion">Clasificación de la maquinaria:</label>
             <select class="form-control" id="descripcion" name="descripcion" required>
-              <option value="">Seleccione</option>
+              <option value="" disabled>Seleccione</option>
               <?php foreach ($descriptions as $option) { ?>
                 <option value="<?php echo htmlspecialchars($option['id'], ENT_QUOTES, 'UTF-8'); ?>" <?php echo (string) $machinery['id_descripcion'] === (string) $option['id'] ? 'selected' : ''; ?>>
                   <?php echo htmlspecialchars($option['descripcion_maquinaria'], ENT_QUOTES, 'UTF-8'); ?>
@@ -113,7 +105,7 @@ if ($machinery !== null) {
           <div class="form-group">
             <label for="modelo">Modelo de la maquinaria:</label>
             <select class="form-control" id="modelo" name="modelo" required>
-              <option value="">Seleccione</option>
+              <option value="" disabled>Seleccione</option>
               <?php foreach ($models as $option) { ?>
                 <option value="<?php echo htmlspecialchars($option['id'], ENT_QUOTES, 'UTF-8'); ?>" <?php echo (string) $machinery['id_modelo'] === (string) $option['id'] ? 'selected' : ''; ?>>
                   <?php echo htmlspecialchars($option['modelo_maquinaria'], ENT_QUOTES, 'UTF-8'); ?>
@@ -125,7 +117,7 @@ if ($machinery !== null) {
           <div class="form-group">
             <label for="marca">Marca de la maquinaria:</label>
             <select class="form-control" id="marca" name="marca" required>
-              <option value="">Seleccione</option>
+              <option value="" disabled>Seleccione</option>
               <?php foreach ($brands as $option) { ?>
                 <option value="<?php echo htmlspecialchars($option['id'], ENT_QUOTES, 'UTF-8'); ?>" <?php echo (string) $machinery['id_marca'] === (string) $option['id'] ? 'selected' : ''; ?>>
                   <?php echo htmlspecialchars($option['marca_maquinaria'], ENT_QUOTES, 'UTF-8'); ?>
@@ -152,7 +144,7 @@ if ($machinery !== null) {
           <div class="form-group">
             <label for="propietario">Empresa propietaria:</label>
             <select class="form-control" id="propietario" name="propietario" required>
-              <option value="">Seleccione</option>
+              <option value="" disabled>Seleccione</option>
               <?php foreach ($owners as $option) { ?>
                 <option value="<?php echo htmlspecialchars($option['id'], ENT_QUOTES, 'UTF-8'); ?>" <?php echo (string) $machinery['id_propiedad'] === (string) $option['id'] ? 'selected' : ''; ?>>
                   <?php echo htmlspecialchars($option['propiedad_maquinaria'], ENT_QUOTES, 'UTF-8'); ?>
@@ -164,7 +156,7 @@ if ($machinery !== null) {
           <div class="form-group">
             <label for="operativa">Estatus de operatividad:</label>
             <select class="form-control" id="operativa" name="operativa" required>
-              <option value="">Seleccione</option>
+              <option value="" disabled>Seleccione</option>
               <?php foreach ($statuses as $option) { ?>
                 <option value="<?php echo htmlspecialchars($option['id'], ENT_QUOTES, 'UTF-8'); ?>" <?php echo (string) $machinery['operativa'] === (string) $option['id'] ? 'selected' : ''; ?>>
                   <?php echo htmlspecialchars($option['nombre'], ENT_QUOTES, 'UTF-8'); ?>

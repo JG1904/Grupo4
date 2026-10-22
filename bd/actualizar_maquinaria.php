@@ -118,7 +118,7 @@ class actualizar_maquinaria
        SET id_descripcion = $1, id_modelo = $2, id_marca = $3, serial_motor = $4,
            serial_chasis = $5, placa = $6, id_propiedad = $7, operativa = $8, foto = $9
        WHERE id = $10',
-      array($descripcion, $modelo, $marca, $serialMotor, $serialChasis, $placa, $propietario, $operativa, $photoPath, $id)
+      array($descripcion, $modelo, $marca, $serialmotor, $serialchasis, $placa, $propietario, $operativa, $photoPath, $id)
     );
 
     if (!$result) {

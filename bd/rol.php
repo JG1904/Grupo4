@@ -16,17 +16,18 @@ class rol
   {
     $query = "SELECT * FROM roles";
     $result = pg_query($this->con, $query);
+
     if ($result && pg_num_rows($result) > 0) {
       $data = array();
       while ($row = pg_fetch_assoc($result)) {
-             $data[] = $row;
+        $data[] = $row;
       }
 
-     return $data;
-      }else
-      {  $alerta1 = "<script>swal('No hay registros encontrados');</script>";
-         echo $alerta1;
-      }
+      return $data;
+    } else {  
+        $alerta1 = "<script>swal('No hay registros encontrados');</script>";
+        echo $alerta1;
+    }
   }
 }
 ?>

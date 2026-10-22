@@ -1,5 +1,4 @@
 <?php  
-<<<<<<< HEAD
 include "../bd/actualizar_usuario.php";
 $a = new actualizar_usuario();
 include "../bd/sesion.php";
@@ -13,27 +12,10 @@ $c = new usuario1();
 $e = new rol();
 $f = new estado();
 
-=======
-      include "../bd/actualizar_usuario.php";
-      $a = new actualizar_usuario();
-      include "../bd/sesion.php";
-      include "../bd/usuario1.php";
-      include "../bd/rol.php";
-      include "../bd/estado.php";
-      $d = new sesion();
-      $t = $d->sesion(); 
-      $c = new usuario1();
-      $e = new rol();
-      $f = new estado();
->>>>>>> f130c6424f5de327e97d429efac4d36f3c16fbcf
 $error_cedula = '';
 $error_clave = '';
 $error_rol = '';
 $patron = "#.*^(?=.{8,20})(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*\W).*$#";
-<<<<<<< HEAD
-
-=======
->>>>>>> f130c6424f5de327e97d429efac4d36f3c16fbcf
 if(isset($_GET['editId']) && !empty($_GET['editId'])) 
   {
     $editId = $_GET['editId'];
@@ -67,10 +49,6 @@ if(isset($_GET['editId']) && !empty($_GET['editId']))
       $insertar = $a->actualizar_usuario($_POST);
     }
     
-<<<<<<< HEAD
-=======
-  
->>>>>>> f130c6424f5de327e97d429efac4d36f3c16fbcf
 }
 
 ?>
@@ -82,11 +60,7 @@ if(isset($_GET['editId']) && !empty($_GET['editId']))
      <!-- Basic Page Needs
    ================================================== -->
      <meta charset="utf-8">
-<<<<<<< HEAD
      <title>Editar usuarios - Ingeniería Grupo 4</title>
-=======
-     <title>Editar usuarios - CAPUCLA</title>
->>>>>>> f130c6424f5de327e97d429efac4d36f3c16fbcf
    
      <!-- Mobile Specific Metas
    ================================================== -->
@@ -98,11 +72,7 @@ if(isset($_GET['editId']) && !empty($_GET['editId']))
    
      <!-- Favicon
    ================================================== -->
-<<<<<<< HEAD
      <link rel="icon" type="image/png" href="../images/logopal.png">
-=======
-     <link rel="icon" type="image/png" href="../images/logopal.jpg">
->>>>>>> f130c6424f5de327e97d429efac4d36f3c16fbcf
    
      <!-- CSS
    ================================================== -->
@@ -130,11 +100,7 @@ if(isset($_GET['editId']) && !empty($_GET['editId']))
 <?php
    include 'header.php';
 ?>
-<<<<<<< HEAD
    <div id="banner-area" class="banner-area" style="background-image:url(../images/banner/banner.png)">
-=======
-   <div id="banner-area" class="banner-area" style="background-image:url(../images/banner/bombero2.jpg)">
->>>>>>> f130c6424f5de327e97d429efac4d36f3c16fbcf
 <div class="banner-text">
 <div class="container">
     <div class="row">
@@ -148,7 +114,6 @@ if(isset($_GET['editId']) && !empty($_GET['editId']))
 </div><!-- Banner text end -->
 </div><!-- Banner area end --> 
 
-<<<<<<< HEAD
 <section id="main-container" class="main-container pb-4">
   <div class="container">
     <?php
@@ -244,107 +209,6 @@ if(isset($_GET['editId']) && !empty($_GET['editId']))
 <?php
 include('footer.php');
 ?>
-=======
-   <section id="main-container" class="main-container pb-4">
-     <div class="container">
-      <?php
-     if (isset($_GET['msg2']) == "danger") {
-      echo "<div class='alert alert-danger alert-dismissible'>
-              <button type='button' class='close' data-dismiss='alert'>&times;</button>
-              Tu contraseña no se actualizó. Recuerda que debe tener una letra mayúscula, un número y un caracter especial
-            </div>";
-    }
-    ?>
-       <div class="row text-center">
-         <div class="col-lg-12">
-           <h3 class="section-sub-title">Editar información de usuarios</h3>
-         </div>
-       </div>
-       <div class='alert alert-warning alert-dismissible'>
-            <button type='button' class='close'>&times;</button>
-            Las claves deben tener al menos una letra mayúscula, un número y un caracter especial
-          </div>
-       <!--/ Title row end -->
-       <div class="container">
-     
-
-
-  <form action="editusuario_admin.php" onsubmit="return funcion()" name="formulario" id="formulario" method="POST">
-    <div class="form-group">
-    <label> Cédula </label>
-    <input readonly="" value="<?php echo $b['cedula'];?>" type="text" onkeypress="return (event.charCode >= 48 && event.charCode <= 57)" onkeypress="return isNumberKey(event)" minlength="7" maxlength="8" name="cedula" class="form-control">
-    <span class="text-danger"><?php echo $error_cedula; ?></span>
-    </div>
-    <div class="form-group">
-    <label>Clave </label>
-    <input type="password" value="<?php echo $b['clave'];?>" maxlength="10" name="clave" id="myInput" class="form-control"> 
-    <span class="text-danger"><?php echo $error_clave; ?></span>  
-    </div>
-    <div class="form-group">
-    <input type="checkbox" onclick="myFunction()"> Ver clave
-    </div>
-    <div class="form-group">
-      <label for="">Rol</label>
-      <select class="form-control"  name="rol">
-                     <?php
-                         $query = $e ->rol();
-                         foreach ($query as $fila) 
-                         {
-                            if ($b['rol'] == $fila['id_rol']) 
-                            {
-                              $cond = "selected=selected";
-                            }
-                            else 
-                            {
-                              $cond = "";  
-                            }
-                            echo "<option value='".$fila['id_rol']."'$cond>".$fila['nombre']."</option>";
-                         }
-                    
-                     ?>
-                     
-            </select>
-            <span class="text-danger"><?php echo $error_rol; ?></span>  
-    </div>
-    <div class="form-group">
-    <label for="">Estatus</label>
-<select class="form-control" name="sta">
-    <?php
-    $querys = $f->estado();
-    $count = count($querys); // Get the total number of options
-    
-    foreach ($querys as $key => $fila) {
-        if ($b['estatus1'] == $fila['codigo_estado']) {
-            $cond = "selected=selected";
-        } else {
-            $cond = "";
-        }
-        
-        // Exclude the last option
-        if ($key != $count - 1) {
-            echo "<option value='" . $fila['codigo_estado'] . "' $cond>" . $fila['estado'] . "</option>";
-        }
-    }
-    ?>
-</select>
-            <br>
-      <Center><input type="submit" name="update" class="btn btn-primary" value="Actualizar"></Center>
-    </div>
-    
-  </form>
-    
-  </form>
-</div>
-     </div><!-- Container end -->
-   </section><!-- Main container end -->
-<br>
-<br>
-<?php
-include('footer.php');
-?>
-   
-   
->>>>>>> f130c6424f5de327e97d429efac4d36f3c16fbcf
      <!-- Javascript Files
      ================================================== -->
    
@@ -370,8 +234,4 @@ include('footer.php');
      </div><!-- Body inner end -->
      </body>
    
-<<<<<<< HEAD
      </html>
-=======
-     </html>
->>>>>>> f130c6424f5de327e97d429efac4d36f3c16fbcf

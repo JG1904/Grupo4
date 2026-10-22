@@ -10,6 +10,7 @@ $g = new consulta_descripcionmaquinaria();
 
 $error_nombre = '';
 $b = []; 
+$nombre_modelo = '';
 
 $editId = $_GET['editId'] ?? $_POST['id'] ?? null;
 
@@ -22,9 +23,10 @@ if (!empty($editId)) {
 
 if (isset($_POST['actualizar'])) {
     $nombre_modelo = trim($_POST["descripcion_maquinaria"] ?? '');
+    $b['descripcion_maquinaria'] = $nombre_modelo;
 
-    if (empty($nombre_modelo)) {
-        $error_nombre = "<p>Ingrese la clasificación de la maquinaria</p>";
+    if ($nombre_modelo === '') {
+        $error_nombre = "<p>Este campo es obligatorio. Ingresa la clasificación de la maquinaria.</p>";
     } else if (strlen($nombre_modelo) < 2) {
         $error_nombre = "<p>El número de caracteres en el campo de clasificación no puede ser menor a 2.</p>";
     } else if (strlen($nombre_modelo) > 100) {
@@ -45,11 +47,7 @@ if (isset($_POST['actualizar'])) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
 
   <!-- Favicon -->
-<<<<<<< HEAD
   <link rel="icon" type="image/png" href="../images/logopal.png">
-=======
-  <link rel="icon" type="image/png" href="../images/logopal.jpg">
->>>>>>> f130c6424f5de327e97d429efac4d36f3c16fbcf
 
   <!-- CSS -->
   <link rel="stylesheet" href="../plugins/bootstrap/bootstrap.min.css">
@@ -61,18 +59,13 @@ if (isset($_POST['actualizar'])) {
   <link rel="stylesheet" href="../css/style.css">
 
   <script src="../js/sweetalert.js"></script>
-  <script type="text/javascript" src="../js/formulariomarca.js"></script>
 </head>
 
 <body>
 
   <?php include 'header.php'; ?>
 
-<<<<<<< HEAD
   <div id="banner-area" class="banner-area" style="background-image:url(../images/banner/banner.png)">
-=======
-  <div id="banner-area" class="banner-area" style="background-image:url(../images/banner/bombero2.jpg)">
->>>>>>> f130c6424f5de327e97d429efac4d36f3c16fbcf
     <div class="banner-text">
       <div class="container">
         <div class="row">
@@ -88,7 +81,6 @@ if (isset($_POST['actualizar'])) {
 
   <section id="main-container" class="main-container pb-4">
     <div class="container">
-<<<<<<< HEAD
       
       <?php if (isset($_GET['error']) && $_GET['error'] == 'duplicado'): ?>
         <script>
@@ -104,8 +96,6 @@ if (isset($_POST['actualizar'])) {
         </div>
       <?php endif; ?>
 
-=======
->>>>>>> f130c6424f5de327e97d429efac4d36f3c16fbcf
       <div class="row text-center">
         <div class="col-lg-12">
           <h3 class="section-sub-title">Editar información de clasificación de maquinaria</h3>
@@ -113,16 +103,16 @@ if (isset($_POST['actualizar'])) {
       </div>
 
       <div class="container">
-        <form action="editdescripcionmaquinaria_admin.php?editId=<?php echo htmlspecialchars($editId); ?>" onsubmit="return funcion()" id="formulario" name="formulario" method="POST">
+        <form action="editdescripcionmaquinaria_admin.php?editId=<?php echo htmlspecialchars($editId, ENT_QUOTES, 'UTF-8'); ?>" onsubmit="return validarClasificacion()" id="formulario" name="formulario" method="POST" novalidate>
           
           <div class="form-group">
             <label for="descripcion_maquinaria">Nombre de clasificación de maquinaria:</label>
-            <input type="text" class="form-control" name="descripcion_maquinaria" id="descripcion_maquinaria" value="<?php echo isset($b['descripcion_maquinaria']) ? htmlspecialchars($b['descripcion_maquinaria']) : ''; ?>">
-            <span class="text-danger"><?php echo $error_nombre; ?></span>
+            <input type="text" class="form-control" name="descripcion_maquinaria" id="descripcion_maquinaria" minlength="2" maxlength="100" value="<?php echo htmlspecialchars($b['descripcion_maquinaria'] ?? '', ENT_QUOTES, 'UTF-8'); ?>" required aria-describedby="descripcion-error">
+            <span class="text-danger" id="descripcion-error" role="alert"><?php echo $error_nombre; ?></span>
           </div>
           
           <div class="form-group">
-            <input type="hidden" name="id" value="<?php echo htmlspecialchars($editId); ?>">
+            <input type="hidden" name="id" value="<?php echo htmlspecialchars((string) $editId, ENT_QUOTES, 'UTF-8'); ?>">
             <center>
               <input name="actualizar" type="submit" class="btn btn-primary" value="Actualizar">
             </center>
@@ -144,10 +134,7 @@ if (isset($_POST['actualizar'])) {
   <script src="../plugins/colorbox/jquery.colorbox.js"></script>
   <script src="../plugins/shuffle/shuffle.min.js" defer></script>
   <script src="../js/script.js"></script>
+  <script src="../js/validarclasificacion.js"></script>
 
 </body>
-<<<<<<< HEAD
 </html>
-=======
-</html>
->>>>>>> f130c6424f5de327e97d429efac4d36f3c16fbcf

@@ -105,7 +105,7 @@ if (isset($_POST['registrar'])) {
         }
         ?>
 
-        <form action="addtipoingreso_admin.php" onsubmit="return funcion()" id="formulario" name="formulario" method="POST">
+        <form action="addtipoingreso_admin.php" onsubmit="return validarTipoIngreso()" id="formulario" name="formulario" method="POST">
           <div class="form-group">
             <label for="nombre">Nombre del tipo de ingreso:</label>
             <input type="text" class="form-control" name="tipo_ingreso" id="tipo_ingreso" value="<?php echo isset($b['tipo_ingreso']) ? $b['tipo_ingreso'] : ''; ?>">
@@ -148,7 +148,7 @@ if (isset($_POST['registrar'])) {
 
   <!-- Template custom -->
   <script src="js/script.js"></script>
-
+  <script src="../js/validaciones_catalogo.js"></script>
   </div><!-- Body inner end -->
 </body>
 

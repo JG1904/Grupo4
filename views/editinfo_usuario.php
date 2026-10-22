@@ -7,11 +7,7 @@
      <!-- Basic Page Needs
    ================================================== -->
      <meta charset="utf-8">
-<<<<<<< HEAD
      <title>Editar información personal - Ingeniería Grupo 4</title>
-=======
-     <title>Editar información personal - CAPUCLA</title>
->>>>>>> f130c6424f5de327e97d429efac4d36f3c16fbcf
    
      <!-- Mobile Specific Metas
    ================================================== -->
@@ -23,11 +19,7 @@
    
      <!-- Favicon
    ================================================== -->
-<<<<<<< HEAD
      <link rel="icon" type="image/png" href="../images/logopal.png">
-=======
-     <link rel="icon" type="image/png" href="../images/logopal.jpg">
->>>>>>> f130c6424f5de327e97d429efac4d36f3c16fbcf
    
      <!-- CSS
    ================================================== -->
@@ -51,27 +43,13 @@
 <?php
    include 'header1.php';
 ?>
-<<<<<<< HEAD
    <div id="banner-area" class="banner-area" style="background-image:url(../images/banner/banner.png)">
-=======
-   <div id="banner-area" class="banner-area" style="background-image:url(../images/banner/bombero2.jpg)">
->>>>>>> f130c6424f5de327e97d429efac4d36f3c16fbcf
 <div class="banner-text">
 <div class="container">
     <div class="row">
       <div class="col-lg-12">
           <div class="banner-heading">
             <h1 class="banner-title">Usuarios</h1>
-<<<<<<< HEAD
-=======
-            <!-- <nav aria-label="breadcrumb">
-                <ol class="breadcrumb justify-content-center">
-                  <li class="breadcrumb-item"><a href="#">Home</a></li>
-                  <li class="breadcrumb-item"><a href="#">company</a></li>
-                  <li class="breadcrumb-item active" aria-current="page">Our Team</li>
-                </ol>
-            </nav> -->
->>>>>>> f130c6424f5de327e97d429efac4d36f3c16fbcf
           </div>
       </div><!-- Col end -->
     </div><!-- Row end -->
