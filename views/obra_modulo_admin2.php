@@ -467,6 +467,10 @@ if (isset($modulos[$moduloId]) && $obra !== null) {
     $totalDeduccionesBs += (float) $deduccion['monto_deducciones_bs'];
   }
   $deduccionesDisponibles = is_array($opciones['deducciones'] ?? null) ? $opciones['deducciones'] : array();
+
+  // Validación del indicador res_social_como_gasto
+  $resSocialEsGasto = isset($obra['res_social_como_gasto']) && ($obra['res_social_como_gasto'] === 't' || $obra['res_social_como_gasto'] === true);
+
   if ($editingDeduccionId === '') {
     $tiposConfigurados = array();
     foreach ($deduccionesIngresos as $deduccionExistente) {
@@ -474,8 +478,28 @@ if (isset($modulos[$moduloId]) && $obra !== null) {
     }
     $deduccionesDisponibles = array_values(array_filter(
       $deduccionesDisponibles,
-      function ($tipo) use ($tiposConfigurados) {
-        return !isset($tiposConfigurados[(string) $tipo['id']]);
+      function ($tipo) use ($tiposConfigurados, $resSocialEsGasto) {
+        $nombreDedUpper = strtoupper($tipo['tipo_deduccion']);
+        
+        // Si ya está configurada, se oculta
+        if (isset($tiposConfigurados[(string) $tipo['id']])) {
+          return false;
+        }
+        
+        // Si la responsabilidad social se maneja como gasto operativo, se oculta de las deducciones de ingreso
+        if ($resSocialEsGasto && (strpos($nombreDedUpper, 'CRS') !== false || strpos($nombreDedUpper, 'RESPONSABILIDAD SOCIAL') !== false)) {
+          return false;
+        }
+
+        // Validación de anticipos requeridos (se ocultan si no están cargados)
+        if (strpos($nombreDedUpper, '50%') !== false && empty($anticiposRegistrados['ANTICIPO-50%'])) {
+          return false;
+        }
+        if (strpos($nombreDedUpper, '20%') !== false && empty($anticiposRegistrados['ANTICIPO-20%'])) {
+          return false;
+        }
+
+        return true;
       }
     ));
   }
@@ -804,7 +828,15 @@ if ($esModuloProyectado) {
                 <div class="obra-module-table">
                   <table class="table table-bordered table-striped">
                     <thead>
-                      <tr><th>Importar</th><?php foreach ($camposVistaPrevia[$moduloId] as $campo => $etiqueta) { ?><th><?php echo $escape($etiqueta); ?></th><?php } ?></tr>
+                      <tr>
+                        <th>
+                          <input type="checkbox" id="seleccionar_todas" checked title="Marcar/Desmarcar todos" aria-label="Marcar o desmarcar todos">
+                          Importar
+                        </th>
+                        <?php foreach ($camposVistaPrevia[$moduloId] as $campo => $etiqueta) { ?>
+                          <th><?php echo $escape($etiqueta); ?></th>
+                        <?php } ?>
+                      </tr>
                     </thead>
                     <tbody>
                       <?php foreach ($importPreview as $indice => $filaImportada) { ?>
@@ -833,11 +865,19 @@ if ($esModuloProyectado) {
                 </div>
                 <button type="submit" name="confirmar_importacion" class="btn btn-primary">Confirmar e importar</button>
               </form>
+              <script>
+                document.getElementById('seleccionar_todas').addEventListener('change', function () {
+                  var checkboxes = document.querySelectorAll('input[name^="import_rows"][name$="[incluir]"]');
+                  for (var i = 0; i < checkboxes.length; i++) {
+                    checkboxes[i].checked = this.checked;
+                  }
+                });
+              </script>
             <?php } ?>
           </section>
         <?php } ?>
 
-        <?php if (in_array($moduloId, array('ingresos', 'gastos'), true)) { ?>
+        <?php if (in_array($moduloId, array('ingresos', 'gastos'), true) && !($moduloId === 'gastos' && $editingGastoId === '')) { ?>
         <h4><?php echo $editingGastoId !== '' ? 'Editar gasto' : ($editingIngresoId !== '' ? 'Editar ingreso' : 'Registrar información'); ?></h4>
         <form class="obra-module-form" method="POST" action="obra_modulo_admin.php?obraId=<?php echo rawurlencode($obraId); ?>&modulo=<?php echo rawurlencode($moduloId); ?><?php echo $editingGastoId !== '' ? '&editarGasto=' . rawurlencode($editingGastoId) : ($editingIngresoId !== '' ? '&editarIngreso=' . rawurlencode($editingIngresoId) : ''); ?>">
           <?php if ($moduloId === 'ingresos') { ?>
@@ -1000,164 +1040,124 @@ if ($esModuloProyectado) {
             </table>
           </div>
         <?php } ?>
-        <?php if ($moduloId === 'ingresos' && !$queryError) { ?>
-          <section class="mt-5" aria-labelledby="deducciones-ingreso-titulo">
-            <h4 id="deducciones-ingreso-titulo">Deducciones de ingresos</h4>
-            <p class="text-muted">Cada deducción se configura una vez por obra y se calcula sobre el total acumulado de ingresos registrados. Los porcentajes se actualizan automáticamente al agregar o editar ingresos.</p>
-            <details class="mb-4" open>
-              <summary class="h5">Vista previa de deducciones fiscales-parafiscales (prueba)</summary>
-              <div class="alert alert-warning mt-3" role="status">
-                Las bases parten de los ingresos de esta obra. Puedes cambiar estos montos solo para probar; la simulación no guarda ni modifica los ingresos o deducciones reales.
-              </div>
-              <div class="row">
-                <?php foreach (array(
-                  'FACTURACION' => 'Facturación',
-                  'ANTICIPO-50%' => 'Anticipo 50%',
-                  'ANTICIPO-20%' => 'Anticipo 20%'
-                ) as $tipoIngresoPrueba => $etiquetaIngresoPrueba) { ?>
-                  <?php
-                    $idCampoPrueba = 'prueba_' . strtolower(str_replace(array('-', '%'), array('_', ''), $tipoIngresoPrueba));
-                    $idTasaPrueba = $idCampoPrueba . '_tasa';
-                    $baseIngresoPrueba = $basesPruebaDeducciones[$tipoIngresoPrueba];
-                    $tasaIngresoPrueba = (float) $baseIngresoPrueba['monto_usd'] > 0
-                      ? (float) $baseIngresoPrueba['monto_bs'] / (float) $baseIngresoPrueba['monto_usd']
-                      : 0;
-                  ?>
-                  <div class="col-md-4 form-group">
-                    <label for="<?php echo $escape($idCampoPrueba); ?>"><?php echo $escape($etiquetaIngresoPrueba); ?> (Bs.)</label>
-                    <input class="form-control deduccion-prueba-input" type="number" id="<?php echo $escape($idCampoPrueba); ?>" min="0" step="0.01" value="<?php echo $escape($baseIngresoPrueba['monto_bs']); ?>">
-                    <label class="mt-2" for="<?php echo $escape($idTasaPrueba); ?>">Tasa BCV (Bs./USD)</label>
-                    <input class="form-control deduccion-prueba-input" type="number" id="<?php echo $escape($idTasaPrueba); ?>" min="0" step="0.0001" value="<?php echo $escape($tasaIngresoPrueba); ?>">
-                  </div>
-                <?php } ?>
-                <div class="col-md-4 form-group">
-                  <label for="prueba_numero_obras">Número de obras (aseo municipal)</label>
-                  <input class="form-control deduccion-prueba-input" type="number" id="prueba_numero_obras" min="1" step="1" value="2">
-                </div>
-              </div>
-              <div class="table-responsive">
-                <table class="table table-bordered table-striped">
-                  <thead>
-                    <tr>
-                      <th>Deducción</th>
-                      <th>Ingreso que la habilita / base</th>
-                      <th>Porcentaje de prueba</th>
-                      <th>Monto (Bs.)</th>
-                      <th>Equivalente (USD)</th>
-                    </tr>
-                  </thead>
-                  <tbody id="deducciones-prueba-resultados">
-                    <tr><td colspan="5">Calculando vista previa…</td></tr>
-                  </tbody>
-                  <tfoot>
-                    <tr>
-                      <th colspan="3">Total calculable (excluye conceptos sin fórmula)</th>
-                      <th id="deducciones-prueba-total-bs">—</th>
-                      <th id="deducciones-prueba-total-usd">—</th>
-                    </tr>
-                  </tfoot>
-                </table>
-              </div>
-              <p id="deducciones-prueba-estado" class="text-muted" role="status" aria-live="polite"></p>
-            </details>
-            <div class="alert alert-info" role="status">
-              Base acumulada: <strong><?php echo $escape($importe($baseIngresosDeducciones['total_bs'])); ?> Bs.</strong>
-              (<?php echo $escape(number_format((float) $baseIngresosDeducciones['total_divisa'], 8, ',', '.')); ?> USD).
-              Deducciones acumuladas: <strong><?php echo $escape($importe($totalDeduccionesBs)); ?> Bs.</strong>
-              (<?php echo $escape(number_format($totalDeduccionesUSD, 8, ',', '.')); ?> USD).
-              Los montos en USD usan la reconversión histórica BCV de cada ingreso.
-            </div>
-            
-            <?php if (count($deduccionesDisponibles) === 0 && $deduccionEditar === null) { ?>
-              <div class="alert alert-info" role="status">No hay tipos de deducción activos que apliquen a la configuración de esta obra.</div>
-            <?php } else { ?>
-              <form class="obra-module-form" method="POST" action="obra_modulo_admin.php?obraId=<?php echo rawurlencode($obraId); ?>&modulo=ingresos">
-                <div class="form-group">
-                  <label for="tipo_deduccion">Tipo de deducción:</label>
-                  <select class="form-control" id="tipo_deduccion" name="tipo_deduccion" required>
-                    <option value="" disabled <?php echo empty($_POST['tipo_deduccion']) && $deduccionEditar === null ? 'selected' : ''; ?>>Seleccione una deducción</option>
-                    <?php 
-                      $listaDeduccionesMostrar = $deduccionEditar === null ? $deduccionesDisponibles : $opciones['deducciones'];
-                      foreach ($listaDeduccionesMostrar as $deduccion) { 
-                        $nombreDedUpper = strtoupper($deduccion['tipo_deduccion']);
-                        $requiere50 = (strpos($nombreDedUpper, '50%') !== false && empty($anticiposRegistrados['ANTICIPO-50%']));
-                        $requiere20 = (strpos($nombreDedUpper, '20%') !== false && empty($anticiposRegistrados['ANTICIPO-20%']));
-                        $estaDeshabilitado = $requiere50 || $requiere20;
-                        
-                        $etiquetaExtra = '';
-                        if ($requiere50) $etiquetaExtra = ' (Requiere registrar Anticipo 50% previamente)';
-                        if ($requiere20) $etiquetaExtra = ' (Requiere registrar Anticipo 20% previamente)';
-                    ?>
-                      <option value="<?php echo $escape($deduccion['id']); ?>" 
-                        <?php echo $estaDeshabilitado ? 'disabled' : ''; ?>
-                        <?php echo (string) ($_POST['tipo_deduccion'] ?? ($deduccionEditar['tipo_deduccion'] ?? '')) === (string) $deduccion['id'] ? 'selected' : ''; ?>>
-                        <?php echo $escape($deduccion['tipo_deduccion'] . $etiquetaExtra); ?>
-                      </option>
-                    <?php } ?>
-                  </select>
-                </div>
-                <div class="form-group">
-                  <label for="porcentaje_deduccion">Porcentaje:</label>
-                  <input class="form-control" type="text" inputmode="decimal" id="porcentaje_deduccion" name="porcentaje" maxlength="8" pattern="[0-9]+([,][0-9]{1,4})?" value="<?php echo $escape($_POST['porcentaje'] ?? ($deduccionEditar !== null && $deduccionEditar['porcentaje'] !== null ? number_format((float) $deduccionEditar['porcentaje'], 4, ',', '') : '')); ?>" autocomplete="off" aria-describedby="deduccion_entrada_ayuda">
-                </div>
-                <div class="form-group">
-                  <label for="monto_deduccion_divisa">Monto de deducción en divisa (USD):</label>
-                  <input class="form-control" type="text" inputmode="decimal" id="monto_deduccion_divisa" name="monto_divisa" maxlength="23" pattern="[0-9]+([,][0-9]{1,8})?" value="<?php echo $escape($_POST['monto_divisa'] ?? ($deduccionEditar !== null && $deduccionEditar['monto_divisa'] !== null ? number_format((float) $deduccionEditar['monto_divisa'], 8, ',', '') : '')); ?>" autocomplete="off" aria-describedby="deduccion_entrada_ayuda">
-                </div>
-                <small id="deduccion_entrada_ayuda" class="form-text text-muted">Ingresa un porcentaje sobre todos los ingresos acumulados o un monto fijo en USD. Al escribir en uno, el otro se borrará.</small>
-                <div class="form-group">
-                  <label for="monto_deduccion_bs">Monto de deducción (Bs.):</label>
-                  <input class="form-control" type="text" id="monto_deduccion_bs" data-total-bs="<?php echo $escape($baseIngresosDeducciones['total_bs']); ?>" data-total-usd="<?php echo $escape($baseIngresosDeducciones['total_divisa']); ?>" readonly>
-                  <small id="deduccion_calculo_estado" class="form-text text-muted" role="status" aria-live="polite">El cálculo usa el total acumulado de ingresos de la obra.</small>
-                </div>
-                <?php if ($editingDeduccionId !== '' && $deduccionEditar !== null) { ?>
-                  <input type="hidden" name="deduccion_id" value="<?php echo $escape($editingDeduccionId); ?>">
-                  <button type="submit" name="actualizar_deduccion" class="btn btn-primary">Guardar cambios</button>
-                  <a href="obra_modulo_admin.php?obraId=<?php echo rawurlencode($obraId); ?>&modulo=ingresos" class="btn btn-outline-secondary">Cancelar</a>
-                <?php } else { ?>
-                  <button type="submit" name="guardar_deduccion" class="btn btn-primary">Registrar deducción</button>
-                <?php } ?>
-              </form>
-            <?php } ?>
+<?php if ($moduloId === 'ingresos' && !$queryError) { ?>
+  <section class="mt-5" aria-labelledby="deducciones-ingreso-titulo">
+    <h4 id="deducciones-ingreso-titulo">Deducciones y Retenciones de Ingresos</h4>
+    <p class="text-muted">
+      Configura las retenciones y deducciones fiscales de la obra. Al elegir una deducción, la fórmula y el porcentaje predeterminado se cargarán automáticamente, pudiendo ajustarlo manualmente si la obra lo requiere.
+    </p>
 
-            <h5 class="mt-4">Deducciones registradas</h5>
-            <?php if (count($deduccionesIngresos) === 0) { ?>
-              <p class="text-muted">Todavía no hay deducciones registradas para los ingresos de esta obra.</p>
-            <?php } else { ?>
-              <div class="obra-module-table">
-                <table class="table table-bordered table-striped">
-                  <thead>
-                    <tr>
-                      <th>Tipo de deducción</th>
-                      <th>Base acumulada (Bs.)</th>
-                      <th>Base acumulada (USD)</th>
-                      <th>Porcentaje</th>
-                      <th>Deducción (USD)</th>
-                      <th>Deducción (Bs.)</th>
-                      <th>Acciones</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <?php foreach ($deduccionesIngresos as $deduccion) { ?>
-                      <tr>
-                        <td><?php echo $escape($deduccion['tipo_deduccion']); ?></td>
-                        <td><?php echo $escape($importe($deduccion['total_bs'])); ?></td>
-                        <td><?php echo $escape(number_format((float) $deduccion['total_divisa'], 8, ',', '.')); ?></td>
-                        <td><?php echo $escape($deduccion['porcentaje'] === null ? '—' : number_format((float) $deduccion['porcentaje'], 4, ',', '.') . '%'); ?></td>
-                        <td><?php echo $escape(number_format((float) $deduccion['monto_divisa'], 8, ',', '.')); ?></td>
-                        <td><?php echo $escape(number_format((float) $deduccion['monto_deducciones_bs'], 2, ',', '.')); ?></td>
-                        <td><a href="obra_modulo_admin.php?obraId=<?php echo rawurlencode($obraId); ?>&modulo=ingresos&editarDeduccion=<?php echo rawurlencode($deduccion['id']); ?>" style="color: green" aria-label="Editar deducción <?php echo $escape($deduccion['tipo_deduccion']); ?>" title="Editar deducción"><i class="fas fa-edit" aria-hidden="true"></i></a></td>
-                      </tr>
-                    <?php } ?>
-                  </tbody>
-                </table>
-              </div>
-            <?php } ?>
-          </section>
-        <?php } ?>
-      <?php } ?>
+    <div class="alert alert-info" role="status">
+      Base acumulada registrada: <strong><?php echo $escape($importe($baseIngresosDeducciones['total_bs'])); ?> Bs.</strong>
+      (<?php echo $escape(number_format((float) $baseIngresosDeducciones['total_divisa'], 2, ',', '.')); ?> USD).
+      <br>
+      Total deducciones acumuladas: <strong><?php echo $escape($importe($totalDeduccionesBs)); ?> Bs.</strong>
+      (<?php echo $escape(number_format($totalDeduccionesUSD, 2, ',', '.')); ?> USD).
     </div>
+
+    <?php if (count($deduccionesDisponibles) === 0 && $deduccionEditar === null) { ?>
+      <div class="alert alert-warning" role="status">
+        Todas las deducciones activas para esta obra ya han sido configuradas o no hay tipos disponibles.
+      </div>
+    <?php } else { ?>
+  <form class="obra-module-form" method="POST" action="obra_modulo_admin.php?obraId=<?php echo rawurlencode($obraId); ?>&modulo=ingresos">
+  
+<div class="form-group">
+    <label for="fecha_deduccion">Fecha de la deducción / retención:</label>
+    <input class="form-control" type="date" id="fecha_deduccion" name="fecha_deduccion" value="<?php echo $escape($_POST['fecha_deduccion'] ?? ($deduccionEditar['fecha_deduccion'] ?? '')); ?>" max="<?php echo date('Y-m-d'); ?>" required>
+  </div>
+
+  <div class="form-group">
+    <label for="tipo_deduccion">Tipo de deducción / retención:</label>
+    <select class="form-control" id="tipo_deduccion" name="tipo_deduccion" required>
+      <option value="" disabled selected>Seleccione una deducción</option>
+      <?php 
+        $listaDeduccionesMostrar = $deduccionEditar === null ? $deduccionesDisponibles : $opciones['deducciones'];
+        foreach ($listaDeduccionesMostrar as $deduccion) { 
+          $nombreDedUpper = strtoupper($deduccion['tipo_deduccion']);
+          $requiere50 = (strpos($nombreDedUpper, '50%') !== false && empty($anticiposRegistrados['ANTICIPO-50%']));
+          $requiere20 = (strpos($nombreDedUpper, '20%') !== false && empty($anticiposRegistrados['ANTICIPO-20%']));
+          $estaDeshabilitado = $requiere50 || $requiere20;
+          
+          $etiquetaExtra = '';
+          if ($requiere50) $etiquetaExtra = ' (Requiere Anticipo 50% cargado)';
+          if ($requiere20) $etiquetaExtra = ' (Requiere Anticipo 20% cargado)';
+      ?>
+        <option value="<?php echo $escape($deduccion['id']); ?>" 
+          <?php echo $estaDeshabilitado ? 'disabled' : ''; ?>>
+          <?php echo $escape($deduccion['tipo_deduccion'] . $etiquetaExtra); ?>
+        </option>
+      <?php } ?>
+    </select>
+    <small id="deduccion_calculo_estado" class="form-text text-muted mt-1" role="status" aria-live="polite">
+      Selecciona una opción para aplicar automáticamente su fórmula.
+    </small>
+  </div>
+
+  <div class="form-group">
+    <label for="porcentaje_deduccion">Porcentaje (%):</label>
+    <input class="form-control" type="text" inputmode="decimal" id="porcentaje_deduccion" name="porcentaje" maxlength="8" placeholder="Ej. 2,0000" autocomplete="off">
+  </div>
+
+  <div class="form-group">
+    <label for="monto_deduccion_bs">Monto de deducción calculado (Bs.):</label>
+    <input class="form-control" type="text" id="monto_deduccion_bs" data-total-bs="<?php echo $escape($baseIngresosDeducciones['total_bs']); ?>" value="0,00" readonly>
+  </div>
+
+  <div class="form-group">
+    <label for="tasa_bcv_deduccion">Tasa BCV (Bs./USD):</label>
+    <input class="form-control" type="text" id="tasa_bcv_deduccion" name="tasa_bcv" value="" readonly>
+  </div>
+
+  <div class="form-group">
+    <label for="reconversion_deduccion">Reconversión (USD):</label>
+    <input class="form-control" type="text" id="reconversion_deduccion" name="reconversion" value="" readonly>
+    <small class="form-text text-muted">Calculado automáticamente según la tasa BCV de la fecha de la deducción.</small>
+  </div>
+
+  <button type="submit" name="guardar_deduccion" class="btn btn-warning text-white font-weight-bold">REGISTRAR DEDUCCIÓN</button>
+</form>
+    <?php } ?>
+
+    <h5 class="mt-4">Deducciones registradas</h5>
+    <?php if (count($deduccionesIngresos) === 0) { ?>
+      <p class="text-muted">Todavía no hay deducciones registradas para los ingresos de esta obra.</p>
+    <?php } else { ?>
+      <div class="obra-module-table">
+        <table class="table table-bordered table-striped">
+ <thead>
+  <tr>
+    <th>Fecha</th>
+    <th>Tipo de deducción</th>
+    <th>Porcentaje</th>
+    <th>Deducción (Bs.)</th>
+    <th>Tasa BCV</th>
+    <th>Reconversión (USD)</th>
+    <th>Acciones</th>
+  </tr>
+</thead>
+<tbody>
+  <?php foreach ($deduccionesIngresos as $deduccion) { ?>
+    <tr>
+      <td><?php echo $escape(date('d/m/Y', strtotime($deduccion['fecha_deduccion'] ?? 'now'))); ?></td>
+      <td><?php echo $escape($deduccion['tipo_deduccion']); ?></td>
+      <td><?php echo $escape($deduccion['porcentaje'] === null ? '—' : number_format((float) $deduccion['porcentaje'], 4, ',', '.') . '%'); ?></td>
+      <td><?php echo $escape(number_format((float) $deduccion['monto_deducciones_bs'], 2, ',', '.')); ?></td>
+      <td><?php echo $escape(number_format((float) ($deduccion['tasa_bcv'] ?? 0), 4, ',', '.')); ?></td>
+      <td><?php echo $escape(number_format((float) ($deduccion['reconversion'] ?? 0), 8, ',', '.')); ?></td>
+      <td>
+        <a href="obra_modulo_admin.php?obraId=<?php echo rawurlencode($obraId); ?>&modulo=ingresos&editarDeduccion=<?php echo rawurlencode($deduccion['id']); ?>" style="color: green" title="Editar deducción">
+          <i class="fas fa-edit" aria-hidden="true"></i>
+        </a>
+      </td>
+    </tr>
+  <?php } ?>
+</tbody>
+        </table>
+      </div>
+    <?php } ?>
   </section>
+<?php } ?>
 
   <?php include 'footer.php'; ?>
   <script src="../plugins/jQuery/jquery.min.js"></script>
@@ -1205,6 +1205,7 @@ if ($esModuloProyectado) {
       });
     </script>
     <script> </script>
-  <?php } ?>
+  <?php }
+  } ?>
 </body>
 </html>

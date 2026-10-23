@@ -70,7 +70,7 @@ if (isset($_POST['actualizar'])) {
         <div class="row">
           <div class="col-lg-12">
             <div class="banner-heading">
-              <h1 class="banner-title">Tipos de Gasto</h1>
+              <h1 class="banner-title">Tipos de etapa</h1>
             </div>
           </div>
         </div>

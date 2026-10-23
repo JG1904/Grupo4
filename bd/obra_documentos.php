@@ -63,7 +63,7 @@ class obra_documentos
       }
 
       foreach ($elementos as $elemento) {
-        if ($elemento['x'] >= 100 || self::esImporte($elemento['texto'])) {
+        if ($elemento['x'] >= 300 || self::esImporte($elemento['texto'])) {
           continue;
         }
 
@@ -124,33 +124,37 @@ class obra_documentos
     return $registros;
   }
 
-  private static function crearRegistroPdf($modulo, $descripcion, $grupo, $cantidadPdf)
+private static function crearRegistroPdf($modulo, $descripcion, $grupo, $cantidadPdf)
   {
     $importes = array();
     $unidad = '';
     foreach ($grupo as $elemento) {
       $valores = self::extraerImportes($elemento['texto']);
-      if ($modulo === 'materiales' && $elemento['x'] >= 620 && !$valores) {
+      if ($modulo === 'materiales' && $elemento['x'] >= 500 && !$valores) {
         $unidad = $elemento['texto'];
         continue;
       }
       if (preg_match('/^[A-Za-z]*\d+[A-Za-z0-9-]*$/u', $elemento['texto']) === 1) {
         continue;
       }
-      if ($elemento['x'] >= 570) {
+      if ($elemento['x'] >= 500) {
         $importes = array_merge($importes, $valores);
       }
     }
 
     if ($modulo === 'materiales') {
-      if (count($importes) < 2 || !$cantidadPdf || $cantidadPdf[0] <= 0) {
+      
+      if (!$cantidadPdf) {
+        $cantidadPdf = array(1); 
+      }
+      if (count($importes) < 1) {
         return null;
       }
       $costoProyectado = $importes[count($importes) - 1];
       return self::registroValido(array(
         'descripcion' => $descripcion,
         'cantidad' => self::decimal($cantidadPdf[0], 4),
-        'unidad_texto' => $unidad,
+        'unidad_texto' => $unidad !== '' ? $unidad : 'pza',
         'costo_proyectado' => self::decimal($costoProyectado, 2)
       ));
     }

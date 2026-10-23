@@ -26,11 +26,11 @@
 
               <div id="navbar-collapse" class="collapse navbar-collapse">
                 <ul class="nav navbar-nav mr-auto">
-                  <li class="nav-item"><a class="nav-link" href="index_admin.php" style="font-size: x-small">Inicio</a></li>
+                  <li class="nav-item"><a class="nav-link" href="index_admin.php" >Inicio</a></li>
 
 
                   <li class="nav-item dropdown">
-                    <a href="#" style="font-size: x-small" class="nav-link dropdown-toggle" data-toggle="dropdown">Obras <i class="fa fa-angle-down"></i></a>
+                    <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">Obras <i class="fa fa-angle-down"></i></a>
                     <ul class="dropdown-menu" role="menu">
                       <li class="dropdown-submenu">
                          <li><a href="obra_admin.php">Listado de obras</a></li>
@@ -39,7 +39,7 @@
                   </li>
 
                   <li class="nav-item dropdown">
-                    <a href="#" style="font-size: x-small" class="nav-link dropdown-toggle" data-toggle="dropdown">Maquinarias <i class="fa fa-angle-down"></i></a>
+                    <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">Maquinarias <i class="fa fa-angle-down"></i></a>
                     <ul class="dropdown-menu" role="menu">
                       <li class="dropdown-submenu">
                   <li><a href="maquinaria_admin.php">Listado de maquinarias</a></li>
@@ -52,7 +52,7 @@
                   </li>
 
                                     <li class="nav-item dropdown">
-                    <a href="#" style="font-size: x-small" class="nav-link dropdown-toggle" data-toggle="dropdown">Categorías<i class="fa fa-angle-down"></i></a>
+                    <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">Categorías<i class="fa fa-angle-down"></i></a>
                     <ul class="dropdown-menu" role="menu">
                       <li class="dropdown-submenu">
                   <li><a href="cliente_admin.php">Listado de clientes</a></li>
@@ -66,7 +66,7 @@
                   </li>
                   
                   <li class="nav-item dropdown">
-                    <a href="#" style="font-size: x-small" class="nav-link dropdown-toggle" data-toggle="dropdown">Usuarios <i class="fa fa-angle-down"></i></a>
+                    <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">Usuarios <i class="fa fa-angle-down"></i></a>
                     <ul class="dropdown-menu" role="menu">
                       <li><a href="info_admin.php">Información personal</a></li>
                       <li><a href="usuario_admin.php">Listado de usuarios</a></li>
@@ -75,7 +75,7 @@
                   </li>
 
 
-                  <li class="nav-item"><a class="nav-link" style="font-size: x-small" href="logout.php">Cerrar sesión</a></li>
+                  <li class="nav-item"><a class="nav-link" href="logout.php">Cerrar sesión</a></li>
 
                 </ul>
               </div>
