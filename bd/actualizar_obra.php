@@ -12,6 +12,98 @@ class actualizar_obra
     $this->con = $conexion->connect();
   }
 
+public function crear_addendum_obra($obraId, $nombreAddendum, $versionActualId = null) {
+    if (filter_var($obraId, FILTER_VALIDATE_INT) === false || (int) $obraId < 1 || trim($nombreAddendum) === '') {
+      return 'version_invalid';
+    }
+
+    $nombreAddendum = trim($nombreAddendum);
+
+    $original = pg_query_params(
+      $this->con,
+      "INSERT INTO obra_proyeccion_version (obra_id, nombre, es_original, monto_global, tasa, fecha_contrato)
+      SELECT $1, 'Original', TRUE, monto_global, tasa, fecha_contrato 
+      FROM obra WHERE id = $1
+      ON CONFLICT (obra_id, nombre) DO NOTHING",
+      array($obraId)
+    );
+
+    $chequear = pg_query_params(
+      $this->con,
+      "SELECT id FROM obra_proyeccion_version WHERE obra_id = $1 AND nombre = $2",
+      array($obraId, $nombreAddendum)
+    );
+    if ($chequear && pg_num_rows($chequear) > 0) {
+      return 'version_exists';
+    }
+
+    $montoClonar = 0;
+    $tasaClonar = 0;
+    $fechaClonar = null;
+
+    if (!empty($versionActualId)) {
+      $resVer = pg_query_params($this->con, "SELECT monto_global, tasa, fecha_contrato FROM obra_proyeccion_version WHERE id = $1", array($versionActualId));
+      if ($resVer && $filaVer = pg_fetch_assoc($resVer)) {
+        $montoClonar = $filaVer['monto_global'];
+        $tasaClonar = $filaVer['tasa'];
+        $fechaClonar = $filaVer['fecha_contrato'];
+      }
+    } else {
+      $resObra = pg_query_params($this->con, "SELECT monto_global, tasa, fecha_contrato FROM obra WHERE id = $1", array($obraId));
+      if ($resObra && $filaObra = pg_fetch_assoc($resObra)) {
+        $montoClonar = $filaObra['monto_global'];
+        $tasaClonar = $filaObra['tasa'];
+        $fechaClonar = $filaObra['fecha_contrato'];
+      }
+    }
+
+    $result = pg_query_params(
+      $this->con,
+      "INSERT INTO obra_proyeccion_version (obra_id, nombre, es_original, monto_global, tasa, fecha_contrato)
+      VALUES ($1, $2, FALSE, $3, $4, $5)
+      RETURNING id",
+      array($obraId, $nombreAddendum, $montoClonar, $tasaClonar, $fechaClonar)
+    );
+
+    if (!$result || pg_num_rows($result) === 0) {
+      return 'save';
+    }
+
+    $fila = pg_fetch_assoc($result);
+    return (string) $fila['id'];
+  }
+
+  public function obtener_versiones_obra($obraId){
+    if (filter_var($obraId, FILTER_VALIDATE_INT) === false || (int)$obraId < 1) {
+      return array();
+    }
+
+    pg_query_params (
+      $this->con,
+      "INSERT INTO obra_proyeccion_version (obra_id, nombre, es_original)
+      VALUES ($1, 'Original', TRUE)
+      ON CONFLICT (obra_id, nombre) DO NOTHING",
+      array($obraId)
+    );
+
+    $result = pg_query_params($this->con,
+    "SELECT id, nombre, es_original, fecha_creacion
+    FROM obra_proyeccion_version
+    WHERE obra_id = $1
+    ORDER BY es_original DESC, fecha_creacion, id",
+    array($obraId));
+
+    if (!$result){
+      return array ();
+    }
+
+    $versiones = array();
+    while ($version = pg_fetch_assoc($result)){
+      $versiones[] = $version;
+    }
+    return $versiones;
+  }
+
   public function obtener_obra($id)
   {
     if (filter_var($id, FILTER_VALIDATE_INT) === false || (int) $id < 1) {

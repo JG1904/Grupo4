@@ -1,9 +1,11 @@
 <?php
 include "../bd/sesion.php";
 include "../bd/obra.php";
+include "../bd/obra_modulos.php";
 $a = new sesion();
 $b = $a->sesion();
 $c = new obra();
+$d = new obra_modulos();
 ?>
 
 <!DOCTYPE html>
@@ -279,7 +281,7 @@ $c = new obra();
         <input type="search" class="form-control obra-search" id="myInput" name="myInput" placeholder="Buscar obra por nombre, cliente...">
         <a href="addobra_admin.php" class="btn btn-primary">Añadir información de obra</a>
       </div>
-
+        
       <div class="obra-grid" id="obraGrid">
         <?php
         $pruebas = $c->obra();

@@ -2,7 +2,7 @@
 include "../bd/actualizar_obra.php";
 include "../bd/cliente.php";
 include "../bd/sesion.php";
-
+include "../bd/obra_modulos.php";
 $session = new sesion();
 $session->sesion();
 
@@ -10,13 +10,49 @@ $updater = new actualizar_obra();
 $editId = trim($_GET['editId'] ?? $_POST['id'] ?? '');
 $obra = $editId !== '' ? $updater->obtener_obra($editId) : null;
 
+$versionesObra = $obra !== null ? $updater->obtener_versiones_obra ($editId) : array();
+$versionObraId = '';
+$versionObraNombre = '';
+
+$versionSolicitada = '';
+if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['version_id']) && is_string($_POST['version_id'])){
+  $versionSolicitada = trim($_POST['version_id']);
+} elseif (isset($_GET['versionId']) && is_string($_GET['versionId'])){
+  $versionSolicitada = trim($_GET['versionId']);
+}
+
+foreach ($versionesObra as $version){
+  if (($versionSolicitada !== '' && (string) $version['id'] === $versionSolicitada) ||
+      ($versionSolicitada === '' && $version['es_original'] === 't')){
+        $versionObraId = (string)$version['id'];
+        $versionObraNombre = $version['nombre'];
+        break;
+      }
+}
+
 if (isset($_POST['actualizar'])) {
   $updater->actualizar_obra($_POST);
+} elseif (isset($_POST['crear_addendum_obra'])) {
+  $nombreAddendum = trim($_POST['nombre_addendum'] ?? '');
+  
+  $resultadoVersion = $updater->crear_addendum_obra($editId, $nombreAddendum);
+
+  if (ctype_digit((string) $resultadoVersion)) {
+    header("Location: editobra_admin.php?editId=" . rawurlencode($editId) . "&versionId=" . rawurlencode((string) $resultadoVersion) . "&msg=success");
+    exit();
+  }
+
+  $messageCode = $resultadoVersion;
 }
 
 $messages = array(
   'required' => 'Completa los campos obligatorios antes de guardar.',
+  'success' => 'Addendum creado y registrado correctamente.',
+  'updated' => 'Información de obra actualizada correctamente',
+  'required' => 'Llena los campos obligatorios antes de guardar.',
   'invalid' => 'Revisa los datos ingresados; alguno no tiene un formato válido.',
+  'version_exists' => 'Ya existe un addendum con ese nombre en esta obra',
+  'version_invalid' => 'Ingresa un nombre válido para el addendum',
   'duplicate' => 'Ya existe una obra con ese nombre.',
   'not_found' => 'No se encontró la obra solicitada.',
   'photo_upload' => 'No se pudo subir la foto. Inténtalo nuevamente.',
@@ -29,6 +65,7 @@ $clients = $obra !== null ? (new cliente())->cliente() : array();
 $formatAmount = function ($amount) {
   return str_replace('.', ',', (string) $amount);
 };
+$messageType = in_array($messageCode, array('success', 'updated'), true) ? 'success' : 'danger';
 ?>
 
 <!DOCTYPE html>
@@ -80,8 +117,40 @@ $formatAmount = function ($amount) {
         <?php if (isset($messages[$messageCode])) { ?>
           <div class="alert alert-danger" role="alert"><?php echo htmlspecialchars($messages[$messageCode], ENT_QUOTES, 'UTF-8'); ?></div>
         <?php } ?>
+        <!-- Sección de gestión de versiones / addendums idéntica a los proyectados -->
+        <section class="obra-module-form mb-4" aria-labelledby="version-obra-titulo">
+          <h4 id="version-obra-titulo">Versiones y Addendums de la Obra</h4>
+          <p class="text-muted">
+            Versión activa: <strong><?php echo htmlspecialchars($versionObraNombre, ENT_QUOTES, 'UTF-8'); ?></strong>. 
+            Selecciona una versión existente o registra un nuevo addendum.
+          </p>
 
-        <form action="editobra_admin.php?editId=<?php echo rawurlencode($editId); ?>" method="POST" enctype="multipart/form-data">
+          <form class="obra-projection-version-form mb-3" method="GET" action="editobra_admin.php">
+            <input type="hidden" name="editId" value="<?php echo htmlspecialchars($editId, ENT_QUOTES, 'UTF-8'); ?>">
+            <div class="form-group">
+              <label for="version_id">Versión / Addendum:</label>
+              <select class="form-control" id="version_id" name="versionId" required>
+                <?php foreach ($versionesObra as $version) { ?>
+                  <option value="<?php echo htmlspecialchars($version['id'], ENT_QUOTES, 'UTF-8'); ?>" <?php echo (string) $version['id'] === $versionObraId ? 'selected' : ''; ?>>
+                    <?php echo htmlspecialchars($version['nombre'], ENT_QUOTES, 'UTF-8'); ?>
+                  </option>
+                <?php } ?>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-outline-primary">Ver versión</button>
+          </form>
+
+          <form class="obra-projection-version-form" method="POST" action="editobra_admin.php?editId=<?php echo rawurlencode($editId); ?>&versionId=<?php echo rawurlencode($versionObraId); ?>">
+            <div class="form-group">
+              <label for="nombre_addendum">Crear addendum:</label>
+              <input class="form-control" type="text" id="nombre_addendum" name="nombre_addendum" maxlength="120" placeholder="Ej. Addendum 1" required>
+            </div>
+            <button type="submit" name="crear_addendum_obra" class="btn btn-primary">Crear y seleccionar addendum</button>
+          </form>
+        </section>
+
+        <!-- Formulario principal para actualizar datos de la obra -->
+        <form action="editobra_admin.php?editId=<?php echo rawurlencode($editId); ?>" method="POST" enctype="multipart/form-data" class="obra-module-form">
           <input type="hidden" name="id" value="<?php echo htmlspecialchars($editId, ENT_QUOTES, 'UTF-8'); ?>">
 
           <div class="form-group">

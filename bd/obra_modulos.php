@@ -34,6 +34,50 @@ class obra_modulos
     return pg_fetch_assoc($result) ?: null;
   }
 
+  public function crear_addendum_obra($obraId, $nombreAddendum) {
+    if (filter_var($obraId, FILTER_VALIDATE_INT) === false || (int) $obraId < 1){
+      return false;
+    }
+
+    $original = pg_query_params(
+      $this->con,
+      "INSERT INTO obra_proyeccion_version (obra_id, nombre, es_original)
+      VALUES ($1, 'Original', TRUE)
+      ON CONFLICT (obra_id, nombre) DO NOTHING",
+      array($obraId)
+    );
+
+    if(!$original){
+      error_log("No se pudo asegurar la versión original de la obra " . $obraId . ":" . pg_last_error($this-> con));
+      return false;
+    }
+
+    $chequear = pg_query_params(
+      $this->con,
+      "SELECT id FROM obra_proyeccion_version WHERE obra_id = $1 AND nombre $2",
+      array($obraId, $nombreAddendum)
+    );
+    if ($chequear && pg_num_row($chequear) > 0){
+      return 'version_exists';
+    }
+
+    $result = pg_query_params(
+      $this->con,
+      "INSERT INTO obra_proyeccion_version (obra_id, nombre, es_original)
+      VALUE ($1, $2, FALSE)
+      RETURNING id",
+      array($obraId, $nombreAddendum)
+    );
+
+    if (!$result || pg_num_rows($result) === 0){
+      error_log("No se pudo crear el addéndum para la obra " . $obraId . ": " . pg_last_error($this->con));
+      return 'save';   
+    }
+
+    $fila = pg_fetch_assoc($result);
+    return(string) $fila['id'];
+}
+
   public function obtener_versiones_proyeccion($obraId)
   {
     if (filter_var($obraId, FILTER_VALIDATE_INT) === false || (int) $obraId < 1) {

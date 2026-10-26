@@ -441,9 +441,24 @@ if (isset($modulos[$moduloId]) && $obra !== null) {
       }
     }
 
-    // Validar dependencias de anticipo
+    $deduccionesRegistradasActuales = $modulosObra->obtener_deducciones_ingreso($obraId);
+    $patenteRegistrada = false;
+    if (is_array($deduccionesRegistradasActuales)) {
+      foreach ($deduccionesRegistradasActuales as $dExistente) {
+        $nombreDedExistente = strtoupper($dExistente['tipo_deduccion'] ?? '');
+        $montoDedExistente = (float) ($dExistente['monto_deducciones_bs'] ?? 0);
+        if (strpos($nombreDedExistente, 'PATENTE') !== false && $montoDedExistente > 0) {
+          $patenteRegistrada = true;
+          break;
+        }
+      }
+    }
+
     $errorAnticipoRequerido = false;
-    if (strpos($nombreDeduccionSeleccionada, '50%') !== false && empty($anticiposRegistrados['ANTICIPO-50%'])) {
+    if (strpos($nombreDeduccionSeleccionada, 'HT') !== false && !$patenteRegistrada) {
+      $errorAnticipoRequerido = true;
+      $mensaje = 'No se puede registrar la deducción HT porque requiere que exista una Patente registrada previamente en la obra.';
+    } elseif (strpos($nombreDeduccionSeleccionada, '50%') !== false && empty($anticiposRegistrados['ANTICIPO-50%'])) {
       $errorAnticipoRequerido = true;
       $mensaje = 'No se puede registrar esta deducción porque requiere que exista un ingreso de Anticipo 50% registrado.';
     } elseif (strpos($nombreDeduccionSeleccionada, '20%') !== false && empty($anticiposRegistrados['ANTICIPO-20%'])) {
@@ -543,13 +558,30 @@ if (isset($modulos[$moduloId]) && $obra !== null) {
     foreach ($deduccionesIngresos as $deduccionExistente) {
       $tiposConfigurados[(string) $deduccionExistente['tipo_deduccion_id']] = true;
     }
+
+    $patenteRegistrada = false;
+    if (is_array($deduccionesIngresos)){
+      foreach ($deduccionesIngresos as $dReg){
+        $nombreDReg = strtoupper($dReg['tipo_deduccion'] ?? '');
+        $montoDReg = (float) ($dReg['monto_deducciones_bs'] ?? 0);
+        if (strpos($nombreDReg, 'PATENTE')!= false && $montoDReg > 0) {
+          $patenteRegistrada = true;
+          break;
+        }
+      }
+    }
+
     $deduccionesDisponibles = array_values(array_filter(
       $deduccionesDisponibles,
-      function ($tipo) use ($tiposConfigurados, $resSocialEsGasto) {
+      function ($tipo) use ($tiposConfigurados, $resSocialEsGasto, $esObraPrivada, $patenteRegistrada, $anticiposRegistrados) {
         $nombreDedUpper = strtoupper($tipo['tipo_deduccion']);
         
         // Si ya está configurada, se oculta
         if (isset($tiposConfigurados[(string) $tipo['id']])) {
+          return false;
+        }
+
+        if (strpos($nombreDedUpper, 'HT') !== false && ! $patenteRegistrada){
           return false;
         }
         
@@ -1139,16 +1171,30 @@ if ($esModuloProyectado) {
     <select class="form-control" id="tipo_deduccion" name="tipo_deduccion" required>
       <option value="" disabled selected>Seleccione una deducción</option>
       <?php 
+        $patenteRegistradaVisual = false;
+        if(is_array($deduccionesIngresos)){
+          foreach ($deduccionesIngresos AS $dReg){
+            $nombreDReg = strtoupper($dReg['tipo_deduccion'] ?? '');
+            $montoDReg = (float) ($dReg['monto_deducciones_bs'] ?? 0);
+            if (strpos($nombreDReg, 'PATENTE') != false && $montoDReg > 0) {
+              $patenteRegistradaVisual = true;
+              break;
+            }
+          }
+        }
+
         $listaDeduccionesMostrar = $deduccionEditar === null ? $deduccionesDisponibles : $opciones['deducciones'];
         foreach ($listaDeduccionesMostrar as $deduccion) { 
-          $nombreDedUpper = strtoupper($deduccion['tipo_deduccion']);
-          $requiere50 = (strpos($nombreDedUpper, '50%') !== false && empty($anticiposRegistrados['ANTICIPO-50%']));
-          $requiere20 = (strpos($nombreDedUpper, '20%') !== false && empty($anticiposRegistrados['ANTICIPO-20%']));
-          $estaDeshabilitado = $requiere50 || $requiere20;
+$nombreDedUpper = strtoupper($deduccion['tipo_deduccion']);
+        $requiere50 = (strpos($nombreDedUpper, '50%') !== false && empty($anticiposRegistrados['ANTICIPO-50%']));
+        $requiere20 = (strpos($nombreDedUpper, '20%') !== false && empty($anticiposRegistrados['ANTICIPO-20%']));
+        $requierePatente = (strpos($nombreDedUpper, 'HT') !== false && !$patenteRegistradaVisual);
+        $estaDeshabilitado = $requiere50 || $requiere20 || $requierePatente;
           
           $etiquetaExtra = '';
           if ($requiere50) $etiquetaExtra = ' (Requiere Anticipo 50% cargado)';
           if ($requiere20) $etiquetaExtra = ' (Requiere Anticipo 20% cargado)';
+          if ($requierepatente) $etiquetaExtra = ' (Requiere Patente registrada previamente)';
       ?>
         <option value="<?php echo $escape($deduccion['id']); ?>" 
           <?php echo $estaDeshabilitado ? 'disabled' : ''; ?>>
@@ -1167,7 +1213,12 @@ if ($esModuloProyectado) {
   </div>
 
   <div class="form-group">
-    <label for="monto_deduccion_bs">Monto de deducción calculated (Bs.):</label>
+    <label for="divisa_deduccion">Divisa:</label>
+    <input class="form-control" type="text" inputmode="decimal" id="divisa_deduccion" name="divisa" maxlength="8" placeholder="Ej. 200" autocomplete="off">
+  </div>
+
+  <div class="form-group">
+    <label for="monto_deduccion_bs">Monto de deducción calculado (Bs.):</label>
     <input class="form-control" type="text" id="monto_deduccion_bs" data-total-bs="<?php echo $escape($baseIngresosDeducciones['total_bs']); ?>" value="0,00" readonly>
   </div>
 
@@ -1196,7 +1247,7 @@ if ($esModuloProyectado) {
   <tr>
     <th>Fecha</th>
     <th>Tipo de deducción</th>
-    <th>Porcentaje</th>
+    <th>Porcentaje/Divisa</th>
     <th>Deducción (Bs.)</th>
     <th>Tasa BCV</th>
     <th>Reconversión (USD)</th>
@@ -1271,7 +1322,7 @@ if ($esModuloProyectado) {
         });
       });
     </script>
-    <script> </script>
+    <script></script>
   <?php }
   } ?>
 </body>
