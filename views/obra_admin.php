@@ -196,6 +196,8 @@ $d = new obra_modulos();
 
     .obra-card__actions {
       display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
       justify-content: flex-end;
       margin-top: 18px;
       padding-top: 14px;
@@ -205,6 +207,16 @@ $d = new obra_modulos();
     .obra-card__edit {
       color: #218838;
       font-weight: 700;
+    }
+
+    .addendum-card__edit {
+      color: #0d6efd;
+      font-weight: 700;
+    }
+
+    .addendum-card__edit:hover {
+      color: #0b5ed7;
+      text-decoration: underline;
     }
 
     .obra-status {
@@ -281,7 +293,7 @@ $d = new obra_modulos();
         <input type="search" class="form-control obra-search" id="myInput" name="myInput" placeholder="Buscar obra por nombre, cliente...">
         <a href="addobra_admin.php" class="btn btn-primary">Añadir información de obra</a>
       </div>
-        
+
       <div class="obra-grid" id="obraGrid">
         <?php
         $pruebas = $c->obra();
@@ -297,6 +309,7 @@ $d = new obra_modulos();
             $res_social = (string) ($prueba['res_social_como_gasto'] ?? '');
             $aplica_timbre_fiscal = (string) ($prueba['aplica_timbre_fiscal'] ?? '');
             $cliente = (string) ($prueba['nombre_cliente'] ?? '');
+            $totalAddendums = (int) ($prueba['total_addendums'] ?? 0);
             $fechaFormateada = $fecha_contrato !== '' ? date('d/m/Y', strtotime($fecha_contrato)) : '—';
             $fotoClass = $foto === '' ? ' obra-photo--missing' : '';
         ?>
@@ -341,8 +354,15 @@ $d = new obra_modulos();
                   <dt>Aplica timbre fiscal</dt>
                   <dd><?php echo $aplica_timbre_fiscal === 't' ? 'Sí' : 'No'; ?></dd>
                 </div>
+                <div>
+                  <dt>Addendums</dt>
+                  <dd><?php echo $totalAddendums > 0 ? htmlspecialchars($totalAddendums . ' registrado' . ($totalAddendums > 1 ? 's' : ''), ENT_QUOTES, 'UTF-8') : 'Ninguno'; ?></dd>
+                </div>
               </dl>
               <div class="obra-card__actions">
+                <a class="addendum-card__edit" href="editobra_admin.php?editId=<?php echo rawurlencode((string) ($prueba['id'] ?? '')); ?>#seccion-addendums" aria-label="Gestionar addendums de <?php echo htmlspecialchars($nombre, ENT_QUOTES, 'UTF-8'); ?>">
+                  <i class="fas fa-file-contract" aria-hidden="true"></i> <?php echo $totalAddendums > 0 ? 'Addendums (' . $totalAddendums . ')' : 'Agregar addéndum'; ?>
+                </a>
                 <a class="obra-card__edit" href="editobra_admin.php?editId=<?php echo rawurlencode((string) ($prueba['id'] ?? '')); ?>" aria-label="Editar obra <?php echo htmlspecialchars($nombre, ENT_QUOTES, 'UTF-8'); ?>">
                   <i class="fas fa-edit" aria-hidden="true"></i> Editar
                 </a>

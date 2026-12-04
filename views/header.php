@@ -38,6 +38,8 @@
                     </ul>
                   </li>
 
+                  <li class="nav-item"><a class="nav-link" href="acm_portal.php"><i class="fas fa-industry"></i> Espacio ACM</a></li>
+
                   <li class="nav-item dropdown">
                     <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">Maquinarias <i class="fa fa-angle-down"></i></a>
                     <ul class="dropdown-menu" role="menu">

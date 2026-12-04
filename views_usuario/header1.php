@@ -82,6 +82,7 @@
               <div id="navbar-collapse" class="collapse navbar-collapse">
                 <ul class="nav navbar-nav mr-auto">
                   <li class="nav-item"><a class="nav-link" href="index_usuario.php" style="font-size: x-small">Inicio</a></li>
+                  <li class="nav-item"><a class="nav-link" href="acm_portal.php" style="font-size: x-small"><i class="fas fa-industry"></i> Espacio ACM</a></li>
 
                   <li class="nav-item dropdown">
                     <a href="#" style="font-size: x-small" class="nav-link dropdown-toggle" data-toggle="dropdown">Usuarios <i class="fa fa-angle-down"></i></a>

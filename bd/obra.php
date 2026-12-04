@@ -14,7 +14,8 @@ class obra
 
   public function obra()
   {
-    $query = "SELECT obra.id, obra.nombre, obra.cliente_id, obra.fecha_contrato, obra.monto_global, obra.es_publico, obra.tasa, obra.reconversion, obra.res_social_como_gasto, obra.aplica_timbre_fiscal, CASE WHEN obra.foto IS NULL THEN '' ELSE convert_from(obra.foto, 'UTF8') END AS foto, cliente_ingresos AS nombre_cliente
+    $query = "SELECT obra.id, obra.nombre, obra.cliente_id, obra.fecha_contrato, obra.monto_global, obra.es_publico, obra.tasa, obra.reconversion, obra.res_social_como_gasto, obra.aplica_timbre_fiscal, CASE WHEN obra.foto IS NULL THEN '' ELSE convert_from(obra.foto, 'UTF8') END AS foto, cliente_ingresos AS nombre_cliente,
+    (SELECT COUNT(*) FROM obra_proyeccion_version opv WHERE opv.obra_id = obra.id AND opv.es_original = FALSE) AS total_addendums
     FROM obra INNER JOIN cliente_ingresos ON obra.cliente_id = cliente_ingresos.id
     ORDER BY obra.nombre ASC";
     $result = pg_query($this->con, $query);

@@ -10,35 +10,44 @@ $updater = new actualizar_obra();
 $editId = trim($_GET['editId'] ?? $_POST['id'] ?? '');
 $obra = $editId !== '' ? $updater->obtener_obra($editId) : null;
 
-$versionesObra = $obra !== null ? $updater->obtener_versiones_obra ($editId) : array();
+$versionesObra = $obra !== null ? $updater->obtener_versiones_obra($editId) : array();
 $versionObraId = '';
 $versionObraNombre = '';
 
 $versionSolicitada = '';
-if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['version_id']) && is_string($_POST['version_id'])){
+if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['version_id']) && is_string($_POST['version_id'])) {
   $versionSolicitada = trim($_POST['version_id']);
-} elseif (isset($_GET['versionId']) && is_string($_GET['versionId'])){
+} elseif (isset($_GET['versionId']) && is_string($_GET['versionId'])) {
   $versionSolicitada = trim($_GET['versionId']);
 }
 
-foreach ($versionesObra as $version){
+$versionActiva = null;
+foreach ($versionesObra as $version) {
   if (($versionSolicitada !== '' && (string) $version['id'] === $versionSolicitada) ||
-      ($versionSolicitada === '' && $version['es_original'] === 't')){
-        $versionObraId = (string)$version['id'];
-        $versionObraNombre = $version['nombre'];
-        break;
-      }
+      ($versionSolicitada === '' && $version['es_original'] === 't')) {
+    $versionObraId = (string) $version['id'];
+    $versionObraNombre = $version['nombre'];
+    $versionActiva = $version;
+    break;
+  }
 }
+
+if ($versionActiva === null && !empty($versionesObra)) {
+  $versionActiva = $versionesObra[0];
+  $versionObraId = (string) $versionActiva['id'];
+  $versionObraNombre = $versionActiva['nombre'];
+}
+
+$esAddendum = ($versionActiva !== null && ($versionActiva['es_original'] === 'f' || $versionActiva['es_original'] === false));
 
 if (isset($_POST['actualizar'])) {
   $updater->actualizar_obra($_POST);
 } elseif (isset($_POST['crear_addendum_obra'])) {
   $nombreAddendum = trim($_POST['nombre_addendum'] ?? '');
-  
-  $resultadoVersion = $updater->crear_addendum_obra($editId, $nombreAddendum);
+  $resultadoVersion = $updater->crear_addendum_obra($editId, $nombreAddendum, $versionObraId);
 
   if (ctype_digit((string) $resultadoVersion)) {
-    header("Location: editobra_admin.php?editId=" . rawurlencode($editId) . "&versionId=" . rawurlencode((string) $resultadoVersion) . "&msg=success");
+    header("Location: editobra_admin.php?editId=" . rawurlencode($editId) . "&versionId=" . rawurlencode((string) $resultadoVersion) . "&msg=success#seccion-addendums");
     exit();
   }
 
@@ -47,25 +56,38 @@ if (isset($_POST['actualizar'])) {
 
 $messages = array(
   'required' => 'Completa los campos obligatorios antes de guardar.',
-  'success' => 'Addendum creado y registrado correctamente.',
-  'updated' => 'Información de obra actualizada correctamente',
-  'required' => 'Llena los campos obligatorios antes de guardar.',
+  'success' => 'Addendum creado y registrado correctamente. Ahora puedes editar sus montos y fecha.',
+  'updated' => 'Información actualizada correctamente.',
   'invalid' => 'Revisa los datos ingresados; alguno no tiene un formato válido.',
-  'version_exists' => 'Ya existe un addendum con ese nombre en esta obra',
-  'version_invalid' => 'Ingresa un nombre válido para el addendum',
+  'version_exists' => 'Ya existe un addendum con ese nombre en esta obra.',
+  'version_invalid' => 'Ingresa un nombre válido para el addendum.',
   'duplicate' => 'Ya existe una obra con ese nombre.',
   'not_found' => 'No se encontró la obra solicitada.',
   'photo_upload' => 'No se pudo subir la foto. Inténtalo nuevamente.',
   'photo_size' => 'La foto supera el tamaño máximo permitido de 5 MB.',
   'photo_type' => 'El archivo debe ser una imagen JPG, PNG o WEBP.',
-  'save' => 'No se pudo actualizar la obra. Revisa los datos e inténtalo nuevamente.'
+  'save' => 'No se pudo guardar la información. Revisa los datos e inténtalo nuevamente.'
 );
-$messageCode = $_GET['msg'] ?? '';
+$messageCode = $_GET['msg'] ?? ($messageCode ?? '');
 $clients = $obra !== null ? (new cliente())->cliente() : array();
 $formatAmount = function ($amount) {
   return str_replace('.', ',', (string) $amount);
 };
 $messageType = in_array($messageCode, array('success', 'updated'), true) ? 'success' : 'danger';
+
+$fechaContratoValor = $esAddendum && !empty($versionActiva['fecha_contrato'])
+  ? $versionActiva['fecha_contrato']
+  : ($obra['fecha_contrato'] ?? '');
+
+$montoGlobalValor = $esAddendum && isset($versionActiva['monto_global']) && $versionActiva['monto_global'] !== null
+  ? $versionActiva['monto_global']
+  : ($obra['monto_global'] ?? 0);
+
+$tasaValor = $esAddendum && isset($versionActiva['tasa']) && $versionActiva['tasa'] !== null
+  ? $versionActiva['tasa']
+  : ($obra['tasa'] ?? 0);
+
+$reconversionValor = (float) $montoGlobalValor * (float) $tasaValor;
 ?>
 
 <!DOCTYPE html>
@@ -83,6 +105,12 @@ $messageType = in_array($messageCode, array('success', 'updated'), true) ? 'succ
   <link rel="stylesheet" href="../plugins/slick/slick-theme.css">
   <link rel="stylesheet" href="../plugins/colorbox/colorbox.css">
   <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .obra-module-form { max-width: 820px; margin: 0 auto 36px; padding: 24px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; }
+    .obra-projection-version-form { margin-bottom: 16px; }
+    .obra-projection-version-form .form-group { margin-bottom: 12px; }
+    .badge-addendum { font-size: 0.9rem; padding: 5px 10px; }
+  </style>
 </head>
 
 <body>
@@ -112,46 +140,74 @@ $messageType = in_array($messageCode, array('success', 'updated'), true) ? 'succ
 
       <?php if ($obra === null) { ?>
         <div class="alert alert-danger" role="alert">No se encontró la obra solicitada.</div>
-        <a href="obra_admin.php" class="btn btn-secondary">Volver al listado</a>
+        <div class="text-center">
+          <a href="obra_admin.php" class="btn btn-secondary">Volver al listado</a>
+        </div>
       <?php } else { ?>
         <?php if (isset($messages[$messageCode])) { ?>
-          <div class="alert alert-danger" role="alert"><?php echo htmlspecialchars($messages[$messageCode], ENT_QUOTES, 'UTF-8'); ?></div>
+          <div class="alert alert-<?php echo htmlspecialchars($messageType, ENT_QUOTES, 'UTF-8'); ?>" role="alert">
+            <?php echo htmlspecialchars($messages[$messageCode], ENT_QUOTES, 'UTF-8'); ?>
+          </div>
         <?php } ?>
+
         <!-- Sección de gestión de versiones / addendums idéntica a los proyectados -->
-        <section class="obra-module-form mb-4" aria-labelledby="version-obra-titulo">
-          <h4 id="version-obra-titulo">Versiones y Addendums de la Obra</h4>
+        <section class="obra-module-form mb-4" id="seccion-addendums" aria-labelledby="version-obra-titulo">
+          <div class="d-flex justify-content-between align-items-center flex-wrap mb-2">
+            <h4 id="version-obra-titulo" class="mb-0"><i class="fas fa-file-contract text-primary" aria-hidden="true"></i> Versiones y Addendums del Contrato</h4>
+            <span class="badge badge-<?php echo $esAddendum ? 'warning text-dark' : 'primary'; ?> badge-addendum">
+              <?php echo $esAddendum ? 'Addéndum activo' : 'Contrato Original activo'; ?>
+            </span>
+          </div>
           <p class="text-muted">
-            Versión activa: <strong><?php echo htmlspecialchars($versionObraNombre, ENT_QUOTES, 'UTF-8'); ?></strong>. 
-            Selecciona una versión existente o registra un nuevo addendum.
+            Versión activa en pantalla: <strong><?php echo htmlspecialchars($versionObraNombre, ENT_QUOTES, 'UTF-8'); ?></strong>.
+            Selecciona una versión existente o crea un nuevo addendum para esta obra.
           </p>
 
-          <form class="obra-projection-version-form mb-3" method="GET" action="editobra_admin.php">
-            <input type="hidden" name="editId" value="<?php echo htmlspecialchars($editId, ENT_QUOTES, 'UTF-8'); ?>">
-            <div class="form-group">
-              <label for="version_id">Versión / Addendum:</label>
-              <select class="form-control" id="version_id" name="versionId" required>
-                <?php foreach ($versionesObra as $version) { ?>
-                  <option value="<?php echo htmlspecialchars($version['id'], ENT_QUOTES, 'UTF-8'); ?>" <?php echo (string) $version['id'] === $versionObraId ? 'selected' : ''; ?>>
-                    <?php echo htmlspecialchars($version['nombre'], ENT_QUOTES, 'UTF-8'); ?>
-                  </option>
-                <?php } ?>
-              </select>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <form class="obra-projection-version-form" method="GET" action="editobra_admin.php">
+                <input type="hidden" name="editId" value="<?php echo htmlspecialchars($editId, ENT_QUOTES, 'UTF-8'); ?>">
+                <div class="form-group">
+                  <label for="version_id"><strong>Seleccionar Versión / Addendum:</strong></label>
+                  <select class="form-control" id="version_id" name="versionId" required>
+                    <?php foreach ($versionesObra as $version) { ?>
+                      <option value="<?php echo htmlspecialchars($version['id'], ENT_QUOTES, 'UTF-8'); ?>" <?php echo (string) $version['id'] === $versionObraId ? 'selected' : ''; ?>>
+                        <?php echo htmlspecialchars($version['nombre'], ENT_QUOTES, 'UTF-8'); ?><?php echo $version['es_original'] === 't' ? ' (Original)' : ''; ?>
+                      </option>
+                    <?php } ?>
+                  </select>
+                </div>
+                <button type="submit" class="btn btn-outline-primary"><i class="fas fa-eye" aria-hidden="true"></i> Cargar versión</button>
+              </form>
             </div>
-            <button type="submit" class="btn btn-outline-primary">Ver versión</button>
-          </form>
 
-          <form class="obra-projection-version-form" method="POST" action="editobra_admin.php?editId=<?php echo rawurlencode($editId); ?>&versionId=<?php echo rawurlencode($versionObraId); ?>">
-            <div class="form-group">
-              <label for="nombre_addendum">Crear addendum:</label>
-              <input class="form-control" type="text" id="nombre_addendum" name="nombre_addendum" maxlength="120" placeholder="Ej. Addendum 1" required>
+            <div class="col-md-6 mb-3">
+              <form class="obra-projection-version-form" method="POST" action="editobra_admin.php?editId=<?php echo rawurlencode($editId); ?>&versionId=<?php echo rawurlencode($versionObraId); ?>">
+                <div class="form-group">
+                  <label for="nombre_addendum"><strong>Crear nuevo addendum:</strong></label>
+                  <input class="form-control" type="text" id="nombre_addendum" name="nombre_addendum" maxlength="120" placeholder="Ej. Addendum 1" required>
+                </div>
+                <button type="submit" name="crear_addendum_obra" class="btn btn-success"><i class="fas fa-plus-circle" aria-hidden="true"></i> Crear y editar addendum</button>
+              </form>
             </div>
-            <button type="submit" name="crear_addendum_obra" class="btn btn-primary">Crear y seleccionar addendum</button>
-          </form>
+          </div>
         </section>
 
         <!-- Formulario principal para actualizar datos de la obra -->
-        <form action="editobra_admin.php?editId=<?php echo rawurlencode($editId); ?>" method="POST" enctype="multipart/form-data" class="obra-module-form">
+        <form action="editobra_admin.php?editId=<?php echo rawurlencode($editId); ?>&versionId=<?php echo rawurlencode($versionObraId); ?>" method="POST" enctype="multipart/form-data" class="obra-module-form">
           <input type="hidden" name="id" value="<?php echo htmlspecialchars($editId, ENT_QUOTES, 'UTF-8'); ?>">
+          <input type="hidden" name="version_id" value="<?php echo htmlspecialchars($versionObraId, ENT_QUOTES, 'UTF-8'); ?>">
+
+          <?php if ($esAddendum) { ?>
+            <div class="alert alert-warning mb-3">
+              <i class="fas fa-info-circle" aria-hidden="true"></i> <strong>Modificando valores de <?php echo htmlspecialchars($versionObraNombre, ENT_QUOTES, 'UTF-8'); ?>:</strong>
+              Los cambios en <em>Fecha de contrato</em>, <em>Monto global</em> y <em>Tasa</em> se guardarán para este addendum. Los montos del contrato original se mantienen preservados.
+            </div>
+          <?php } else { ?>
+            <div class="alert alert-light border mb-3">
+              <i class="fas fa-file-signature text-primary" aria-hidden="true"></i> <strong>Modificando el Contrato Original</strong> de la obra.
+            </div>
+          <?php } ?>
 
           <div class="form-group">
             <label for="nombre">Nombre de la obra:</label>
@@ -171,24 +227,24 @@ $messageType = in_array($messageCode, array('success', 'updated'), true) ? 'succ
           </div>
 
           <div class="form-group">
-            <label for="fecha_contrato">Fecha de contrato:</label>
-            <input type="date" class="form-control" id="fecha_contrato" name="fecha_contrato" value="<?php echo htmlspecialchars($obra['fecha_contrato'] ?? '', ENT_QUOTES, 'UTF-8'); ?>" required>
+            <label for="fecha_contrato"><?php echo $esAddendum ? 'Fecha del addendum / prórroga:' : 'Fecha de contrato:'; ?></label>
+            <input type="date" class="form-control" id="fecha_contrato" name="fecha_contrato" value="<?php echo htmlspecialchars($fechaContratoValor, ENT_QUOTES, 'UTF-8'); ?>" required>
           </div>
 
           <div class="form-group">
-            <label for="monto_global">Monto global:</label>
-            <input type="text" inputmode="decimal" class="form-control" id="monto_global" name="monto_global" maxlength="16" pattern="[0-9]+([,][0-9]{1,2})?" value="<?php echo htmlspecialchars($formatAmount($obra['monto_global']), ENT_QUOTES, 'UTF-8'); ?>" required>
+            <label for="monto_global"><?php echo $esAddendum ? 'Monto global del addendum:' : 'Monto global:'; ?></label>
+            <input type="text" inputmode="decimal" class="form-control" id="monto_global" name="monto_global" maxlength="16" pattern="[0-9]+([,][0-9]{1,2})?" value="<?php echo htmlspecialchars($formatAmount($montoGlobalValor), ENT_QUOTES, 'UTF-8'); ?>" required>
           </div>
 
           <div class="form-group">
-            <label for="tasa">Tasa:</label>
-            <input type="text" inputmode="decimal" class="form-control" id="tasa" name="tasa" maxlength="16" pattern="[0-9]+([,][0-9]{1,2})?" value="<?php echo htmlspecialchars($formatAmount($obra['tasa']), ENT_QUOTES, 'UTF-8'); ?>" required>
+            <label for="tasa"><?php echo $esAddendum ? 'Tasa BCV del addendum:' : 'Tasa:'; ?></label>
+            <input type="text" inputmode="decimal" class="form-control" id="tasa" name="tasa" maxlength="16" pattern="[0-9]+([,][0-9]{1,2})?" value="<?php echo htmlspecialchars($formatAmount($tasaValor), ENT_QUOTES, 'UTF-8'); ?>" required>
           </div>
 
           <div class="form-group">
             <label for="reconversion">Reconversión:</label>
-            <input type="text" class="form-control" id="reconversion" value="<?php echo htmlspecialchars($formatAmount($obra['reconversion']), ENT_QUOTES, 'UTF-8'); ?>" readonly aria-live="polite">
-            <small class="form-text text-muted">Resultado de multiplicar el monto global por la tasa. No se puede editar.</small>
+            <input type="text" class="form-control" id="reconversion" value="<?php echo htmlspecialchars($formatAmount(number_format((float) $reconversionValor, 2, '.', '')), ENT_QUOTES, 'UTF-8'); ?>" readonly aria-live="polite">
+            <small class="form-text text-muted">Resultado de multiplicar el monto global por la tasa. Se calcula automáticamente.</small>
           </div>
 
           <div class="form-group form-check">
@@ -218,8 +274,10 @@ $messageType = in_array($messageCode, array('success', 'updated'), true) ? 'succ
           </div>
 
           <div class="form-group text-center">
-            <button type="submit" name="actualizar" class="btn btn-primary">Actualizar obra</button>
-            <a href="obra_admin.php" class="btn btn-secondary">Cancelar</a>
+            <button type="submit" name="actualizar" class="btn btn-primary">
+              <i class="fas fa-save" aria-hidden="true"></i> <?php echo $esAddendum ? 'Guardar cambios del addendum' : 'Actualizar obra'; ?>
+            </button>
+            <a href="obra_admin.php" class="btn btn-secondary">Volver al listado</a>
           </div>
         </form>
       <?php } ?>
