@@ -77,6 +77,13 @@ try {
         $error = $excepcion->getMessage();
     }
 }
+$diferencialConcreto = array();
+$errorDiferencialConcreto = '';
+try {
+    $diferencialConcreto = saldos_semestre_i_diferencial_concreto($desde, $hasta);
+} catch (Throwable $excepcion) {
+    $errorDiferencialConcreto = $excepcion->getMessage();
+}
 
 function saldos_i_esc($value)
 {
@@ -89,6 +96,16 @@ function saldos_i_bs($value)
         return '—';
     }
     return 'Bs. ' . number_format((float) $value, 2, ',', '.');
+}
+
+function saldos_i_formatear_monto($value, $moneda)
+{
+    if ($value === null) {
+        return '—';
+    }
+
+    $prefijo = $moneda === 'USD' ? '$ ' : 'Bs. ';
+    return $prefijo . number_format((float) $value, 2, ',', '.');
 }
 
 function saldos_i_numero($value)
@@ -155,6 +172,9 @@ foreach ($bancos as $banco) {
 if ($seleccionado !== 'todos' && $bancoSeleccionado === null) {
     $seleccionado = 'todos';
 }
+$monedaResumen = $bancoSeleccionado !== null && isset($bancoSeleccionado['moneda'])
+    ? $bancoSeleccionado['moneda']
+    : 'Bs.';
 $movimientosFiltrados = array();
 foreach ($bancos as $banco) {
     if ($seleccionado !== 'todos' && $seleccionado !== $banco['nombre']) {
@@ -187,6 +207,7 @@ foreach ($bancos as $banco) {
             }
         }
         $movimiento['cuenta'] = $banco['nombre'];
+        $movimiento['moneda'] = isset($banco['moneda']) ? $banco['moneda'] : 'Bs.';
         $movimientosFiltrados[] = $movimiento;
     }
 }
@@ -199,6 +220,9 @@ $movimientosDetalle = $bancoSeleccionado === null ? array() : array_values(array
 $totalesCategoria = array();
 $totalesDiarios = array();
 foreach ($movimientosFiltrados as $movimiento) {
+    if ($movimiento['moneda'] !== $monedaResumen) {
+        continue;
+    }
     if (!isset($totalesCategoria[$movimiento['categoria']])) {
         $totalesCategoria[$movimiento['categoria']] = array('ingresos' => 0.0, 'egresos' => 0.0);
     }
@@ -213,20 +237,36 @@ foreach ($movimientosFiltrados as $movimiento) {
 $totalSaldo = 0.0;
 $totalIngresos = 0.0;
 $totalEgresos = 0.0;
+$totalSaldoUsd = 0.0;
+$totalIngresosUsd = 0.0;
+$totalEgresosUsd = 0.0;
 $cuentasCoberturaParcial = array();
 $cuentasDiferencia = array();
 foreach ($bancos as $banco) {
     if ($seleccionado !== 'todos' && $seleccionado !== $banco['nombre']) {
         continue;
     }
-    if ($banco['saldo_final_periodo'] !== null) {
-        $totalSaldo += (float) $banco['saldo_final_periodo'];
-    }
-    if ($banco['ingresos'] !== null) {
-        $totalIngresos += (float) $banco['ingresos'];
-    }
-    if ($banco['egresos'] !== null) {
-        $totalEgresos += (float) $banco['egresos'];
+    $monedaBanco = isset($banco['moneda']) ? $banco['moneda'] : 'Bs.';
+    if ($monedaBanco === 'USD') {
+        if ($banco['saldo_final_periodo'] !== null) {
+            $totalSaldoUsd += (float) $banco['saldo_final_periodo'];
+        }
+        if ($banco['ingresos'] !== null) {
+            $totalIngresosUsd += (float) $banco['ingresos'];
+        }
+        if ($banco['egresos'] !== null) {
+            $totalEgresosUsd += (float) $banco['egresos'];
+        }
+    } else {
+        if ($banco['saldo_final_periodo'] !== null) {
+            $totalSaldo += (float) $banco['saldo_final_periodo'];
+        }
+        if ($banco['ingresos'] !== null) {
+            $totalIngresos += (float) $banco['ingresos'];
+        }
+        if ($banco['egresos'] !== null) {
+            $totalEgresos += (float) $banco['egresos'];
+        }
     }
     if ($banco['fuente_movimientos'] && $banco['cobertura'] !== 'Completa') {
         $cuentasCoberturaParcial[] = $banco['nombre'];
@@ -235,6 +275,18 @@ foreach ($bancos as $banco) {
         $cuentasDiferencia[] = $banco['nombre'];
     }
 }
+$saldoResumen = $bancoSeleccionado !== null
+    ? $bancoSeleccionado['saldo_final_periodo']
+    : ($monedaResumen === 'USD' ? $totalSaldoUsd : $totalSaldo);
+$ingresosResumen = $bancoSeleccionado !== null
+    ? $bancoSeleccionado['ingresos']
+    : ($monedaResumen === 'USD' ? $totalIngresosUsd : $totalIngresos);
+$egresosResumen = $bancoSeleccionado !== null
+    ? $bancoSeleccionado['egresos']
+    : ($monedaResumen === 'USD' ? $totalEgresosUsd : $totalEgresos);
+$totalIngresosReporte = $monedaResumen === 'USD' ? $totalIngresosUsd : $totalIngresos;
+$totalEgresosReporte = $monedaResumen === 'USD' ? $totalEgresosUsd : $totalEgresos;
+$totalSaldoReporte = $monedaResumen === 'USD' ? $totalSaldoUsd : $totalSaldo;
 $filtrosConsulta = array(
     'banco' => $seleccionado,
     'desde' => $desde,
@@ -258,15 +310,15 @@ if (isset($_GET['exportar']) && $_GET['exportar'] === 'xlsx') {
     $hojaResumen = $libroReporte->getActiveSheet();
     $hojaResumen->setTitle('Resumen');
     $hojaResumen->setCellValue('A1', 'Saldos bancarios - Semestre I 2027');
-    $hojaResumen->mergeCells('A1:J1');
-    $hojaResumen->getStyle('A1:J1')->getFont()->setBold(true)->setSize(16);
-    $hojaResumen->getStyle('A1:J1')->getFill()->setFillType(\PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID)->getStartColor()->setRGB('36566F');
-    $hojaResumen->getStyle('A1:J1')->getFont()->getColor()->setRGB('FFFFFF');
+    $hojaResumen->mergeCells('A1:K1');
+    $hojaResumen->getStyle('A1:K1')->getFont()->setBold(true)->setSize(16);
+    $hojaResumen->getStyle('A1:K1')->getFill()->setFillType(\PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID)->getStartColor()->setRGB('36566F');
+    $hojaResumen->getStyle('A1:K1')->getFont()->getColor()->setRGB('FFFFFF');
     $hojaResumen->setCellValue('A2', 'Período solicitado: ' . date('d/m/Y', strtotime($desde)) . ' al ' . date('d/m/Y', strtotime($hasta)));
-    $hojaResumen->mergeCells('A2:J2');
-    $hojaResumen->fromArray(array('Cuenta', 'Saldo inicial del filtro', 'Ingresos', 'Egresos', 'Saldo final al corte disponible', 'Desde', 'Hasta/corte', 'Cobertura', 'Conciliación', 'Diferencia'), null, 'A4');
-    $hojaResumen->getStyle('A4:J4')->getFont()->setBold(true);
-    $hojaResumen->getStyle('A4:J4')->getFill()->setFillType(\PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID)->getStartColor()->setRGB('E8F0F5');
+    $hojaResumen->mergeCells('A2:K2');
+    $hojaResumen->fromArray(array('Cuenta', 'Saldo inicial del filtro', 'Ingresos', 'Egresos', 'Saldo final al corte disponible', 'Desde', 'Hasta/corte', 'Cobertura', 'Conciliación', 'Diferencia', 'Moneda'), null, 'A4');
+    $hojaResumen->getStyle('A4:K4')->getFont()->setBold(true);
+    $hojaResumen->getStyle('A4:K4')->getFill()->setFillType(\PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID)->getStartColor()->setRGB('E8F0F5');
 
     $fila = 5;
     foreach ($bancosReporte as $banco) {
@@ -283,25 +335,27 @@ if (isset($_GET['exportar']) && $_GET['exportar'] === 'xlsx') {
         if ($banco['diferencia_conciliacion'] !== null) {
             $hojaResumen->setCellValue('J' . $fila, $banco['diferencia_conciliacion']);
         }
+        $hojaResumen->setCellValue('K' . $fila, $banco['moneda']);
         $fila++;
     }
-    $hojaResumen->setCellValue('A' . $fila, 'TOTAL');
-    $hojaResumen->setCellValue('C' . $fila, $totalIngresos);
-    $hojaResumen->setCellValue('D' . $fila, $totalEgresos);
-    $hojaResumen->setCellValue('E' . $fila, $totalSaldo);
-    $hojaResumen->getStyle('A' . $fila . ':J' . $fila)->getFont()->setBold(true);
+    $hojaResumen->setCellValue('A' . $fila, 'TOTAL ' . $monedaResumen);
+    $hojaResumen->setCellValue('C' . $fila, $totalIngresosReporte);
+    $hojaResumen->setCellValue('D' . $fila, $totalEgresosReporte);
+    $hojaResumen->setCellValue('E' . $fila, $totalSaldoReporte);
+    $hojaResumen->setCellValue('K' . $fila, $monedaResumen);
+    $hojaResumen->getStyle('A' . $fila . ':K' . $fila)->getFont()->setBold(true);
     $hojaResumen->getStyle('B5:E' . $fila)->getNumberFormat()->setFormatCode('#,##0.00');
     $hojaResumen->getStyle('J5:J' . $fila)->getNumberFormat()->setFormatCode('#,##0.00');
-    foreach (range('A', 'J') as $columna) {
+    foreach (range('A', 'K') as $columna) {
         $hojaResumen->getColumnDimension($columna)->setAutoSize(true);
     }
     $hojaResumen->freezePane('A5');
 
     $hojaFuentes = $libroReporte->createSheet();
     $hojaFuentes->setTitle('Fuentes y cortes');
-    $hojaFuentes->fromArray(array('Cuenta', 'Cobertura de movimientos', 'Fecha saldo inicial original', 'Saldo inicial original', 'Fecha saldo final de fuente', 'Saldo final de fuente', 'Documento fuente'), null, 'A1');
-    $hojaFuentes->getStyle('A1:G1')->getFont()->setBold(true);
-    $hojaFuentes->getStyle('A1:G1')->getFill()->setFillType(\PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID)->getStartColor()->setRGB('E8F0F5');
+    $hojaFuentes->fromArray(array('Cuenta', 'Cobertura de movimientos', 'Fecha saldo inicial original', 'Saldo inicial original', 'Fecha saldo final de fuente', 'Saldo final de fuente', 'Documento fuente', 'Moneda'), null, 'A1');
+    $hojaFuentes->getStyle('A1:H1')->getFont()->setBold(true);
+    $hojaFuentes->getStyle('A1:H1')->getFill()->setFillType(\PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID)->getStartColor()->setRGB('E8F0F5');
     $filaFuente = 2;
     foreach ($bancosReporte as $banco) {
         $hojaFuentes->setCellValue('A' . $filaFuente, $banco['nombre']);
@@ -319,20 +373,21 @@ if (isset($_GET['exportar']) && $_GET['exportar'] === 'xlsx') {
             isset($banco['fuente_corte']) ? $banco['fuente_corte'] : 'Libro semanal base; sin estado reciente',
             \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING
         );
+        $hojaFuentes->setCellValue('H' . $filaFuente, $banco['moneda']);
         $filaFuente++;
     }
     $hojaFuentes->getStyle('D2:D' . max(2, $filaFuente - 1))->getNumberFormat()->setFormatCode('#,##0.00');
     $hojaFuentes->getStyle('F2:F' . max(2, $filaFuente - 1))->getNumberFormat()->setFormatCode('#,##0.00');
-    foreach (range('A', 'G') as $columna) {
+    foreach (range('A', 'H') as $columna) {
         $hojaFuentes->getColumnDimension($columna)->setAutoSize(true);
     }
     $hojaFuentes->freezePane('A2');
 
     $hojaMovimientos = $libroReporte->createSheet();
     $hojaMovimientos->setTitle('Movimientos');
-    $hojaMovimientos->fromArray(array('Cuenta', 'Fecha', 'Hora', 'Referencia', 'Descripción', 'Tipo', 'Categoría', 'Ingreso', 'Egreso', 'Saldo'), null, 'A1');
-    $hojaMovimientos->getStyle('A1:J1')->getFont()->setBold(true);
-    $hojaMovimientos->getStyle('A1:J1')->getFill()->setFillType(\PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID)->getStartColor()->setRGB('E8F0F5');
+    $hojaMovimientos->fromArray(array('Cuenta', 'Fecha', 'Hora', 'Referencia', 'Descripción', 'Tipo', 'Categoría', 'Ingreso', 'Egreso', 'Saldo', 'Moneda'), null, 'A1');
+    $hojaMovimientos->getStyle('A1:K1')->getFont()->setBold(true);
+    $hojaMovimientos->getStyle('A1:K1')->getFill()->setFillType(\PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID)->getStartColor()->setRGB('E8F0F5');
     $filaMovimiento = 2;
     foreach ($movimientosFiltrados as $movimiento) {
         $horaMovimiento = substr($movimiento['fecha_hora'], 11) === '00:00:00' ? '' : substr($movimiento['fecha_hora'], 11, 5);
@@ -357,16 +412,48 @@ if (isset($_GET['exportar']) && $_GET['exportar'] === 'xlsx') {
                 $hojaMovimientos->setCellValue($columna . $filaMovimiento, (float) $movimiento[$campo]);
             }
         }
+        $hojaMovimientos->setCellValue('K' . $filaMovimiento, $movimiento['moneda']);
         $filaMovimiento++;
     }
     if ($filaMovimiento > 2) {
         $hojaMovimientos->getStyle('H2:J' . ($filaMovimiento - 1))->getNumberFormat()->setFormatCode('#,##0.00');
-        $hojaMovimientos->setAutoFilter('A1:J' . ($filaMovimiento - 1));
+        $hojaMovimientos->setAutoFilter('A1:K' . ($filaMovimiento - 1));
     }
-    foreach (range('A', 'J') as $columna) {
+    foreach (range('A', 'K') as $columna) {
         $hojaMovimientos->getColumnDimension($columna)->setAutoSize(true);
     }
     $hojaMovimientos->freezePane('A2');
+
+    $hojaDiferencial = $libroReporte->createSheet();
+    $hojaDiferencial->setTitle('Diferencial cambiario USD');
+    $hojaDiferencial->setCellValue('A1', 'Diferencial cambiario registrado en Concreto (USD; fuera de totales bancarios en Bs.)');
+    $hojaDiferencial->mergeCells('A1:D1');
+    $hojaDiferencial->getStyle('A1:D1')->getFont()->setBold(true);
+    $hojaDiferencial->fromArray(array('Fecha', 'Cliente', 'Descripción', 'Monto (USD)'), null, 'A3');
+    $hojaDiferencial->getStyle('A3:D3')->getFont()->setBold(true);
+    $hojaDiferencial->getStyle('A3:D3')->getFill()->setFillType(\PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID)->getStartColor()->setRGB('E8F0F5');
+    $filaDiferencial = 4;
+    $totalDiferencialUsd = 0.0;
+    foreach ($diferencialConcreto as $movimientoDiferencial) {
+        $hojaDiferencial->setCellValue('A' . $filaDiferencial, date('d/m/Y', strtotime($movimientoDiferencial['fecha'])));
+        $hojaDiferencial->setCellValue('B' . $filaDiferencial, $movimientoDiferencial['cliente']);
+        $hojaDiferencial->setCellValue('C' . $filaDiferencial, $movimientoDiferencial['descripcion']);
+        if ($movimientoDiferencial['monto_usd'] !== null) {
+            $hojaDiferencial->setCellValue('D' . $filaDiferencial, $movimientoDiferencial['monto_usd']);
+            $totalDiferencialUsd += (float) $movimientoDiferencial['monto_usd'];
+        }
+        $filaDiferencial++;
+    }
+    if ($filaDiferencial > 4) {
+        $hojaDiferencial->setCellValue('C' . $filaDiferencial, 'TOTAL USD');
+        $hojaDiferencial->setCellValue('D' . $filaDiferencial, $totalDiferencialUsd);
+        $hojaDiferencial->getStyle('C' . $filaDiferencial . ':D' . $filaDiferencial)->getFont()->setBold(true);
+        $hojaDiferencial->getStyle('D4:D' . $filaDiferencial)->getNumberFormat()->setFormatCode('#,##0.00');
+    }
+    foreach (range('A', 'D') as $columna) {
+        $hojaDiferencial->getColumnDimension($columna)->setAutoSize(true);
+    }
+    $hojaDiferencial->freezePane('A4');
 
     $nombreArchivo = 'Reporte_saldos_Semestre_I_2027_' . $desde . '_' . $hasta . '.xlsx';
     header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
@@ -459,6 +546,19 @@ if (isset($_GET['exportar']) && $_GET['exportar'] === 'xlsx') {
     .balances-upload label { margin:0; color:#475569; font-size:12px; font-weight:700; }
     .balances-upload input,.balances-upload select { display:block; min-height:38px; max-width:100%; padding:6px 9px; border:1px solid #cbd5e1; border-radius:7px; background:#fff; }
     .balances-upload input[type="file"] { height:auto; }
+    .balances-image-review { margin-top:18px; padding-top:14px; border-top:1px solid var(--saldos-border); }
+    .balances-upload form.balances-image-review { display:block; }
+    .balances-upload form.balances-file-review { display:block; }
+    .balances-image-review h3 { margin:0 0 8px; color:#1e293b; font-size:15px; font-weight:800; }
+    .balances-review-wrap { max-height:52vh; overflow:auto; margin:10px 0; border:1px solid var(--saldos-border); border-radius:8px; background:#fff; }
+    .balances-review-table { width:100%; min-width:850px; margin:0; font-size:11px; }
+    .balances-review-table th { position:sticky; top:0; z-index:1; background:#eef3f7; color:#475569; font-size:10px; text-transform:uppercase; }
+    .balances-review-table th,.balances-review-table td { padding:6px; border-bottom:1px solid #edf2f7; vertical-align:middle; }
+    .balances-review-table input { width:100%; min-height:32px; padding:4px 6px; }
+    .balances-review-table .review-include { width:18px; min-height:auto; }
+    .balances-review-actions { display:flex; flex-wrap:wrap; gap:8px; }
+    .balances-image-source { margin:8px 0; }
+    .balances-image-source img { display:block; max-width:min(100%,760px); max-height:60vh; margin-top:8px; border:1px solid var(--saldos-border); border-radius:6px; object-fit:contain; }
     .balances-print-header { display:none; }
     .balances-print-note { display:none; }
     @page { size:landscape; margin:12mm; }
@@ -527,10 +627,13 @@ if (isset($_GET['exportar']) && $_GET['exportar'] === 'xlsx') {
       <div class="alert alert-<?php echo saldos_i_esc(isset($mensajeCarga['tipo']) ? $mensajeCarga['tipo'] : 'info'); ?>"><?php echo saldos_i_esc(isset($mensajeCarga['mensaje']) ? $mensajeCarga['mensaje'] : ''); ?></div>
     <?php endif; ?>
     <section class="balances-stats" aria-label="Resumen de saldos">
-      <div class="balances-stat"><span>Saldos calculables al corte</span><strong><?php echo saldos_i_esc(saldos_i_bs($totalSaldo)); ?></strong></div>
-      <div class="balances-stat"><span>Ingresos registrados en el rango</span><strong><?php echo saldos_i_esc(saldos_i_bs($totalIngresos)); ?></strong></div>
-      <div class="balances-stat"><span>Egresos registrados en el rango</span><strong><?php echo saldos_i_esc(saldos_i_bs($totalEgresos)); ?></strong></div>
+      <div class="balances-stat"><span>Saldos calculables al corte (<?php echo saldos_i_esc($monedaResumen); ?>)</span><strong><?php echo saldos_i_esc(saldos_i_formatear_monto($saldoResumen, $monedaResumen)); ?></strong></div>
+      <div class="balances-stat"><span>Ingresos registrados en el rango (<?php echo saldos_i_esc($monedaResumen); ?>)</span><strong><?php echo saldos_i_esc(saldos_i_formatear_monto($ingresosResumen, $monedaResumen)); ?></strong></div>
+      <div class="balances-stat"><span>Egresos registrados en el rango (<?php echo saldos_i_esc($monedaResumen); ?>)</span><strong><?php echo saldos_i_esc(saldos_i_formatear_monto($egresosResumen, $monedaResumen)); ?></strong></div>
     </section>
+    <?php if ($seleccionado === 'todos' && ($totalSaldoUsd != 0.0 || $totalIngresosUsd != 0.0 || $totalEgresosUsd != 0.0)): ?>
+      <p class="balances-note">Los saldos en USD de Efectivo / Zelle se mantienen separados; no se mezclan con los totales en Bs.</p>
+    <?php endif; ?>
     <?php if (!empty($cuentasCoberturaParcial)): ?>
       <div class="alert alert-warning"><strong>Cobertura parcial:</strong> <?php echo saldos_i_esc(implode(', ', $cuentasCoberturaParcial)); ?>. Los movimientos de esas cuentas llegan solo hasta las fechas informadas en cada fuente.</div>
     <?php endif; ?>
@@ -593,21 +696,49 @@ if (isset($_GET['exportar']) && $_GET['exportar'] === 'xlsx') {
           <?php foreach ($bancos as $banco): ?>
             <?php if ($seleccionado !== 'todos' && $seleccionado !== $banco['nombre']) continue; ?>
             <tr>
-              <td class="balances-bank"><a href="?<?php echo saldos_i_esc(http_build_query(array_merge($filtrosConsulta, array('banco' => $banco['nombre'])))); ?>" aria-label="Ver movimientos de <?php echo saldos_i_esc($banco['nombre']); ?>"><?php echo saldos_i_esc($banco['nombre']); ?></a></td>
-              <td><?php echo saldos_i_esc(saldos_i_bs($banco['saldo_inicio_periodo'])); ?></td>
-              <td><?php echo saldos_i_esc(saldos_i_bs($banco['ingresos'])); ?></td>
-              <td class="<?php echo (float) $banco['egresos'] > 0 ? 'balances-negative' : ''; ?>"><?php echo saldos_i_esc(saldos_i_bs($banco['egresos'])); ?></td>
-              <td class="<?php echo $banco['saldo_final_periodo'] !== null && (float) $banco['saldo_final_periodo'] < 0 ? 'balances-negative' : 'balances-final'; ?>"><?php echo saldos_i_esc(saldos_i_bs($banco['saldo_final_periodo'])); ?></td>
+              <td class="balances-bank"><a href="?<?php echo saldos_i_esc(http_build_query(array_merge($filtrosConsulta, array('banco' => $banco['nombre'])))); ?>" aria-label="Ver movimientos de <?php echo saldos_i_esc($banco['nombre']); ?>"><?php echo saldos_i_esc($banco['nombre']); ?></a><?php if (isset($banco['moneda']) && $banco['moneda'] === 'USD'): ?> <small>USD</small><?php endif; ?></td>
+              <td><?php echo saldos_i_esc(saldos_i_formatear_monto($banco['saldo_inicio_periodo'], $banco['moneda'])); ?></td>
+              <td><?php echo saldos_i_esc(saldos_i_formatear_monto($banco['ingresos'], $banco['moneda'])); ?></td>
+              <td class="<?php echo (float) $banco['egresos'] > 0 ? 'balances-negative' : ''; ?>"><?php echo saldos_i_esc(saldos_i_formatear_monto($banco['egresos'], $banco['moneda'])); ?></td>
+              <td class="<?php echo $banco['saldo_final_periodo'] !== null && (float) $banco['saldo_final_periodo'] < 0 ? 'balances-negative' : 'balances-final'; ?>"><?php echo saldos_i_esc(saldos_i_formatear_monto($banco['saldo_final_periodo'], $banco['moneda'])); ?></td>
               <td><?php echo $banco['fecha_inicio_periodo'] === null ? '—' : saldos_i_esc(date('d/m/Y', strtotime($banco['fecha_inicio_periodo']))); ?></td>
               <td><?php echo $banco['fecha_cierre_periodo'] === null ? '—' : saldos_i_esc(date('d/m/Y', strtotime($banco['fecha_cierre_periodo']))); ?></td>
               <td title="<?php echo saldos_i_esc($banco['cobertura']); ?>" aria-label="<?php echo saldos_i_esc($banco['cobertura']); ?>"><?php echo saldos_i_esc(saldos_i_cobertura_corta($banco['cobertura'])); ?></td>
               <td title="<?php echo saldos_i_esc($banco['estado_conciliacion']); ?>" aria-label="<?php echo saldos_i_esc($banco['estado_conciliacion']); ?>"><?php echo saldos_i_esc(saldos_i_conciliacion_corta($banco['estado_conciliacion'])); ?></td>
-              <td><?php echo saldos_i_esc(saldos_i_bs($banco['diferencia_conciliacion'])); ?></td>
+              <td><?php echo saldos_i_esc(saldos_i_formatear_monto($banco['diferencia_conciliacion'], $banco['moneda'])); ?></td>
             </tr>
           <?php endforeach; ?>
         </tbody>
       </table>
     </div>
+    <section class="balances-analytics-card" aria-labelledby="diferencial-concreto-title" style="margin-top:18px">
+      <h2 id="diferencial-concreto-title">Diferencial cambiario de Concreto (USD)</h2>
+      <p class="balances-note">Movimientos tomados del campo “Despacho (USD)” de la macro de Concreto. Se muestran aparte y no se suman a los saldos bancarios ni a los totales en Bs.</p>
+      <?php if ($errorDiferencialConcreto !== ''): ?>
+        <div class="alert alert-warning">No se pudo cargar el diferencial de Concreto: <?php echo saldos_i_esc($errorDiferencialConcreto); ?></div>
+      <?php elseif (empty($diferencialConcreto)): ?>
+        <p class="balances-note">No hay movimientos de diferencial cambiario en el período seleccionado.</p>
+      <?php else: ?>
+        <?php $totalDiferencialUsd = 0.0; ?>
+        <div class="balances-table-wrap">
+          <table class="balances-table" style="min-width:520px;table-layout:auto">
+            <thead><tr><th>Fecha</th><th>Cliente</th><th>Concepto</th><th>Monto (USD)</th></tr></thead>
+            <tbody>
+              <?php foreach ($diferencialConcreto as $movimientoDiferencial): ?>
+                <?php if ($movimientoDiferencial['monto_usd'] !== null) $totalDiferencialUsd += (float) $movimientoDiferencial['monto_usd']; ?>
+                <tr>
+                  <td><?php echo saldos_i_esc(date('d/m/Y', strtotime($movimientoDiferencial['fecha']))); ?></td>
+                  <td><?php echo saldos_i_esc($movimientoDiferencial['cliente'] !== '' ? $movimientoDiferencial['cliente'] : '—'); ?></td>
+                  <td><?php echo saldos_i_esc($movimientoDiferencial['descripcion']); ?></td>
+                  <td><?php echo saldos_i_esc(saldos_i_formatear_monto($movimientoDiferencial['monto_usd'], 'USD')); ?></td>
+                </tr>
+              <?php endforeach; ?>
+              <tr><td colspan="3"><strong>Total diferencial (USD)</strong></td><td><strong><?php echo saldos_i_esc(saldos_i_formatear_monto($totalDiferencialUsd, 'USD')); ?></strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      <?php endif; ?>
+    </section>
     <section class="balances-analytics" aria-label="Análisis de movimientos">
       <div class="balances-analytics-card">
         <h2>Ingresos y egresos por día</h2>
@@ -634,8 +765,8 @@ if (isset($_GET['exportar']) && $_GET['exportar'] === 'xlsx') {
                   $altoEgreso = $totalesDia['egresos'] / $valorMaximo * 125;
                   $anchoBarra = min(16, $grupoAncho / 3);
                 ?>
-                <rect x="<?php echo number_format($xGrupo + $grupoAncho / 2 - $anchoBarra - 1, 2, '.', ''); ?>" y="<?php echo number_format(160 - $altoIngreso, 2, '.', ''); ?>" width="<?php echo number_format($anchoBarra, 2, '.', ''); ?>" height="<?php echo number_format($altoIngreso, 2, '.', ''); ?>" rx="2" fill="#16845b"><title><?php echo saldos_i_esc(date('d/m/Y', strtotime($fechaDia)) . ' · Ingresos: ' . saldos_i_bs($totalesDia['ingresos'])); ?></title></rect>
-                <rect x="<?php echo number_format($xGrupo + $grupoAncho / 2 + 1, 2, '.', ''); ?>" y="<?php echo number_format(160 - $altoEgreso, 2, '.', ''); ?>" width="<?php echo number_format($anchoBarra, 2, '.', ''); ?>" height="<?php echo number_format($altoEgreso, 2, '.', ''); ?>" rx="2" fill="#c2413b"><title><?php echo saldos_i_esc(date('d/m/Y', strtotime($fechaDia)) . ' · Egresos: ' . saldos_i_bs($totalesDia['egresos'])); ?></title></rect>
+                <rect x="<?php echo number_format($xGrupo + $grupoAncho / 2 - $anchoBarra - 1, 2, '.', ''); ?>" y="<?php echo number_format(160 - $altoIngreso, 2, '.', ''); ?>" width="<?php echo number_format($anchoBarra, 2, '.', ''); ?>" height="<?php echo number_format($altoIngreso, 2, '.', ''); ?>" rx="2" fill="#16845b"><title><?php echo saldos_i_esc(date('d/m/Y', strtotime($fechaDia)) . ' · Ingresos: ' . saldos_i_formatear_monto($totalesDia['ingresos'], $monedaResumen)); ?></title></rect>
+                <rect x="<?php echo number_format($xGrupo + $grupoAncho / 2 + 1, 2, '.', ''); ?>" y="<?php echo number_format(160 - $altoEgreso, 2, '.', ''); ?>" width="<?php echo number_format($anchoBarra, 2, '.', ''); ?>" height="<?php echo number_format($altoEgreso, 2, '.', ''); ?>" rx="2" fill="#c2413b"><title><?php echo saldos_i_esc(date('d/m/Y', strtotime($fechaDia)) . ' · Egresos: ' . saldos_i_formatear_monto($totalesDia['egresos'], $monedaResumen)); ?></title></rect>
                 <text x="<?php echo number_format($xGrupo + $grupoAncho / 2, 2, '.', ''); ?>" y="185" text-anchor="middle" font-size="10" fill="#475569"><?php echo saldos_i_esc(date('d/m', strtotime($fechaDia))); ?></text>
                 <?php $indiceDia++; ?>
               <?php endforeach; ?>
@@ -651,7 +782,7 @@ if (isset($_GET['exportar']) && $_GET['exportar'] === 'xlsx') {
         <?php else: ?>
           <div class="balances-category-wrap">
             <table class="balances-category-table">
-              <thead><tr><th>Categoría</th><th>Ingresos (Bs.)</th><th>Egresos (Bs.)</th></tr></thead>
+              <thead><tr><th>Categoría</th><th>Ingresos (<?php echo saldos_i_esc($monedaResumen); ?>)</th><th>Egresos (<?php echo saldos_i_esc($monedaResumen); ?>)</th></tr></thead>
               <tbody>
                 <?php ksort($totalesCategoria); foreach ($totalesCategoria as $nombreCategoria => $totalesCategoriaBanco): ?>
                   <tr><td><?php echo saldos_i_esc($nombreCategoria); ?></td><td><?php echo saldos_i_esc(saldos_i_numero($totalesCategoriaBanco['ingresos'])); ?></td><td><?php echo saldos_i_esc(saldos_i_numero($totalesCategoriaBanco['egresos'])); ?></td></tr>
@@ -689,7 +820,7 @@ if (isset($_GET['exportar']) && $_GET['exportar'] === 'xlsx') {
           <div class="balances-detail-wrap">
             <table class="balances-detail-table">
               <colgroup><col style="width:10%"><col style="width:8%"><col style="width:6%"><col style="width:11%"><col style="width:19%"><col style="width:7%"><col style="width:12%"><col style="width:9%"><col style="width:9%"><col style="width:9%"></colgroup>
-              <thead><tr><th>Cuenta</th><th>Fecha</th><th>Hora</th><th>Referencia</th><th>Descripción</th><th>Tipo</th><th>Categoría</th><th>Ingreso (Bs.)</th><th>Egreso (Bs.)</th><th>Saldo mov. (Bs.)</th></tr></thead>
+              <thead><tr><th>Cuenta</th><th>Fecha</th><th>Hora</th><th>Referencia</th><th>Descripción</th><th>Tipo</th><th>Categoría</th><th>Ingreso</th><th>Egreso</th><th>Saldo mov.</th></tr></thead>
               <tbody>
                 <?php foreach ($seleccionado === 'todos' ? $movimientosFiltrados : $movimientosDetalle as $movimiento): ?>
                   <?php
@@ -697,16 +828,16 @@ if (isset($_GET['exportar']) && $_GET['exportar'] === 'xlsx') {
                     $tipoMovimiento = $movimiento['tipo'] !== '' ? $movimiento['tipo'] : ($movimiento['monto'] > 0 ? 'Ingreso' : 'Egreso');
                   ?>
                   <tr>
-                    <td><?php echo saldos_i_esc($movimiento['cuenta']); ?></td>
+                    <td><?php echo saldos_i_esc($movimiento['cuenta']); ?><?php if ($movimiento['moneda'] === 'USD'): ?> (USD)<?php endif; ?></td>
                     <td><?php echo saldos_i_esc(date('d/m/Y', strtotime($movimiento['fecha']))); ?></td>
                     <td><?php echo $horaMovimiento === '00:00:00' ? '—' : saldos_i_esc(substr($horaMovimiento, 0, 5)); ?></td>
                     <td><?php echo $movimiento['referencia'] === '' ? '—' : saldos_i_esc($movimiento['referencia']); ?></td>
                     <td><?php echo $movimiento['descripcion'] === '' ? '—' : saldos_i_esc($movimiento['descripcion']); ?></td>
                     <td><?php echo saldos_i_esc($tipoMovimiento); ?></td>
                     <td><?php echo saldos_i_esc($movimiento['categoria']); ?></td>
-                    <td><?php echo $movimiento['ingreso'] > 0 ? saldos_i_esc(saldos_i_numero($movimiento['ingreso'])) : '—'; ?></td>
-                    <td class="balances-negative"><?php echo $movimiento['egreso'] > 0 ? saldos_i_esc(saldos_i_numero($movimiento['egreso'])) : '—'; ?></td>
-                    <td><?php echo saldos_i_esc(saldos_i_numero($movimiento['saldo'])); ?></td>
+                    <td><?php echo $movimiento['ingreso'] > 0 ? saldos_i_esc(saldos_i_formatear_monto($movimiento['ingreso'], $movimiento['moneda'])) : '—'; ?></td>
+                    <td class="balances-negative"><?php echo $movimiento['egreso'] > 0 ? saldos_i_esc(saldos_i_formatear_monto($movimiento['egreso'], $movimiento['moneda'])) : '—'; ?></td>
+                    <td><?php echo saldos_i_esc(saldos_i_formatear_monto($movimiento['saldo'], $movimiento['moneda'])); ?></td>
                   </tr>
                 <?php endforeach; ?>
               </tbody>
@@ -718,26 +849,33 @@ if (isset($_GET['exportar']) && $_GET['exportar'] === 'xlsx') {
     <?php if ($esAdministrador): ?>
       <section class="balances-upload">
         <h2>Actualizar estado de cuenta</h2>
-        <p>La carga reemplaza la fuente activa de esa cuenta; el archivo anterior se conserva en almacenamiento privado. Se aceptan plantillas reconocidas y archivos de hasta 15 MB.</p>
-        <form action="../bd/saldos_cargar_estado.php" method="post" enctype="multipart/form-data">
+        <p>Selecciona una cuenta existente o escribe una nueva. El sistema extrae y registra automáticamente los movimientos. Si no puede interpretar una fila, rechazará todo el archivo para evitar una carga incompleta. Las demás fechas de la cuenta se conservan; archivos de hasta 15 MB.</p>
+        <?php
+          $cuentasDisponibles = array('BANCAMIGA', 'BANESCO', 'BANPLUS', 'PLAZA', 'PLAZA ANDREA', 'PLAZA DOUGLAS', 'VENEZUELA ACM', 'ELI VENEZUELA', '100% TAR', '100% TRANSFERENCIA');
+          foreach ($bancos as $cuentaDisponible) {
+              $cuentasDisponibles[] = $cuentaDisponible['nombre'];
+          }
+          $cuentasDisponibles = array_unique($cuentasDisponibles);
+        ?>
+        <form action="../bd/saldos_cargar_estado_generico.php" method="post" enctype="multipart/form-data">
           <input type="hidden" name="csrf" value="<?php echo saldos_i_esc($csrfEstado); ?>">
           <label>Cuenta
-            <select name="cuenta" required>
-              <option value="">Selecciona una cuenta</option>
-              <?php foreach (array('BANCAMIGA', 'BANESCO', 'BANPLUS', 'PLAZA', 'PLAZA ANDREA', 'PLAZA DOUGLAS', 'VENEZUELA ACM', 'ELI VENEZUELA') as $cuentaCargable): ?>
-                <option value="<?php echo saldos_i_esc($cuentaCargable); ?>"><?php echo saldos_i_esc($cuentaCargable); ?></option>
+            <input type="text" name="cuenta_generica" list="saldos-cuentas-disponibles" maxlength="80" autocomplete="off" placeholder="Selecciona o escribe el nombre" required>
+            <datalist id="saldos-cuentas-disponibles">
+              <?php foreach ($cuentasDisponibles as $cuentaCargable): ?>
+                <option value="<?php echo saldos_i_esc($cuentaCargable); ?>"></option>
               <?php endforeach; ?>
-            </select>
+            </datalist>
           </label>
-          <label>Estado de cuenta (.xls, .xlsx o PDF)
-            <input type="file" name="estado" accept=".xls,.xlsx,.pdf,application/pdf" required>
+          <label>Estado de cuenta (.pdf, .xls, .xlsx, .jpg o .png)
+            <input type="file" name="archivo_generico" accept=".xls,.xlsx,.pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" required>
           </label>
-          <button type="submit" class="btn btn-primary"><i class="fas fa-upload" aria-hidden="true"></i> Validar y cargar</button>
+          <button type="submit" class="btn btn-primary"><i class="fas fa-upload" aria-hidden="true"></i> Extraer y cargar</button>
         </form>
-        <small>ELI Venezuela admite PDF. Las demás cuentas solo aceptan su plantilla Excel; las capturas de 100% Tar y 100% Transferencia no tienen una plantilla estructurada compatible.</small>
+        <small>El Excel debe incluir encabezados reconocibles de fecha e importe, abono o cargo. Los PDF escaneados sin texto seleccionable no se pueden leer. Las imágenes se aceptan para 100% TAR y 100% TRANSFERENCIA y requieren Tesseract instalado en el servidor.</small>
       </section>
     <?php endif; ?>
-    <p class="balances-note balances-disclaimer">Las cuentas con cobertura parcial muestran solo movimientos documentados hasta el corte indicado. Las categorías se asignan automáticamente por palabras clave; revisa «Sin clasificar» y valida los casos dudosos. “—” significa que la fuente no permite verificar el dato; no se interpreta como cero. La captura de 100% Transferencia no incluye detalle de transacciones.</p>
+    <p class="balances-note balances-disclaimer">Las cuentas con cobertura parcial muestran solo movimientos documentados hasta el corte indicado. Las categorías se asignan automáticamente por palabras clave; revisa «Sin clasificar» y valida los casos dudosos. “—” significa que la fuente no permite verificar el dato; no se interpreta como cero.</p>
   <?php endif; ?>
 </main>
 </body>

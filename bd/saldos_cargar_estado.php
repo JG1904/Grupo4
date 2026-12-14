@@ -94,12 +94,23 @@ try {
         }
     }
 
-    $movimientos = saldos_semestre_i_cargar_archivo_cuenta(dirname($archivo['tmp_name']), $cuenta, basename($archivo['tmp_name']));
+    $saldoInicialEstado = null;
+    $fechaSaldoInicialEstado = null;
+    $movimientos = saldos_semestre_i_cargar_archivo_cuenta(
+        dirname($archivo['tmp_name']),
+        $cuenta,
+        basename($archivo['tmp_name']),
+        $saldoInicialEstado,
+        $fechaSaldoInicialEstado
+    );
     if (count($movimientos) === 0) {
         throw new RuntimeException('El archivo no contiene movimientos reconocibles con la estructura de esta cuenta.');
     }
     $fechas = array_column($movimientos, 'fecha');
     $fechaDesde = min($fechas);
+    if ($fechaSaldoInicialEstado !== null && $fechaSaldoInicialEstado < $fechaDesde) {
+        $fechaDesde = $fechaSaldoInicialEstado;
+    }
     $fechaHasta = max($fechas);
     if ($fechaHasta > date('Y-m-d')) {
         throw new RuntimeException('El estado contiene movimientos con fechas futuras. Verifica el archivo antes de cargarlo.');
@@ -135,13 +146,27 @@ try {
         $nombreOriginal = basename((string) $archivo['name']);
         $nombreOriginal = preg_replace('/[\x00-\x1F\x7F]/', '', $nombreOriginal);
         $nombreOriginal = substr($nombreOriginal, 0, 180);
-        $manifest[$cuenta] = array(
+        $registroExistente = isset($manifest[$cuenta]) ? $manifest[$cuenta] : array();
+        if (!is_array($registroExistente)) {
+            throw new RuntimeException('El registro previo de esta cuenta está dañado y no se modificó.');
+        }
+        if (isset($registroExistente['estados']) && is_array($registroExistente['estados'])) {
+            $estadosPrevios = $registroExistente['estados'];
+        } elseif (isset($registroExistente['archivo'])) {
+            $estadosPrevios = array($registroExistente);
+        } else {
+            $estadosPrevios = array();
+        }
+        $estadosPrevios[] = array(
             'archivo' => $nombreAlmacenado,
             'nombre_original' => $nombreOriginal,
             'desde' => $fechaDesde,
             'hasta' => $fechaHasta,
             'cargado_en' => date(DATE_ATOM),
+            'saldo_inicial_estado' => $saldoInicialEstado,
+            'fecha_saldo_inicial_estado' => $fechaSaldoInicialEstado,
         );
+        $manifest[$cuenta] = array('estados' => $estadosPrevios);
         $json = json_encode($manifest, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
         if ($json === false) {
             throw new RuntimeException('No se pudo serializar el registro de estados.');
@@ -162,7 +187,7 @@ try {
     $_SESSION['saldos_estado_flash'] = array(
         'tipo' => 'success',
         'mensaje' => 'Estado de ' . $cuenta . ' cargado y validado (' . date('d/m/Y', strtotime($fechaDesde))
-            . '–' . date('d/m/Y', strtotime($fechaHasta)) . '). La versión anterior se conserva archivada.',
+            . '–' . date('d/m/Y', strtotime($fechaHasta)) . '). Se conservaron las demás fechas cargadas; si hay días repetidos, prevalece este estado.',
     );
 } catch (Throwable $excepcion) {
     if ($archivoMovido !== null && is_file($archivoMovido)) {

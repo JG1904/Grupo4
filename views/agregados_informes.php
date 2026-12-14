@@ -206,8 +206,9 @@ $kpis = array(
     'volumen_con_estructura' => 0.0,
     'volumen_pendiente' => 0.0,
     'facturado_con_estructura' => 0.0,
+    'facturado_agregado' => 0.0,
     'utilidad_estimada' => 0.0,
-    'total_viajes' => count($datos['movimientos'])
+    'total_viajes' => 0
 );
 
 // Mapas de materiales y clientes para filtros dinámicos
@@ -215,7 +216,7 @@ $materialesDisponibles = array();
 $clientesDisponibles = array();
 $clienteBalances = array();
 
-$apuPorMaterialMesPrecio = agregados_importador::indexarEstructurasApu($datos['apus']);
+$apuPorMaterialPrecio = agregados_importador::indexarEstructurasApu($datos['apus']);
 
 foreach ($datos['movimientos'] as $movementIndex => $mov) {
     $vol = (float) ($mov['cantidad'] ?? 0);
@@ -223,13 +224,16 @@ foreach ($datos['movimientos'] as $movementIndex => $mov) {
     $abono = (float) ($mov['monto_abono'] ?? 0);
     $saldo = (float) ($mov['por_cancelar'] ?? ($fact - $abono));
     $mat = agregados_importador::normalizarMaterial($mov['material'] ?? '');
+    $materialCategory = agregados_importador::categoriaMovimientoAgregado($mov['material'] ?? '');
     $cli = trim($mov['cliente']);
     list($year, $month) = agregados_informes_periodo($mov);
     $precio = (float) ($mov['precio_unitario'] ?? 0);
     if ($precio <= 0 && $vol > 0 && $fact > 0) {
         $precio = $fact / $vol;
     }
-    $matchApu = agregados_importador::buscarEstructuraApu($apuPorMaterialMesPrecio, $mat, $month, $precio);
+    $matchApu = $materialCategory === 'agregado'
+        ? agregados_importador::buscarEstructuraApu($apuPorMaterialPrecio, $mat, $precio)
+        : array('estado' => $materialCategory, 'estructura' => null);
     $apuAsignado = $matchApu['estructura'];
     if ($apuAsignado !== null && $vol <= 0) {
         $apuAsignado = null;
@@ -243,27 +247,36 @@ foreach ($datos['movimientos'] as $movementIndex => $mov) {
         $costoUnitario = null;
         $matchApu['estado'] = 'pendiente';
     }
-    $mov['_estado_estructura'] = $apuAsignado !== null
-        ? 'Asignada'
-        : ($matchApu['estado'] === 'ambigua' ? 'Ambigua' : 'Pendiente');
+    $mov['_categoria_agregado'] = $materialCategory;
+    $mov['_estado_estructura'] = $materialCategory === 'transporte'
+        ? 'Transporte separado'
+        : ($materialCategory === 'no_agregado'
+            ? 'No aplica · no agregado'
+            : ($apuAsignado !== null
+                ? 'Asignada'
+                : ($matchApu['estado'] === 'ambigua' ? 'Ambigua' : 'Pendiente')));
     $mov['_costo_unitario'] = $costoUnitario;
     $mov['_costo_asignado'] = $costoUnitario !== null && $vol > 0 ? $vol * $costoUnitario : null;
     $datos['movimientos'][$movementIndex] = $mov;
 
-    $kpis['volumen_total'] += $vol;
+    if ($materialCategory === 'agregado') {
+        $kpis['volumen_total'] += $vol;
+        $kpis['facturado_agregado'] += $fact;
+        $kpis['total_viajes']++;
+    }
     $kpis['monto_facturado'] += $fact;
     $kpis['monto_abonado'] += $abono;
     $kpis['saldo_pendiente'] += $saldo;
 
-    if ($mov['_costo_asignado'] !== null) {
+    if ($materialCategory === 'agregado' && $mov['_costo_asignado'] !== null) {
         $kpis['costo_produccion'] += $mov['_costo_asignado'];
         $kpis['volumen_con_estructura'] += $vol;
         $kpis['facturado_con_estructura'] += $fact;
-    } else {
+    } elseif ($materialCategory === 'agregado') {
         $kpis['volumen_pendiente'] += $vol;
     }
 
-    if ($mat !== '') $materialesDisponibles[$mat] = true;
+    if ($materialCategory === 'agregado' && $mat !== '') $materialesDisponibles[$mat] = true;
     if ($cli !== '') {
         $clientesDisponibles[$cli] = true;
         if (!isset($clienteBalances[$cli])) {
@@ -276,8 +289,10 @@ foreach ($datos['movimientos'] as $movementIndex => $mov) {
                 'saldo' => 0.0
             );
         }
-        $clienteBalances[$cli]['viajes']++;
-        $clienteBalances[$cli]['volumen'] += $vol;
+        if ($materialCategory === 'agregado') {
+            $clienteBalances[$cli]['viajes']++;
+            $clienteBalances[$cli]['volumen'] += $vol;
+        }
         $clienteBalances[$cli]['facturado'] += $fact;
         $clienteBalances[$cli]['abonado'] += $abono;
         $clienteBalances[$cli]['saldo'] += $saldo;
@@ -293,10 +308,10 @@ if (isset($_GET['exportar']) && $_GET['exportar'] === 'csv') {
     header('Content-Disposition: attachment; filename="despachos_agregados_' . date('Ymd_His') . '.csv"');
     $out = fopen('php://output', 'w');
     fprintf($out, chr(0xEF).chr(0xBB).chr(0xBF)); // BOM UTF-8
-    fputcsv($out, array('Fecha', 'Mes', 'Boleta', 'Cliente', 'Material', 'Placas', 'Cantidad (m3)', 'P.U ($)', 'Facturado ($)', 'Abono ($)', 'Por Cancelar ($)', 'Tasa', 'Monto Bs.', 'Banco', 'Referencia', 'Observacion'), ';');
+    fputcsv($out, array('Fecha', 'Mes', 'Boleta', 'Cliente', 'Material', 'Categoría', 'Placas', 'Cantidad (m3)', 'P.U ($)', 'Facturado ($)', 'Abono ($)', 'Por Cancelar ($)', 'Tasa', 'Monto Bs.', 'Banco', 'Referencia', 'Observacion'), ';');
     foreach ($datos['movimientos'] as $m) {
         fputcsv($out, array(
-            $m['fecha'], $m['mes_nombre'], $m['boleta'], $m['cliente'], $m['material'],
+            $m['fecha'], $m['mes_nombre'], $m['boleta'], $m['cliente'], $m['material'], $m['_categoria_agregado'],
             $m['placas'], $m['cantidad'], $m['precio_unitario'], $m['monto_despacho'],
             $m['monto_abono'], $m['por_cancelar'], $m['tasa'], $m['monto_bs'],
             $m['banco'], $m['referencia'], $m['observacion']
@@ -485,17 +500,17 @@ uasort($clienteBalances, function($a, $b) {
       <div class="kpi-card">
         <div class="kpi-label"><i class="fas fa-cubes text-primary" aria-hidden="true"></i> Volumen Despachado</div>
         <div class="kpi-value"><?php echo agregados_m3($kpis['volumen_total']); ?></div>
-        <div class="kpi-sub"><?php echo number_format($kpis['total_viajes'], 0, ',', '.'); ?> despachos registrados</div>
+        <div class="kpi-sub"><?php echo number_format($kpis['total_viajes'], 0, ',', '.'); ?> despachos de agregados</div>
       </div>
       <div class="kpi-card success">
         <div class="kpi-label"><i class="fas fa-file-invoice-dollar text-success" aria-hidden="true"></i> Total Facturado</div>
         <div class="kpi-value text-success"><?php echo agregados_usd($kpis['monto_facturado']); ?></div>
-        <div class="kpi-sub">Total en despachos</div>
+        <div class="kpi-sub">Todos los conceptos del lote</div>
       </div>
       <div class="kpi-card purple">
         <div class="kpi-label"><i class="fas fa-hand-holding-usd text-purple" aria-hidden="true"></i> Total Cobrado / Abonos</div>
         <div class="kpi-value" style="color: #6f42c1;"><?php echo agregados_usd($kpis['monto_abonado']); ?></div>
-        <div class="kpi-sub"><?php echo $kpis['monto_facturado'] > 0 ? number_format(($kpis['monto_abonado'] / $kpis['monto_facturado']) * 100, 1, ',', '.') : 0; ?>% recaudado</div>
+        <div class="kpi-sub">Todos los conceptos · <?php echo $kpis['monto_facturado'] > 0 ? number_format(($kpis['monto_abonado'] / $kpis['monto_facturado']) * 100, 1, ',', '.') : 0; ?>% recaudado</div>
       </div>
       <div class="kpi-card danger">
         <div class="kpi-label"><i class="fas fa-exclamation-circle text-danger" aria-hidden="true"></i> Cuentas por Cobrar</div>
@@ -555,6 +570,7 @@ uasort($clienteBalances, function($a, $b) {
                 <th>Boleta</th>
                 <th>Cliente</th>
                 <th>Material</th>
+                <th>Categoría</th>
                 <th>Placas</th>
                 <th class="text-right">Volumen (m³)</th>
                 <th class="text-right">P.U ($)</th>
@@ -568,15 +584,23 @@ uasort($clienteBalances, function($a, $b) {
             </thead>
             <tbody>
               <?php if (count($datos['movimientos']) === 0): ?>
-                <tr><td colspan="14" class="text-center text-muted py-4">No se encontraron movimientos con los filtros seleccionados.</td></tr>
+                <tr><td colspan="15" class="text-center text-muted py-4">No se encontraron movimientos con los filtros seleccionados.</td></tr>
               <?php else: ?>
                 <?php foreach ($datos['movimientos'] as $m): ?>
+                  <?php
+                  $categoryLabels = array(
+                      'agregado' => 'Agregado',
+                      'transporte' => 'Transporte',
+                      'no_agregado' => 'No agregado'
+                  );
+                  ?>
                   <tr>
                     <td><?php echo $m['fecha'] ? date('d/m/Y', strtotime($m['fecha'])) : '—'; ?></td>
                     <td><span class="badge badge-light border"><?php echo agregados_escape($m['mes_nombre'] ?: '—'); ?></span></td>
                     <td><strong><?php echo agregados_escape($m['boleta'] ?: '—'); ?></strong></td>
                     <td><?php echo agregados_escape($m['cliente'] ?: '—'); ?></td>
                     <td><span class="badge badge-info"><?php echo agregados_escape($m['material']); ?></span></td>
+                    <td><?php echo agregados_escape($categoryLabels[$m['_categoria_agregado']] ?? 'No agregado'); ?></td>
                     <td><code><?php echo agregados_escape($m['placas'] ?: '—'); ?></code></td>
                     <td class="text-right font-weight-bold"><?php echo $m['cantidad'] !== null ? number_format((float)$m['cantidad'], 3, ',', '.') : '—'; ?></td>
                     <td class="text-right"><?php echo $m['precio_unitario'] !== null ? '$ ' . number_format((float)$m['precio_unitario'], 2, ',', '.') : '—'; ?></td>
@@ -666,10 +690,13 @@ uasort($clienteBalances, function($a, $b) {
       <!-- PESTAÑA 3: RESUMEN DE RENTABILIDAD POR MATERIAL -->
       <section class="concrete-panel">
         <h4 class="mb-3">Rentabilidad Operativa por Material</h4>
-        <p class="text-muted">Los costos se calculan solo cuando coincide material, mes y P.U. con una estructura APU única. El costo base excluye la partida “Utilidad APU”; los despachos sin coincidencia quedan pendientes y no se tratan como costo cero.</p>
+        <p class="text-muted">Solo se consideran materiales clasificados como agregados. Fletes, Gasoil, RC-250 y Cemento Tipo I se excluyen del volumen y la rentabilidad por agregado. Los costos requieren coincidencia de material y P.U. con una estructura APU global única; la partida “Utilidad APU” se excluye del costo estimado. Los saldos financieros conservan todos los conceptos.</p>
         <?php
         $resumenMateriales = array();
         foreach ($datos['movimientos'] as $mov) {
+            if (($mov['_categoria_agregado'] ?? '') !== 'agregado') {
+                continue;
+            }
             $mat = agregados_importador::normalizarMaterial($mov['material'] ?? '');
             $vol = (float) ($mov['cantidad'] ?? 0);
             $fact = (float) ($mov['monto_despacho'] ?? 0);
@@ -755,7 +782,7 @@ uasort($clienteBalances, function($a, $b) {
                 <td class="text-right"><?php echo agregados_m3($kpis['volumen_con_estructura']); ?></td>
                 <td class="text-right"><?php echo agregados_m3($kpis['volumen_pendiente']); ?></td>
                 <td>—</td>
-                <td class="text-right"><?php echo agregados_usd($kpis['monto_facturado']); ?></td>
+                <td class="text-right"><?php echo agregados_usd($kpis['facturado_agregado']); ?></td>
                 <td class="text-right"><?php echo agregados_usd($kpis['facturado_con_estructura']); ?></td>
                 <td class="text-right"><?php echo agregados_usd($kpis['costo_produccion']); ?></td>
                 <td class="text-right"><?php echo agregados_usd($kpis['utilidad_estimada']); ?></td>
@@ -773,13 +800,14 @@ uasort($clienteBalances, function($a, $b) {
           <h4 class="mb-0">Estado de Cuenta y Saldos por Cliente</h4>
           <input type="text" id="clienteSearch" class="form-control search-box" placeholder="Buscar cliente en balance...">
         </div>
+        <p class="text-muted">Facturado, abonado y saldo conservan todos los conceptos del lote; viajes y volumen cuentan únicamente despachos de agregados.</p>
         <div class="table-responsive">
           <table class="table table-bordered table-striped table-hover table-agregados" id="tablaClientes">
             <thead>
               <tr>
                 <th>Cliente</th>
-                <th class="text-right">Despachos</th>
-                <th class="text-right">Volumen Total (m³)</th>
+                <th class="text-right">Despachos de agregados</th>
+                <th class="text-right">Volumen de agregados (m³)</th>
                 <th class="text-right">Facturado ($)</th>
                 <th class="text-right">Abonado ($)</th>
                 <th class="text-right">Saldo Pendiente ($)</th>

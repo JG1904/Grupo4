@@ -153,6 +153,7 @@ class concreto_estructuras_costo
                   AND NULLIF(BTRIM(m.tipo_concreto), '') IS NOT NULL
                   AND m.cantidad > 0
                   AND m.monto_despacho IS NOT NULL
+                  AND UPPER(BTRIM(m.cliente)) NOT LIKE '%ACM VERAGACHA%'
              ),
              tarifas_cliente AS (
                 SELECT UPPER(BTRIM(cliente)) AS cliente_clave,

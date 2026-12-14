@@ -24,6 +24,12 @@ $agregadosEstructurasParticularesUrl = $esAdministrador
 $concretoUrl = $esAdministrador ? 'acm_dashboard.php' : '../views_usuario/acm_dashboard.php';
 $agregadosUrl = $esAdministrador ? 'agregados_dashboard.php' : '../views_usuario/agregados_dashboard.php';
 $asfaltoUrl = $esAdministrador ? 'asfalto_dashboard.php' : '../views_usuario/asfalto_dashboard.php';
+$asfaltoSemestreI2027Url = $esAdministrador
+    ? 'asfalto_semestre_i_2027.php'
+    : '../views_usuario/asfalto_semestre_i_2027.php';
+$asfaltoRelacionSemestreIIUrl = $esAdministrador
+    ? 'asfalto_relacion_semestre_ii.php'
+    : '../views_usuario/asfalto_relacion_semestre_ii.php';
 $gastosUrl = $esAdministrador ? 'gastos_dashboard.php' : '../views_usuario/gastos_dashboard.php';
 $cuentasCobrarUrl = $esAdministrador ? 'cuentas_cobrar.php' : '../views_usuario/cuentas_cobrar.php';
 $conciliacionBancosUrl = $esAdministrador ? 'conciliacion_bancos.php' : '../views_usuario/conciliacion_bancos.php';
@@ -36,6 +42,7 @@ $conciliacionBancosNoviembreUrl = $esAdministrador ? 'conciliacion_bancos_noviem
 $conciliacionIngresosSemestreIIUrl = $esAdministrador ? 'conciliacion_ingresos_semestre_ii.php' : '../views_usuario/conciliacion_ingresos_semestre_ii.php';
 $ingresosBancariosCategoriasUrl = $esAdministrador ? 'ingresos_bancarios_categorias.php' : '../views_usuario/ingresos_bancarios_categorias.php';
 $saldosSemestreI2027Url = $esAdministrador ? 'saldos_semestre_i_2027.php' : '../views_usuario/saldos_semestre_i_2027.php';
+$ingresosSemestreI2027Url = $esAdministrador ? 'ingresos_semestre_i_2027.php' : '../views_usuario/ingresos_semestre_i_2027.php';
 $comparacionUrl = $esAdministrador ? 'comparacion_semestres.php' : '../views_usuario/comparacion_semestres.php';
 
 function acm_semestres_esc($value)
@@ -103,6 +110,7 @@ function acm_semestres_esc($value)
       <a class="portal-nav-link" href="<?php echo acm_semestres_esc($portalUrl); ?>"><i class="fas fa-th-large" aria-hidden="true"></i> Portal ACM</a>
       <a class="portal-nav-link active" href="acm_semestres.php" aria-current="page"><i class="fas fa-calendar-alt" aria-hidden="true"></i> Períodos ACM</a>
       <a class="portal-nav-link" href="<?php echo acm_semestres_esc($comparacionUrl); ?>"><i class="fas fa-code-branch" aria-hidden="true"></i> Comparaciones</a>
+      <a class="portal-nav-link" href="<?php echo acm_semestres_esc($ingresosSemestreI2027Url); ?>"><i class="fas fa-hand-holding-usd" aria-hidden="true"></i> Ingresos</a>
       <a class="btn-return-group4" href="<?php echo acm_semestres_esc($inicioUrl); ?>"><i class="fas fa-arrow-left" aria-hidden="true"></i> Grupo 4</a>
       <a class="portal-nav-link text-danger" href="<?php echo acm_semestres_esc($logoutUrl); ?>"><i class="fas fa-sign-out-alt" aria-hidden="true"></i> Salir</a>
     </nav>
@@ -139,6 +147,7 @@ function acm_semestres_esc($value)
         <div class="period-card-heading"><span class="period-card-icon"><i class="fas fa-road" aria-hidden="true"></i></span><h2>Asfalto</h2></div>
         <p>Toneladas despachadas, tipos de mezcla, empresas y facturación reportada.</p>
         <a class="period-card-link" href="<?php echo acm_semestres_esc($asfaltoUrl); ?>">Abrir dashboard <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+        <a class="period-card-link" href="<?php echo acm_semestres_esc($asfaltoRelacionSemestreIIUrl); ?>">Abrir relación y generar PDF <i class="fas fa-file-pdf" aria-hidden="true"></i></a>
         <small>11 de mayo al 10 de noviembre de 2026</small>
       </article>
       <article class="period-card">
@@ -189,10 +198,22 @@ function acm_semestres_esc($value)
         <small>Macro desde el 11/11/2026 · cruces excluidos y Guamasire separado.</small>
       </article>
       <article class="period-card">
+        <div class="period-card-heading"><span class="period-card-icon"><i class="fas fa-road" aria-hidden="true"></i></span><h2>Asfalto</h2></div>
+        <p>Despachos desde la Macro, organizados por empresa y tipo de mezcla, con monto calculado por tarifa.</p>
+        <a class="period-card-link" href="<?php echo acm_semestres_esc($asfaltoSemestreI2027Url); ?>">Abrir asfalto · Semestre I 2027 <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+        <small>Desde el 11/11/2026 · incluye solo filas marcadas APLICA.</small>
+      </article>
+      <article class="period-card">
         <div class="period-card-heading"><span class="period-card-icon"><i class="fas fa-university" aria-hidden="true"></i></span><h2>Saldos bancarios</h2></div>
         <p>Saldo inicial, ingresos, egresos y saldo final de cada cuenta organizado por semana.</p>
         <a class="period-card-link" href="<?php echo acm_semestres_esc($saldosSemestreI2027Url); ?>">Abrir saldos bancarios <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
         <small>Semestre I 2027 · pestaña SALDOS DE CUENTA</small>
+      </article>
+      <article class="period-card">
+        <div class="period-card-heading"><span class="period-card-icon"><i class="fas fa-hand-holding-usd" aria-hidden="true"></i></span><h2>Ingresos</h2></div>
+        <p>Intereses, cobros de concreto y agregados, referencias de asfalto e ingresos intercuentas identificados en los estados.</p>
+        <a class="period-card-link" href="<?php echo acm_semestres_esc($ingresosSemestreI2027Url); ?>">Abrir apartado de ingresos <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+        <small>Desde el 11/11/2026 · cruces ambiguos se muestran sin sumarse hasta revisión.</small>
       </article>
     </div>
     <p class="period-note"><strong>Nota:</strong> concreto y saldos bancarios utilizan sus respectivas fuentes del período; el reporte de concreto comienza el 11/11/2026.</p>

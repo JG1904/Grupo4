@@ -22,6 +22,7 @@ $agregadosUrl = $esAdministrador ? 'agregados_dashboard.php' : '../views_usuario
 $conciliacionBancosSeptiembreUrl = $esAdministrador ? 'conciliacion_bancos_septiembre.php' : '../views_usuario/conciliacion_bancos_septiembre.php';
 $conciliacionBancosOctubreUrl = $esAdministrador ? 'conciliacion_bancos_octubre.php' : '../views_usuario/conciliacion_bancos_octubre.php';
 $conciliacionBancosNoviembreUrl = $esAdministrador ? 'conciliacion_bancos_noviembre.php' : '../views_usuario/conciliacion_bancos_noviembre.php';
+$relacionSemestreIIUrl = $esAdministrador ? 'asfalto_relacion_semestre_ii.php' : '../views_usuario/asfalto_relacion_semestre_ii.php';
 $fuente = 'RELACION POR EMPRESA MEZCLA ASFALTICA 2026 SEMESTRE II.xlsx';
 $rutaFuente = __DIR__ . '/../uploads/asfalto/' . $fuente;
 $errorFuente = '';
@@ -233,6 +234,7 @@ $clientesVolumenes = array_map(function ($fila) {
       <a class="portal-nav-link" href="<?php echo asfalto_esc($concretoUrl); ?>"><i class="fas fa-cube" aria-hidden="true"></i> Concreto</a>
       <a class="portal-nav-link" href="<?php echo asfalto_esc($agregadosUrl); ?>"><i class="fas fa-layer-group" aria-hidden="true"></i> Agregados</a>
       <a class="portal-nav-link active" href="asfalto_dashboard.php" aria-current="page"><i class="fas fa-road" aria-hidden="true"></i> Asfalto</a>
+      <a class="portal-nav-link" href="<?php echo asfalto_esc($relacionSemestreIIUrl); ?>"><i class="fas fa-file-alt" aria-hidden="true"></i> Relación y PDF</a>
       <a class="portal-nav-link" href="<?php echo asfalto_esc($conciliacionBancosSeptiembreUrl); ?>"><i class="fas fa-balance-scale" aria-hidden="true"></i> Conciliación</a>
       <a class="portal-nav-link" href="<?php echo asfalto_esc($conciliacionBancosOctubreUrl); ?>"><i class="fas fa-balance-scale" aria-hidden="true"></i> Conciliación de octubre</a>
       <a class="portal-nav-link" href="<?php echo asfalto_esc($conciliacionBancosNoviembreUrl); ?>"><i class="fas fa-balance-scale" aria-hidden="true"></i> Conciliación de noviembre</a>

@@ -760,6 +760,32 @@ body {
   gap: 16px;
 }
 
+.cm-agapu-editor {
+  display: grid;
+  gap: 10px;
+}
+
+.cm-apu-price-field {
+  display: grid;
+  width: min(100%, 240px);
+  gap: 6px;
+  color: #35434b;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.cm-apu-price-field input {
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 8px;
+  border: 1px solid #d5dcdf;
+  border-radius: 5px;
+  background: #fff;
+  color: #35434b;
+  font: inherit;
+  text-align: right;
+}
+
 .cm-cost-tabs {
   display: flex;
   flex-wrap: wrap;

@@ -238,7 +238,7 @@ class agregados_importador
 
         $apuResult = pg_query_params(
             $this->con,
-            'SELECT material, mes, mes_numero, precio_unitario::text, costo_insumos::text,
+            'SELECT id, material, mes, mes_numero, precio_unitario::text, costo_insumos::text,
                     costo_maquinaria::text, costo_mano_obra::text, costo_fondos_operaciones::text,
                     costo_impuesto_explotacion::text, costo_guia_circulacion::text,
                     costo_minas_lara::text, costo_royalty_adelto::text, costo_transporte_granzon::text,
@@ -262,6 +262,100 @@ class agregados_importador
             'movimientos' => $movimientos,
             'apus' => $apus
         );
+    }
+
+    public function guardarEstructuraApu($importacionId, $ids, $values)
+    {
+        $importacionId = filter_var($importacionId, FILTER_VALIDATE_INT);
+        if ($importacionId === false || $importacionId < 1 || !is_array($ids) || !is_array($values)) {
+            throw new InvalidArgumentException('La estructura APU seleccionada no es válida.');
+        }
+
+        $fields = array(
+            'precio_unitario',
+            'costo_insumos',
+            'costo_maquinaria',
+            'costo_mano_obra',
+            'costo_fondos_operaciones',
+            'costo_impuesto_explotacion',
+            'costo_guia_circulacion',
+            'costo_minas_lara',
+            'costo_royalty_adelto',
+            'costo_transporte_granzon',
+            'costo_royalty_lavador',
+            'costo_gasoil',
+            'costo_transporte_piedra_papa',
+            'costo_administracion',
+            'costo_utilidad'
+        );
+        $maximum = 9999999999.9999;
+        $normalizedValues = array();
+        foreach ($fields as $field) {
+            $value = $values[$field] ?? null;
+            if (!is_scalar($value) || !is_numeric($value) || !is_finite((float) $value)
+                || (float) $value < 0 || (float) $value > $maximum) {
+                throw new InvalidArgumentException('Revisa los valores de la estructura: deben ser números no negativos.');
+            }
+            $normalizedValues[$field] = number_format((float) $value, 4, '.', '');
+        }
+
+        $ids = array_values(array_unique(array_map('intval', $ids)));
+        if (count($ids) === 0 || min($ids) < 1) {
+            throw new InvalidArgumentException('No se recibieron filas válidas para guardar.');
+        }
+
+        $componentFields = array_slice($fields, 1);
+        $total = 0.0;
+        foreach ($componentFields as $field) {
+            $total += (float) $normalizedValues[$field];
+        }
+        if (!is_finite($total) || $total > $maximum) {
+            throw new InvalidArgumentException('La suma de los componentes supera el valor permitido.');
+        }
+
+        if (!pg_query($this->con, 'BEGIN')) {
+            throw new RuntimeException('No se pudo iniciar el guardado de la estructura: ' . pg_last_error($this->con));
+        }
+
+        $idArray = '{' . implode(',', $ids) . '}';
+        $existing = pg_query_params(
+            $this->con,
+            'SELECT COUNT(*) FROM agregados_apu_referencia
+             WHERE importacion_id = $1 AND id = ANY($2::BIGINT[])',
+            array($importacionId, $idArray)
+        );
+        if (!$existing || (int) pg_fetch_result($existing, 0, 0) !== count($ids)) {
+            $this->rollback();
+            throw new InvalidArgumentException('Una o más filas no pertenecen a la versión APU seleccionada.');
+        }
+
+        $params = array($importacionId, $idArray);
+        $sets = array();
+        foreach ($fields as $field) {
+            $params[] = $normalizedValues[$field];
+            $sets[] = $field . ' = $' . count($params);
+        }
+        $params[] = number_format($total, 4, '.', '');
+        $sets[] = 'costo_total_m3 = $' . count($params);
+
+        $updated = pg_query_params(
+            $this->con,
+            'UPDATE agregados_apu_referencia
+             SET ' . implode(', ', $sets) . '
+             WHERE importacion_id = $1 AND id = ANY($2::BIGINT[])',
+            $params
+        );
+        if (!$updated || pg_affected_rows($updated) !== count($ids)) {
+            $this->rollback();
+            throw new RuntimeException('No se pudieron guardar todas las filas de la estructura APU: ' . pg_last_error($this->con));
+        }
+
+        if (!pg_query($this->con, 'COMMIT')) {
+            $this->rollback();
+            throw new RuntimeException('No se pudo confirmar el guardado de la estructura APU: ' . pg_last_error($this->con));
+        }
+
+        return count($ids);
     }
 
     public function leerMovimientos($path)
@@ -1046,6 +1140,110 @@ class agregados_importador
         return $text;
     }
 
+    public static function categoriaMovimientoAgregado($material)
+    {
+        $text = self::normalizarTexto($material);
+        if (strpos($text, 'FLETE') !== false) {
+            return 'transporte';
+        }
+        if (preg_match('/\bGAS\s*OIL\b|\bRC[\s-]*250\b|\bCEMENTO\s+TIPO\s+(?:I|1)\b/', $text)) {
+            return 'no_agregado';
+        }
+        return 'agregado';
+    }
+
+    public static function esTipoAgregado($material)
+    {
+        return in_array(self::normalizarMaterial($material), self::tiposAgregado(), true);
+    }
+
+    public static function tiposAgregado()
+    {
+        return array(
+            'PIEDRA PICADA',
+            'PIEDRA BRUTA',
+            'ARENA LAVADA',
+            'ARENA CERNIDA',
+            'ARENA',
+            'RIPIO ASFALTICO',
+            'ARROCILLO POLVILLO',
+            'GRAVILLA',
+            'GRANZON'
+        );
+    }
+
+    public static function asociarFletesAMovimientosAgregado($movimientos)
+    {
+        $candidates = array();
+        foreach ($movimientos as $movement) {
+            $material = trim((string) ($movement['material'] ?? ''));
+            $customer = self::normalizarTexto($movement['cliente'] ?? '');
+            $date = trim((string) ($movement['fecha'] ?? ''));
+            $rowNumber = (int) ($movement['fila_origen'] ?? 0);
+            if (self::categoriaMovimientoAgregado($material) !== 'agregado'
+                || !self::esTipoAgregado($material)
+                || (float) ($movement['cantidad'] ?? 0) <= 0
+                || $customer === ''
+                || !preg_match('/^\d{4}-\d{2}-\d{2}$/', $date)
+                || $rowNumber < 1
+                || self::esMovimientoCruce($movement)) {
+                continue;
+            }
+
+            if ($customer === 'ANULADA' || strpos($customer, 'GUAMASIRE SAQUE MATE GRUESO') !== false) {
+                continue;
+            }
+
+            $candidates[] = array(
+                'fila_origen' => $rowNumber,
+                'fecha' => $date,
+                'cliente' => trim((string) ($movement['cliente'] ?? '')),
+                'material' => self::normalizarMaterial($material),
+                'boleta' => trim((string) ($movement['boleta'] ?? '')),
+                'cantidad' => $movement['cantidad'] ?? null,
+                'precio_unitario' => $movement['precio_unitario'] ?? null,
+                'monto_despacho' => $movement['monto_despacho'] ?? null
+            );
+        }
+
+        $associations = array();
+        foreach ($movimientos as $movement) {
+            if (self::categoriaMovimientoAgregado($movement['material'] ?? '') !== 'transporte') {
+                continue;
+            }
+
+            $rowNumber = (int) ($movement['fila_origen'] ?? 0);
+            $customer = self::normalizarTexto($movement['cliente'] ?? '');
+            $date = trim((string) ($movement['fecha'] ?? ''));
+            $nearestDistance = null;
+            $nearest = array();
+            if ($rowNumber > 0 && $customer !== '' && preg_match('/^\d{4}-\d{2}-\d{2}$/', $date)) {
+                foreach ($candidates as $candidate) {
+                    if ($candidate['fecha'] !== $date
+                        || self::normalizarTexto($candidate['cliente']) !== $customer) {
+                        continue;
+                    }
+
+                    $distance = abs($candidate['fila_origen'] - $rowNumber);
+                    if ($nearestDistance === null || $distance < $nearestDistance) {
+                        $nearestDistance = $distance;
+                        $nearest = array($candidate);
+                    } elseif ($distance === $nearestDistance) {
+                        $nearest[] = $candidate;
+                    }
+                }
+            }
+
+            $associations[$rowNumber] = array(
+                'estado' => count($nearest) === 1 ? 'asociada' : (count($nearest) > 1 ? 'ambigua' : 'pendiente'),
+                'movimiento' => count($nearest) === 1 ? $nearest[0] : null,
+                'candidatos' => count($nearest)
+            );
+        }
+
+        return $associations;
+    }
+
     public static function clavePrecioUnitario($value)
     {
         return is_numeric($value) && (float) $value > 0
@@ -1063,10 +1261,13 @@ class agregados_importador
         );
         $index = array();
         foreach ($apus as $apu) {
-            $material = self::normalizarMaterial($apu['material'] ?? '');
-            $month = (int) ($apu['mes_numero'] ?? 0);
+            $sourceMaterial = $apu['material'] ?? '';
+            if (self::categoriaMovimientoAgregado($sourceMaterial) !== 'agregado') {
+                continue;
+            }
+            $material = self::normalizarMaterial($sourceMaterial);
             $price = self::clavePrecioUnitario($apu['precio_unitario'] ?? null);
-            if ($material === '' || $month < 1 || $month > 12 || $price === '') {
+            if ($material === '' || $price === '') {
                 continue;
             }
             $fingerprintValues = array($price);
@@ -1074,18 +1275,23 @@ class agregados_importador
                 $fingerprintValues[] = number_format((float) ($apu[$field] ?? 0), 4, '.', '');
             }
             $fingerprint = implode('|', $fingerprintValues);
-            $index[$material][$month][$price][$fingerprint] = $apu;
+            if (!isset($index[$material][$price][$fingerprint])) {
+                $apu['ids'] = array();
+                $index[$material][$price][$fingerprint] = $apu;
+            }
+            if (isset($apu['id'])) {
+                $index[$material][$price][$fingerprint]['ids'][] = (int) $apu['id'];
+            }
         }
         return $index;
     }
 
-    public static function buscarEstructuraApu($index, $material, $month, $price)
+    public static function buscarEstructuraApu($index, $material, $price)
     {
         $material = self::normalizarMaterial($material);
-        $month = (int) $month;
         $priceKey = self::clavePrecioUnitario($price);
-        $matches = $material !== '' && $month >= 1 && $month <= 12 && $priceKey !== ''
-            ? array_values($index[$material][$month][$priceKey] ?? array())
+        $matches = $material !== '' && $priceKey !== ''
+            ? array_values($index[$material][$priceKey] ?? array())
             : array();
 
         if (count($matches) !== 1) {

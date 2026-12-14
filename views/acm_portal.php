@@ -18,6 +18,7 @@ $conciliacionBancosOctubreUrl = $esAdministrador ? 'conciliacion_bancos_octubre.
 $conciliacionBancosNoviembreUrl = $esAdministrador ? 'conciliacion_bancos_noviembre.php' : '../views_usuario/conciliacion_bancos_noviembre.php';
 $conciliacionIngresosSemestreIIUrl = $esAdministrador ? 'conciliacion_ingresos_semestre_ii.php' : '../views_usuario/conciliacion_ingresos_semestre_ii.php';
 $ingresosBancariosCategoriasUrl = $esAdministrador ? 'ingresos_bancarios_categorias.php' : '../views_usuario/ingresos_bancarios_categorias.php';
+$ingresosSemestreI2027Url = $esAdministrador ? 'ingresos_semestre_i_2027.php' : '../views_usuario/ingresos_semestre_i_2027.php';
 
 $scriptName = str_replace('\\', '/', isset($_SERVER['SCRIPT_NAME']) ? $_SERVER['SCRIPT_NAME'] : '');
 if (!$esAdministrador && strpos($scriptName, '/views_usuario/') === false) {
@@ -65,7 +66,7 @@ if ($conn) {
             COALESCE(SUM(monto_despacho), 0) as facturado,
             COALESCE(SUM(por_cancelar), 0) as saldo
         FROM agregados_movimiento
-        WHERE upper(concat_ws(\' \', boleta, cliente, concepto, material, placas, tipo, banco, referencia, divisa, obra, observacion)) NOT LIKE '%CRUCE%'
+        WHERE upper(concat_ws(\' \', boleta, cliente, concepto, material, placas, tipo, banco, referencia, divisa, obra, observacion))
     ');
     if ($qAgr && ($row = pg_fetch_assoc($qAgr))) {
         $agregadosStats['total'] = (int) $row['total'];
@@ -423,6 +424,7 @@ function acm_num($val) {
     <nav aria-label="Navegación del Espacio ACM">
       <a class="portal-nav-link active" href="acm_portal.php"><i class="fas fa-th-large"></i> Portal ACM</a>
       <a class="portal-nav-link" href="<?php echo acm_esc($semestresUrl); ?>"><i class="fas fa-calendar-alt"></i> Dashboards por semestre</a>
+      <a class="portal-nav-link" href="<?php echo acm_esc($ingresosSemestreI2027Url); ?>"><i class="fas fa-hand-holding-usd"></i> Ingresos</a>
       <a class="portal-nav-link" href="acm_dashboard.php"><i class="fas fa-chart-pie"></i> Dashboard</a>
       <a class="portal-nav-link" href="agregados_dashboard.php"><i class="fas fa-chart-bar"></i> Dashboard Agregados</a>
       <a class="portal-nav-link" href="asfalto_dashboard.php"><i class="fas fa-road"></i> Dashboard Asfalto</a>

@@ -1210,7 +1210,8 @@ window.agregadosFxReportClientNames = [];
   });
 }());
 </script>
-<?php endif; ?>
+<?php endif; ?>arregal todo lo que falta, imbecil
+
 <?php if (count($importaciones) > 0 && (count($detailMovements) > 0 || count($usdSettlementClients) > 0)): ?>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>

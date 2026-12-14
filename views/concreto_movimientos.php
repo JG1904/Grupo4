@@ -52,19 +52,56 @@ function concreto_mov_es_descuento_explicito($movement)
         concreto_mov_normalizar($movement['tipo_abono'] ?? '') !== 'DESCUENTO ZELLE';
 }
 
+function concreto_mov_es_diferencial_cambiario($movement)
+{
+    $descripcion = concreto_mov_normalizar(implode(' ', array(
+        (string) ($movement['concepto'] ?? ''),
+        (string) ($movement['tipo_concreto'] ?? ''),
+        (string) ($movement['tipo_abono'] ?? ''),
+        (string) ($movement['observacion'] ?? '')
+    )));
+    return strpos($descripcion, 'DIFERENCIAL CAMBIARIO') !== false;
+}
+
+function concreto_mov_clasificacion($movement)
+{
+    if (concreto_importador::esClienteIncobrable($movement['cliente'] ?? '')) {
+        return 'incobrable';
+    }
+
+    $classification = (string) ($movement['clasificacion'] ?? 'normal');
+    return in_array($classification, array('normal', 'cruce', 'incobrable'), true)
+        ? $classification
+        : 'normal';
+}
+
+function concreto_mov_clasificacion_nombre($classification)
+{
+    $labels = array(
+        'normal' => 'Normal',
+        'incobrable' => 'Cuenta incobrable',
+        'cruce' => 'Cruce'
+    );
+    return $labels[$classification] ?? 'Sin clasificar';
+}
+
 function concreto_mov_es_abono_usd_efectivo_zelle($movement)
 {
+    $divisa = preg_replace('/[^A-Z0-9]/', '', concreto_mov_normalizar($movement['divisa'] ?? ''));
+    if (in_array($divisa, array('BS', 'VES', 'BOLIVAR', 'BOLIVARES', 'BSF'), true)) {
+        return false;
+    }
+
+    if (concreto_importador::esClienteAbonosZelle($movement['cliente'] ?? '')) {
+        return true;
+    }
+
     $canal = concreto_mov_normalizar(implode(' ', array(
         (string) ($movement['banco'] ?? ''),
         (string) ($movement['tipo_abono'] ?? ''),
         (string) ($movement['concepto'] ?? '')
     )));
-    if (strpos($canal, 'ZELLE') === false && strpos($canal, 'EFECTIVO') === false) {
-        return false;
-    }
-
-    $divisa = preg_replace('/[^A-Z0-9]/', '', concreto_mov_normalizar($movement['divisa'] ?? ''));
-    return !in_array($divisa, array('BS', 'VES', 'BOLIVAR', 'BOLIVARES', 'BSF'), true);
+    return strpos($canal, 'ZELLE') !== false || strpos($canal, 'EFECTIVO') !== false;
 }
 
 function concreto_mov_agrupar($movements, $field)
@@ -290,7 +327,8 @@ foreach ($datosImportacion['movimientos'] as $movement) {
 asort($concepts);
 asort($types);
 
-$filteredMovements = array();
+$allClassifiedMovements = array();
+$classificationCounts = array('normal' => 0, 'incobrable' => 0, 'cruce' => 0);
 if (!$invalidDateRange) {
     foreach ($datosImportacion['movimientos'] as $movement) {
         $date = (string) ($movement['fecha'] ?? '');
@@ -314,9 +352,36 @@ if (!$invalidDateRange) {
                 continue;
             }
         }
-        $filteredMovements[] = $movement;
+        $movement['clasificacion'] = concreto_mov_clasificacion($movement);
+        $classificationCounts[$movement['clasificacion']]++;
+        $allClassifiedMovements[] = $movement;
     }
 }
+
+$classificationFilter = isset($_GET['clasificacion']) && in_array(
+    $_GET['clasificacion'],
+    array('actual', 'normal', 'incobrable', 'cruce', 'todos'),
+    true
+) ? $_GET['clasificacion'] : 'actual';
+$filteredMovements = array_values(array_filter($allClassifiedMovements, function ($movement) use ($classificationFilter) {
+    if ($classificationFilter === 'todos') {
+        return true;
+    }
+    if ($classificationFilter === 'actual') {
+        return in_array($movement['clasificacion'], array('normal', 'incobrable'), true);
+    }
+    return $movement['clasificacion'] === $classificationFilter;
+}));
+$analysisMovements = array_values(array_filter($allClassifiedMovements, function ($movement) {
+    return $movement['clasificacion'] === 'normal';
+}));
+$detailHeading = array(
+    'actual' => 'Movimientos normales e incobrables',
+    'normal' => 'Movimientos normales',
+    'incobrable' => 'Cuentas incobrables',
+    'cruce' => 'Movimientos de cruce',
+    'todos' => 'Movimientos de todas las clasificaciones'
+);
 
 $usdSettlementGroups = array();
 $unassignedUsdPaymentRows = 0;
@@ -324,6 +389,9 @@ if (!$invalidDateRange) {
     foreach ($datosImportacion['movimientos'] as $movement) {
         $date = (string) ($movement['fecha'] ?? '');
         if ($date === '' || $date < $startDate || ($endDate !== '' && $date > $endDate)) {
+            continue;
+        }
+        if (concreto_mov_clasificacion($movement) !== 'normal') {
             continue;
         }
         $paymentAmount = $movement['monto_abono'] === null ? 0.0 : (float) $movement['monto_abono'];
@@ -347,6 +415,7 @@ if (!$invalidDateRange) {
         }
 
         if (!concreto_mov_es_descuento_explicito($movement) &&
+            !concreto_mov_es_diferencial_cambiario($movement) &&
             $movement['monto_despacho'] !== null && $movement['monto_despacho'] !== '') {
             $dispatchAmount = (float) $movement['monto_despacho'];
             if ($dispatchAmount != 0.0) {
@@ -371,7 +440,7 @@ usort($usdSettlementClients, function ($left, $right) {
 });
 
 $summary = array(
-    'count' => count($filteredMovements),
+    'count' => count($analysisMovements),
     'volume' => 0.0,
     'volume_rows' => 0,
     'dispatch_usd' => 0.0,
@@ -381,7 +450,7 @@ $summary = array(
     'credit_bs' => 0.0,
     'credit_bs_rows' => 0
 );
-foreach ($filteredMovements as $movement) {
+foreach ($analysisMovements as $movement) {
     if (concreto_mov_es_concreto($movement) &&
         $movement['cantidad'] !== null && $movement['cantidad'] !== '') {
         $summary['volume'] += (float) $movement['cantidad'];
@@ -402,7 +471,7 @@ foreach ($filteredMovements as $movement) {
 }
 
 $monthlyStats = array();
-foreach ($filteredMovements as $movement) {
+foreach ($analysisMovements as $movement) {
     $monthKey = substr((string) $movement['fecha'], 0, 7);
     if (!isset($monthlyStats[$monthKey])) {
         $monthlyStats[$monthKey] = array(
@@ -422,10 +491,10 @@ foreach ($filteredMovements as $movement) {
 }
 ksort($monthlyStats);
 $monthlyStats = array_values($monthlyStats);
-$clientStats = concreto_mov_agrupar($filteredMovements, 'cliente');
-$workStats = concreto_mov_agrupar($filteredMovements, 'obra');
+$clientStats = concreto_mov_agrupar($analysisMovements, 'cliente');
+$workStats = concreto_mov_agrupar($analysisMovements, 'obra');
 $typeStats = concreto_mov_agrupar(
-    array_values(array_filter($filteredMovements, 'concreto_mov_es_concreto')),
+    array_values(array_filter($analysisMovements, 'concreto_mov_es_concreto')),
     'tipo_concreto'
 );
 
@@ -437,7 +506,7 @@ $quality = array(
     'duplicate_rows' => 0
 );
 $movementFingerprints = array();
-foreach ($filteredMovements as $movement) {
+foreach ($analysisMovements as $movement) {
     if (trim((string) ($movement['boleta'] ?? '')) === '') {
         $quality['missing_ticket']++;
     }
@@ -508,7 +577,7 @@ if (isset($_GET['exportar']) && $_GET['exportar'] === 'csv') {
     fputcsv($output, array(
         'Fecha', 'Fila macro', 'Boleta', 'Cliente', 'Concepto', 'Tipo concreto', 'Cantidad',
         'P.U. USD', 'Despacho USD', 'Abono USD', 'Abono Bs', 'Por cancelar fuente',
-        'Tasa', 'Banco', 'Referencia', 'Divisa', 'Obra', 'Observación'
+        'Tasa', 'Banco', 'Referencia', 'Divisa', 'Obra', 'Observación', 'Clasificación'
     ), ';');
     foreach ($filteredMovements as $movement) {
         $row = array(
@@ -516,10 +585,11 @@ if (isset($_GET['exportar']) && $_GET['exportar'] === 'csv') {
             $movement['concepto'], $movement['tipo_concreto'], $movement['cantidad'],
             $movement['precio_unitario'], $movement['monto_despacho'], $movement['monto_abono'],
             $movement['monto_abono_bs'], $movement['por_cancelar'], $movement['tasa'], $movement['banco'],
-            $movement['referencia'], $movement['divisa'], $movement['obra'], $movement['observacion']
+            $movement['referencia'], $movement['divisa'], $movement['obra'], $movement['observacion'],
+            concreto_mov_clasificacion_nombre($movement['clasificacion'])
         );
         foreach ($row as $index => $value) {
-            if (in_array($index, array(2, 3, 4, 5, 13, 14, 15, 16, 17), true)) {
+            if (in_array($index, array(2, 3, 4, 5, 13, 14, 15, 16, 17, 18), true)) {
                 $row[$index] = concreto_mov_csv_value($value, true);
             }
         }
@@ -624,7 +694,10 @@ $estructurasCostoUrl = $esAdministrador
     <section class="cm-panel cm-filters-panel">
       <div class="cm-panel-heading">
         <div><p class="cm-eyebrow">Informe</p><h2>Filtrar movimientos</h2></div>
-        <span class="cm-badge"><?php echo count($filteredMovements); ?> registros</span>
+        <span class="cm-badge">
+          <?php echo count($analysisMovements); ?> normales ·
+          <?php echo (int) $classificationCounts['incobrable']; ?> incobrables
+        </span>
       </div>
       <form class="cm-filters" method="get">
         <label>Lote
@@ -665,6 +738,15 @@ $estructurasCostoUrl = $esAdministrador
             <?php endforeach; ?>
           </select>
         </label>
+        <label>Clasificación
+          <select name="clasificacion">
+            <option value="actual" <?php echo $classificationFilter === 'actual' ? 'selected' : ''; ?>>Vista actual</option>
+            <option value="normal" <?php echo $classificationFilter === 'normal' ? 'selected' : ''; ?>>Solo normales</option>
+            <option value="incobrable" <?php echo $classificationFilter === 'incobrable' ? 'selected' : ''; ?>>Solo cuentas incobrables</option>
+            <option value="cruce" <?php echo $classificationFilter === 'cruce' ? 'selected' : ''; ?>>Solo cruces</option>
+            <option value="todos" <?php echo $classificationFilter === 'todos' ? 'selected' : ''; ?>>Todas las clasificaciones</option>
+          </select>
+        </label>
         <label class="cm-search">Buscar
           <input type="search" name="buscar" value="<?php echo concreto_mov_escape($search); ?>" placeholder="Boleta, cliente, banco, obra…">
         </label>
@@ -676,14 +758,15 @@ $estructurasCostoUrl = $esAdministrador
       <p class="cm-help">
         Período disponible: 11/11/2026<?php echo $latestMovementDate !== '' ? ' a ' . concreto_mov_escape(date('d/m/Y', strtotime($latestMovementDate))) : ''; ?>.
         <?php if ($endDate === ''): ?>Sin fecha final, se muestran los movimientos hasta la última fecha cargada.<?php endif; ?>
+        Los indicadores, gráficos y el análisis BCV incluyen solo movimientos normales; las cuentas incobrables se identifican en el detalle y quedan fuera de esos cálculos.
       </p>
     </section>
 
     <?php
     $summaryCards = array(
-        array('Movimientos', number_format($summary['count'], 0, ',', '.')),
+        array('Movimientos normales', number_format($summary['count'], 0, ',', '.')),
         array('Volumen de concreto', $summary['volume_rows'] > 0 ? concreto_mov_numero($summary['volume'], 3) . ' m³' : '—'),
-        array('Despachos registrados', $summary['dispatch_rows'] > 0 ? concreto_mov_money($summary['dispatch_usd'], '$') : '—'),
+        array('Despachos normales', $summary['dispatch_rows'] > 0 ? concreto_mov_money($summary['dispatch_usd'], '$') : '—'),
         array('Abonos en USD', $summary['credit_usd_rows'] > 0 ? concreto_mov_money($summary['credit_usd'], '$') : '—'),
         array('Abonos en bolívares', $summary['credit_bs_rows'] > 0 ? concreto_mov_money($summary['credit_bs'], 'Bs.') : '—')
     );
@@ -712,6 +795,11 @@ $estructurasCostoUrl = $esAdministrador
         <article><span><?php echo concreto_mov_escape($card[0]); ?></span><strong><?php echo concreto_mov_escape($card[1]); ?></strong></article>
       <?php endforeach; ?>
     </section>
+    <p class="cm-help">
+      Según la clasificación actual: <?php echo (int) $classificationCounts['incobrable']; ?> filas incobrables (incluida ACM Veragacha) ·
+      <?php echo (int) $classificationCounts['cruce']; ?> cruces. Usa el filtro de clasificación para consultar esas filas.
+      Los indicadores y gráficos solo suman movimientos normales.
+    </p>
 
     <section class="cm-panel cm-fx-panel" aria-labelledby="cm-fx-title">
       <div class="cm-panel-heading">
@@ -723,7 +811,10 @@ $estructurasCostoUrl = $esAdministrador
         <?php endif; ?>
       </div>
       <p class="cm-help">
-        Los despachos se convierten a bolívares con la tasa BCV de cada fecha (en fines de semana o feriados se usa la última disponible de los 7 días previos).
+        Esta tabla muestra movimientos normales con abonos Zelle/efectivo; las cuentas incobrables se excluyen del análisis BCV.
+      </p>
+      <p class="cm-help">
+        Los despachos se convierten a bolívares con la tasa BCV de cada fecha (en fines de semana o feriados se usa la última disponible de los 7 días previos). Se excluyen del monto facturado los descuentos explícitos y las filas identificadas como diferencial cambiario.
         Tasa facturada = Bs. facturados ÷ facturado en USD; nueva tasa obtenida = Bs. facturados ÷ abonos en USD.
         La relación compara nueva tasa ÷ tasa facturada. Diferencia = facturado − abonado en USD; su equivalente en bolívares es diferencia × nueva tasa.
         El análisis respeta el lote y las fechas seleccionadas; el filtro de cliente actualiza la tabla y sus totales.
@@ -866,7 +957,10 @@ $estructurasCostoUrl = $esAdministrador
 
     <section class="cm-panel cm-table-panel">
       <div class="cm-panel-heading">
-        <div><p class="cm-eyebrow">Detalle</p><h2>Movimientos registrados en MACRO</h2></div>
+        <div>
+          <p class="cm-eyebrow">Detalle · <?php echo count($filteredMovements); ?> filas</p>
+          <h2><?php echo concreto_mov_escape($detailHeading[$classificationFilter]); ?></h2>
+        </div>
         <?php if (count($filteredMovements) > 0): ?>
           <div class="cm-report-actions">
             <a class="cm-export" href="<?php echo concreto_mov_escape($exportUrl); ?>">Descargar CSV</a>
@@ -881,7 +975,7 @@ $estructurasCostoUrl = $esAdministrador
               <th>Cantidad</th><th>P.U. ($)</th><th>Despacho ($)</th><th>Abono ($)</th>
               <th>Por cancelar (fuente)</th>
               <th>Abono (Bs.)</th><th>Tasa</th><th>Banco</th><th>Referencia</th>
-              <th>Divisa</th><th>Obra</th><th>Observación</th>
+              <th>Divisa</th><th>Obra</th><th>Observación</th><th>Clasificación</th>
             </tr></thead>
             <tbody>
               <?php foreach ($filteredMovements as $movement): ?>
@@ -903,13 +997,14 @@ $estructurasCostoUrl = $esAdministrador
                   <td><?php echo concreto_mov_escape($movement['divisa'] ?: '—'); ?></td>
                   <td><?php echo concreto_mov_escape($movement['obra'] ?: '—'); ?></td>
                   <td><?php echo concreto_mov_escape($movement['observacion'] ?: '—'); ?></td>
+                  <td><?php echo concreto_mov_escape(concreto_mov_clasificacion_nombre($movement['clasificacion'])); ?></td>
                 </tr>
               <?php endforeach; ?>
             </tbody>
           </table>
         </div>
       <?php else: ?>
-        <div class="cm-empty">No hay movimientos para los filtros seleccionados en el período iniciado el 11/11/2026.</div>
+        <div class="cm-empty">No hay filas de esta clasificación para los filtros seleccionados desde el 11/11/2026.</div>
       <?php endif; ?>
     </section>
     <p class="cm-note"><strong>Nota de lectura:</strong> “Por cancelar” se conserva tal como viene en MACRO por movimiento y no se toma como saldo conciliado. La diferencia entre lo facturado y lo abonado es un cálculo del período seleccionado; debe verificarse con la conciliación correspondiente antes de tratarla como saldo definitivo.</p>
@@ -1238,9 +1333,9 @@ window.concretoFxReportTotals = null;
   'use strict';
   var data = <?php echo json_encode($chartData, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP); ?>;
   var summary = <?php echo json_encode(array(
-      array('Movimientos', number_format($summary['count'], 0, ',', '.')),
+      array('Movimientos normales', number_format($summary['count'], 0, ',', '.')),
       array('Volumen de concreto', $summary['volume_rows'] > 0 ? concreto_mov_numero($summary['volume'], 3) . ' m³' : '—'),
-      array('Despachos USD', $summary['dispatch_rows'] > 0 ? concreto_mov_money($summary['dispatch_usd'], '$') : '—'),
+      array('Despachos normales USD', $summary['dispatch_rows'] > 0 ? concreto_mov_money($summary['dispatch_usd'], '$') : '—'),
       array('Abonos USD', $summary['credit_usd_rows'] > 0 ? concreto_mov_money($summary['credit_usd'], '$') : '—'),
       array('Abonos Bs.', $summary['credit_bs_rows'] > 0 ? concreto_mov_money($summary['credit_bs'], 'Bs.') : '—')
   ), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP); ?>;
@@ -1268,7 +1363,8 @@ window.concretoFxReportTotals = null;
           concreto_mov_money($movement['monto_despacho'], '$'),
           concreto_mov_money($movement['monto_abono'], '$'),
           concreto_mov_money($movement['monto_abono_bs'], 'Bs.'),
-          concreto_mov_numero($movement['por_cancelar'])
+          concreto_mov_numero($movement['por_cancelar']),
+          concreto_mov_clasificacion_nombre($movement['clasificacion'])
       );
   }, $filteredMovements), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP); ?>;
   var movementPaymentRows = <?php echo json_encode(array_map(function ($movement) {
@@ -1287,6 +1383,7 @@ window.concretoFxReportTotals = null;
       'Lote #' . $selectedImport . ' · ' . $startDate . ($endDate !== '' ? ' a ' . $endDate : ' hasta la última fecha cargada') .
       ($conceptFilter !== '' ? ' · Concepto: ' . $conceptFilter : '') .
       ($typeFilter !== '' ? ' · Tipo: ' . $typeFilter : '') .
+      ($classificationFilter !== 'actual' ? ' · Clasificación: ' . concreto_mov_clasificacion_nombre($classificationFilter) : '') .
       ($search !== '' ? ' · Búsqueda: ' . $search : ''),
       JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP
   ); ?>;
@@ -1554,7 +1651,7 @@ window.concretoFxReportTotals = null;
       pdf.addPage();
       pdf.autoTable({
         startY: 34,
-        head: [['Fecha', 'Boleta', 'Cliente', 'Concepto / tipo', 'Cantidad (m³)', 'P.U. USD', 'Despacho USD', 'Abono USD', 'Abono Bs.', 'Por cancelar*']],
+        head: [['Fecha', 'Boleta', 'Cliente', 'Concepto / tipo', 'Cantidad (m³)', 'P.U. USD', 'Despacho USD', 'Abono USD', 'Abono Bs.', 'Por cancelar*', 'Clasificación']],
         body: movementRows,
         theme: 'grid',
         margin: { left: 8, right: 8, top: 34, bottom: 12 },

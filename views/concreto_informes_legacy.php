@@ -509,8 +509,14 @@ foreach ($datosImportacion['movimientos'] as $movement) {
   $movement['_unpriced'] = (!$explicitDiscount && ($isCement || $isAddon) && $referencePrice === null);
   $bank = concreto_ui_normalizar($movement['banco']);
   $movement['_zelle_linked'] = isset($zelleLinkedPaymentRows[(string) $movement['fila_origen']]);
+  $movement['_zoily_duno_zelle_payment'] =
+    concreto_importador::esClienteAbonosZelle($movement['cliente']) &&
+    $movement['monto_abono'] !== null &&
+    (float) $movement['monto_abono'] > 0 &&
+    !concreto_ui_es_divisa_bolivares($movement['divisa']);
   $movement['_is_zelle'] = strpos($credit, 'ZELLE') !== false ||
-    strpos($bank, 'ZELLE') !== false || $movement['_zelle_linked'];
+    strpos($bank, 'ZELLE') !== false || $movement['_zelle_linked'] ||
+    $movement['_zoily_duno_zelle_payment'];
   $creditIdentification = array();
   if (strpos($concept, 'ABONO') !== false) {
     $creditIdentification[] = 'Concepto ABONO';
@@ -528,10 +534,12 @@ foreach ($datosImportacion['movimientos'] as $movement) {
     $creditIdentification[] = 'Identificado como Zelle';
   }
   $movement['_credit_identification'] = implode(', ', $creditIdentification);
-  $movement['_fx_amount'] = $movement['_is_zelle'] &&
-    $movement['monto_despacho'] !== null && (float) $movement['monto_despacho'] > 0
-      ? (float) $movement['monto_despacho']
-      : concreto_ui_numero($movement['monto_abono']);
+  $movement['_fx_amount'] = $movement['_zoily_duno_zelle_payment']
+    ? (float) $movement['monto_abono']
+    : ($movement['_is_zelle'] &&
+      $movement['monto_despacho'] !== null && (float) $movement['monto_despacho'] > 0
+        ? (float) $movement['monto_despacho']
+        : concreto_ui_numero($movement['monto_abono']));
   $movement['_is_foreign_currency'] = trim((string) $movement['divisa']) !== '' &&
     !concreto_ui_es_divisa_bolivares($movement['divisa']);
   $movement['_is_usd'] = $movement['_is_zelle'] || concreto_ui_es_moneda_usd($movement['divisa']);

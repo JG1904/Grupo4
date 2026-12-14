@@ -229,6 +229,9 @@ class concreto_importador
 
         $movements = array();
         while ($row = pg_fetch_assoc($movementResult)) {
+            if (self::esClienteIncobrable($row['cliente'])) {
+                $row['clasificacion'] = 'incobrable';
+            }
             $movements[] = $row;
         }
 
@@ -366,13 +369,7 @@ class concreto_importador
             $month = $date ? (int) $date->format('n') : $sourceMonth;
             $year = $date ? (int) $date->format('Y') : $sourceYear;
             $monthName = $month ? self::mesNombre($month) : self::texto($values['C']);
-            $statusText = self::normalizarTexto($values['S']);
-            $classification = 'normal';
-            if (strpos($statusText, 'CUENTA INCOBRABLE') !== false) {
-                $classification = 'incobrable';
-            } elseif (strpos($statusText, 'CRUCE') !== false) {
-                $classification = 'cruce';
-            }
+            $classification = self::clasificacionMovimiento($values['E'], $values['S']);
 
             $movements[] = array(
                 'fila_origen' => $row,
@@ -886,6 +883,26 @@ class concreto_importador
             }
         }
         return strtoupper(preg_replace('/\s+/', ' ', $text));
+    }
+
+    public static function esClienteIncobrable($cliente)
+    {
+        return strpos(self::normalizarTexto($cliente), 'ACM VERAGACHA') !== false;
+    }
+
+    public static function esClienteAbonosZelle($cliente)
+    {
+        return strpos(self::normalizarTexto($cliente), 'ZOILY DUNO') !== false;
+    }
+
+    private static function clasificacionMovimiento($cliente, $obra)
+    {
+        $statusText = self::normalizarTexto($obra);
+        if (self::esClienteIncobrable($cliente) ||
+            strpos($statusText, 'CUENTA INCOBRABLE') !== false) {
+            return 'incobrable';
+        }
+        return strpos($statusText, 'CRUCE') !== false ? 'cruce' : 'normal';
     }
 
     private static function texto($value)
