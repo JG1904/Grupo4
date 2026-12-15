@@ -1,0 +1,564 @@
+{
+    "bancos": {
+        "bad58045738d110dd2b2ef3e1ffd0d7084c469069eae6209ca55d730d7c373c4": {
+            "modo": "clasificar",
+            "tipo": "Asfalto",
+            "cliente": "INGENIERIA GRUPO 4",
+            "material": "",
+            "observaciones": "Identificado por el usuario como ingreso de Asfalto de Ingenier?a Grupo 4.",
+            "actualizado_en": "2026-12-11T14:05:55+00:00",
+            "actualizado_por": "Ajuste confirmado por el usuario"
+        },
+        "9e9d240779e8a7a9a5683b65f1f7a4915d23cc403ed180dd03a891b9d3103ced": {
+            "modo": "clasificar",
+            "tipo": "Agregados",
+            "cliente": "JOSE MARCHAN",
+            "material": "PIEDRA PICADA",
+            "monto_usd_aplicado": 190.32,
+            "observaciones": "Pago del despacho 5989 del 26\/11\/2026: US$190,32 aplicados; US$131,53 quedan como excedente no aplicado a ingresos por ventas.",
+            "actualizado_en": "2026-12-11T14:20:26+00:00",
+            "actualizado_por": "Conciliaci?n por despacho y dep?sito"
+        },
+        "e924c188c1c77c87a73eed1242194686ec649acc2fa98465cdc9788a6fa433be": {
+            "modo": "clasificar",
+            "tipo": "Reintegro",
+            "cliente": "RAUL HERNANDEZ",
+            "material": "",
+            "observaciones": "Reintegro por reposicion de peaje.",
+            "actualizado_en": "2026-12-11T14:39:21+00:00",
+            "actualizado_por": "Clasificacion de reintegro"
+        },
+        "a8b13592452458ede1a1bee7e7fd3900ecd99137d75c383359641227fa1cf0c8": {
+            "modo": "clasificar",
+            "tipo": "Asfalto",
+            "cliente": "INGENIERIA GRUPO 4",
+            "material": "",
+            "observaciones": "Ingreso de asfalto de INGENIERIA GRUPO 4; deposito por referencia 1273551667.",
+            "actualizado_en": "2026-12-11T14:44:25+00:00",
+            "actualizado_por": "Clasificacion por referencia de asfalto"
+        },
+        "29a9d5288b6f2942563909b0cf12e0d4a205979f93b2b3c8f7564d52dea964a7": {
+            "modo": "clasificar",
+            "tipo": "Devolución",
+            "observaciones": "Devolución de peajes de agregados.",
+            "actualizado_en": "2026-12-11T14:55:44+00:00",
+            "actualizado_por": "Ajuste solicitado por el usuario"
+        },
+        "f407f5bd27f148c01d5046425515e3ba813fe8999088e4fee583e36813d196c7": {
+            "modo": "clasificar",
+            "tipo": "Devolución",
+            "observaciones": "Devolución de peajes de agregados.",
+            "actualizado_en": "2026-12-11T14:55:45+00:00",
+            "actualizado_por": "Ajuste solicitado por el usuario"
+        },
+        "9d3ebd6ac5266eeef18f4e19a1478f197eac3743301463330892588d712f4c74": {
+            "modo": "clasificar",
+            "tipo": "Agregados",
+            "cliente": "MIXTO LARA",
+            "material": "PIEDRA PICADA",
+            "observaciones": "Cruce único por importe y fecha con el registro de Agregados.\r\nCruce único",
+            "monto_usd_aplicado": 523.58,
+            "actualizado_en": "2026-12-11T15:06:55+00:00",
+            "actualizado_por": "Administrador"
+        },
+        "59b9ca131173d982ae67871699c0e32d329e9f2445d9904f2bb267ec1abf5001": {
+            "modo": "clasificar",
+            "tipo": "Asfalto",
+            "cliente": "Lara-Trujillo",
+            "observaciones": "Asfalto atribuido a Lara-Trujillo; origen por confirmar, sin recibo coincidente.",
+            "actualizado_en": "2026-12-11T15:31:07+00:00",
+            "actualizado_por": "Ajuste solicitado por el usuario"
+        },
+        "742e0d2341a2fab6fe1f843a141387c6570cd813e55cce336f85f01d5a1f43b3": {
+            "tipo": "Agregados",
+            "cliente": "TRANSPORTE CHICO",
+            "material": "ARENA LAVADA",
+            "monto_usd_aplicado": 660,
+            "estado_cruce": "Cruce agrupado",
+            "observaciones": "Pago agrupado de las boletas 29787 (26\/11\/2026) y 29810 (27\/11\/2026), Arena Lavada, US$330,00 cada una. Total aplicado: US$660,00. Sin tasa histórica oficial disponible para la fecha del depósito.",
+            "modo": "clasificar",
+            "actualizado_en": "2026-12-11T16:00:44+00:00",
+            "actualizado_por": "Conciliación respaldada por despachos"
+        },
+        "e8f5fe1cd16baf20dd49162ae3b745aa30f4a30c3d713f5fb4800435c97762a1": {
+            "modo": "clasificar",
+            "tipo": "Agregados",
+            "cliente": "AVELARDO ALMAO",
+            "material": "PIEDRA PICADA",
+            "monto_usd_aplicado": 0,
+            "estado_cruce": "Cliente identificado; despacho pendiente",
+            "observaciones": "Cr?dito del 24\/11 de Avelardo Almao. La boleta 5891 ya qued? cubierta con el abono del 23\/11; este segundo importe no se vuelve a imputar a esa venta y queda pendiente de asociar a otro despacho.",
+            "actualizado_en": "2026-12-11T17:20:37+00:00",
+            "actualizado_por": "Copilot"
+        },
+        "8ac9945a25dd4602577c038cbcffc3fc92f8624cd02311f5c1cc823eeb1d1e03": {
+            "tipo": "Agregados",
+            "cliente": "MIXTO LARA",
+            "material": "PIEDRA PICADA",
+            "monto_usd_aplicado": 1706.98,
+            "estado_cruce": "Cruce agrupado",
+            "observaciones": "Pago agrupado de las boletas 5787 (US$486,25), 5791 (US$491,14), 5793 (US$498,97) y 5822 (US$230,62) de Piedra Picada. Total aplicado: US$1.706,98.",
+            "modo": "clasificar",
+            "actualizado_en": "2026-12-11T16:00:47+00:00",
+            "actualizado_por": "Conciliación respaldada por despachos"
+        },
+        "ecae6c81f17c02f38d664cee4993410b90f63ba0e6140590f6b2ce9e8ad20914": {
+            "tipo": "Agregados",
+            "cliente": "ENGELBERTH RODRIGUEZ",
+            "material": "PIEDRA PICADA",
+            "monto_usd_aplicado": 170.01,
+            "estado_cruce": "Cruce por referencia",
+            "observaciones": "Referencia bancaria 4245051136 asociada al despacho de Piedra Picada, boleta 5908 (24\/11\/2026), US$170,01. Excedente bancario US$6,54 no aplicado a ventas.",
+            "modo": "clasificar",
+            "actualizado_en": "2026-12-11T16:00:47+00:00",
+            "actualizado_por": "Conciliación respaldada por despachos"
+        },
+        "4f05d20a71449742d6360a45a02282d82ff8b9b7476a6e90d0dbb3f257246721": {
+            "tipo": "Agregados",
+            "cliente": "FELIX CASTILLO",
+            "material": "PIEDRA PICADA",
+            "monto_usd_aplicado": 72.93,
+            "estado_cruce": "Cruce por referencia",
+            "observaciones": "Referencia bancaria 4245726981 asociada al despacho de Piedra Picada, boleta 5939 (24\/11\/2026), US$72,93. Excedente bancario US$2,80 no aplicado a ventas.",
+            "modo": "clasificar",
+            "actualizado_en": "2026-12-11T16:00:47+00:00",
+            "actualizado_por": "Conciliación respaldada por despachos"
+        },
+        "a824e543ec2fd76601feab152190fa3a5446f9819ea43d9709915e480cdfe229": {
+            "modo": "clasificar",
+            "tipo": "Agregados",
+            "cliente": "MIXTO LARA",
+            "material": "PIEDRA PICADA",
+            "estado_cruce": "Cliente identificado; despacho pendiente",
+            "observaciones": "Identificado por el usuario como pago de Mixto Lara. Los registros disponibles de este cliente son de Piedra Picada; no se encontró una boleta o combinación exacta para US$514,83, por lo que queda pendiente asignar el despacho.",
+            "actualizado_en": "2026-12-11T16:16:27+00:00",
+            "actualizado_por": "Clasificación de cliente confirmada por el usuario"
+        },
+        "bccbb47834bdfdc47d1a236f9d766e5fba36d0bc70ad1553a84768a2625fee22": {
+            "modo": "clasificar",
+            "tipo": "Agregados",
+            "cliente": "AVELARDO ALMAO",
+            "material": "PIEDRA PICADA",
+            "monto_usd_aplicado": 254.57,
+            "estado_cruce": "Cruce manual",
+            "observaciones": "Asociado a la boleta 5891 de Avelardo Almao (Piedra Picada): cr?dito del 23\/11 y despacho del mismo d?a. Se aplica el importe exacto del despacho: US$254.57.",
+            "actualizado_en": "2026-12-11T17:20:37+00:00",
+            "actualizado_por": "Copilot"
+        },
+        "05ca785f6ef5f2bd3000dc3a6cd45eb76e5338529ecdeed6aae3796468c47ccd": {
+            "modo": "clasificar",
+            "tipo": "Agregados",
+            "cliente": "PAOLO INDELICATO",
+            "material": "PIEDRA PICADA",
+            "monto_usd_aplicado": 42.82,
+            "estado_cruce": "Cruce manual",
+            "observaciones": "Asociado al despacho de Piedra Picada, boleta 6122, del 01\/12. Se aplican $42.82 al despacho y se deja el excedente bancario de $1.65 separado, sin imputarlo a ventas.",
+            "actualizado_en": "2026-12-11T17:16:50+00:00",
+            "actualizado_por": "Copilot"
+        },
+        "70843d3e073b96e7e3f6c640390112ecccf149031f9cee6af7052f5cb3c45eef": {
+            "modo": "clasificar",
+            "tipo": "Agregados",
+            "cliente": "CONSTRUCCIONES PERPICA",
+            "material": "ARENA LAVADA",
+            "estado_cruce": "Cliente identificado; despacho pendiente",
+            "observaciones": "Identificado por el usuario como pago de Construcciones Perpica por Arena Lavada, despacho del 26\/06\/2026. La importacion disponible no contiene un registro de esa fecha; queda pendiente asignar el importe a una boleta especifica para evitar una aplicacion sin respaldo.",
+            "actualizado_en": "2026-12-14T12:39:05+00:00",
+            "actualizado_por": "Clasificacion confirmada por el usuario"
+        }
+    },
+    "recibos": {
+        "718fa3385f035aa928e80a9593272d360a04025256d221fb50fc1d0546108e0f": {
+            "modo": "relacionar",
+            "credito_id": "3182b9991f541d3a010d5e922d5588f65ca9a49478cbbf889c164ec770bb5141",
+            "tipo": "Agregados",
+            "material": "PIEDRA PICADA",
+            "cliente": "PEDRO ALDAZORO",
+            "observaciones": "Cruce por cliente, fecha e importe cercano; abonos y depositos de piedra picada del 11\/11\/2026.",
+            "actualizado_en": "2026-12-11T14:21:54+00:00",
+            "actualizado_por": "Conciliacion por fecha e importe"
+        },
+        "30bd3e9b8806f3d924d3b9a362f278934cb517a112f36bab0e30ba89084c4e15": {
+            "modo": "relacionar",
+            "credito_id": "4d925e487296d35f578739f1339328369e2a7ec6f7604db20ad0a0bc25bf1e07",
+            "tipo": "Agregados",
+            "material": "PIEDRA PICADA",
+            "cliente": "PEDRO ALDAZORO",
+            "observaciones": "Cruce por cliente, fecha e importe cercano; abonos y depositos de piedra picada del 11\/11\/2026.",
+            "actualizado_en": "2026-12-11T14:21:54+00:00",
+            "actualizado_por": "Conciliacion por fecha e importe"
+        }
+    },
+    "historial": [
+        {
+            "grupo": "bancos",
+            "id": "bad58045738d110dd2b2ef3e1ffd0d7084c469069eae6209ca55d730d7c373c4",
+            "ajuste": {
+                "modo": "clasificar",
+                "tipo": "Asfalto",
+                "cliente": "INGENIERIA GRUPO 4",
+                "material": "",
+                "observaciones": "Identificado por el usuario como ingreso de Asfalto de Ingenier?a Grupo 4.",
+                "actualizado_en": "2026-12-11T14:05:55+00:00",
+                "actualizado_por": "Ajuste confirmado por el usuario"
+            }
+        },
+        {
+            "grupo": "recibos",
+            "id": "718fa3385f035aa928e80a9593272d360a04025256d221fb50fc1d0546108e0f",
+            "ajuste": {
+                "modo": "relacionar",
+                "credito_id": "3182b9991f541d3a010d5e922d5588f65ca9a49478cbbf889c164ec770bb5141",
+                "tipo": "Agregados",
+                "material": "PIEDRA PICADA",
+                "cliente": "PEDRO ALDAZORO",
+                "observaciones": "Relacionado por confirmaci?n del usuario; coincide con el dep?sito de Aldazoro del 11\/11\/2026 y con una diferencia cercana a US$6,34.",
+                "actualizado_en": "2026-12-11T14:05:55+00:00",
+                "actualizado_por": "Ajuste confirmado por el usuario"
+            }
+        },
+        {
+            "grupo": "recibos",
+            "id": "30bd3e9b8806f3d924d3b9a362f278934cb517a112f36bab0e30ba89084c4e15",
+            "ajuste": {
+                "modo": "relacionar",
+                "credito_id": "4d925e487296d35f578739f1339328369e2a7ec6f7604db20ad0a0bc25bf1e07",
+                "tipo": "Agregados",
+                "material": "PIEDRA PICADA",
+                "cliente": "PEDRO ALDAZORO",
+                "observaciones": "Relacionado por confirmaci?n del usuario; coincide con el dep?sito de Aldazoro del 11\/11\/2026 y con una diferencia cercana a US$6,35.",
+                "actualizado_en": "2026-12-11T14:05:55+00:00",
+                "actualizado_por": "Ajuste confirmado por el usuario"
+            }
+        },
+        {
+            "grupo": "recibos",
+            "id": "718fa3385f035aa928e80a9593272d360a04025256d221fb50fc1d0546108e0f",
+            "ajuste": {
+                "modo": "relacionar",
+                "credito_id": "3182b9991f541d3a010d5e922d5588f65ca9a49478cbbf889c164ec770bb5141",
+                "tipo": "Agregados",
+                "material": "PIEDRA PICADA",
+                "cliente": "PEDRO ALDAZORO",
+                "observaciones": "Cruce por cliente, fecha y monto cercano; dep?sito del 11\/11\/2026 asociado a abono de piedra picada.",
+                "actualizado_en": "2026-12-11T14:20:26+00:00",
+                "actualizado_por": "Conciliaci?n por fecha y monto"
+            }
+        },
+        {
+            "grupo": "recibos",
+            "id": "30bd3e9b8806f3d924d3b9a362f278934cb517a112f36bab0e30ba89084c4e15",
+            "ajuste": {
+                "modo": "relacionar",
+                "credito_id": "4d925e487296d35f578739f1339328369e2a7ec6f7604db20ad0a0bc25bf1e07",
+                "tipo": "Agregados",
+                "material": "PIEDRA PICADA",
+                "cliente": "PEDRO ALDAZORO",
+                "observaciones": "Cruce por cliente, fecha y monto cercano; dep?sito del 11\/11\/2026 asociado a abono de piedra picada.",
+                "actualizado_en": "2026-12-11T14:20:26+00:00",
+                "actualizado_por": "Conciliaci?n por fecha y monto"
+            }
+        },
+        {
+            "grupo": "bancos",
+            "id": "9e9d240779e8a7a9a5683b65f1f7a4915d23cc403ed180dd03a891b9d3103ced",
+            "ajuste": {
+                "modo": "clasificar",
+                "tipo": "Agregados",
+                "cliente": "JOSE MARCHAN",
+                "material": "PIEDRA PICADA",
+                "monto_usd_aplicado": 190.32,
+                "observaciones": "Pago del despacho 5989 del 26\/11\/2026: US$190,32 aplicados; US$131,53 quedan como excedente no aplicado a ingresos por ventas.",
+                "actualizado_en": "2026-12-11T14:20:26+00:00",
+                "actualizado_por": "Conciliaci?n por despacho y dep?sito"
+            }
+        },
+        {
+            "grupo": "recibos",
+            "id": "718fa3385f035aa928e80a9593272d360a04025256d221fb50fc1d0546108e0f",
+            "ajuste": {
+                "modo": "relacionar",
+                "credito_id": "3182b9991f541d3a010d5e922d5588f65ca9a49478cbbf889c164ec770bb5141",
+                "tipo": "Agregados",
+                "material": "PIEDRA PICADA",
+                "cliente": "PEDRO ALDAZORO",
+                "observaciones": "Cruce por cliente, fecha e importe cercano; abonos y depositos de piedra picada del 11\/11\/2026.",
+                "actualizado_en": "2026-12-11T14:21:54+00:00",
+                "actualizado_por": "Conciliacion por fecha e importe"
+            }
+        },
+        {
+            "grupo": "recibos",
+            "id": "30bd3e9b8806f3d924d3b9a362f278934cb517a112f36bab0e30ba89084c4e15",
+            "ajuste": {
+                "modo": "relacionar",
+                "credito_id": "4d925e487296d35f578739f1339328369e2a7ec6f7604db20ad0a0bc25bf1e07",
+                "tipo": "Agregados",
+                "material": "PIEDRA PICADA",
+                "cliente": "PEDRO ALDAZORO",
+                "observaciones": "Cruce por cliente, fecha e importe cercano; abonos y depositos de piedra picada del 11\/11\/2026.",
+                "actualizado_en": "2026-12-11T14:21:54+00:00",
+                "actualizado_por": "Conciliacion por fecha e importe"
+            }
+        },
+        {
+            "grupo": "bancos",
+            "id": "e924c188c1c77c87a73eed1242194686ec649acc2fa98465cdc9788a6fa433be",
+            "ajuste": {
+                "modo": "clasificar",
+                "tipo": "Reintegro",
+                "cliente": "RAUL HERNANDEZ",
+                "material": "",
+                "observaciones": "Reintegro por reposicion de peaje.",
+                "actualizado_en": "2026-12-11T14:39:21+00:00",
+                "actualizado_por": "Clasificacion de reintegro"
+            }
+        },
+        {
+            "grupo": "bancos",
+            "id": "a8b13592452458ede1a1bee7e7fd3900ecd99137d75c383359641227fa1cf0c8",
+            "ajuste": {
+                "modo": "clasificar",
+                "tipo": "Asfalto",
+                "cliente": "INGENIERIA GRUPO 4",
+                "material": "",
+                "observaciones": "Ingreso de asfalto de INGENIERIA GRUPO 4; deposito por referencia 1273551667.",
+                "actualizado_en": "2026-12-11T14:44:25+00:00",
+                "actualizado_por": "Clasificacion por referencia de asfalto"
+            }
+        },
+        {
+            "grupo": "bancos",
+            "id": "29a9d5288b6f2942563909b0cf12e0d4a205979f93b2b3c8f7564d52dea964a7",
+            "ajuste": {
+                "modo": "clasificar",
+                "tipo": "Devoluci?n",
+                "observaciones": "Devoluci?n de peajes de agregados.",
+                "actualizado_en": "2026-12-11T14:54:40+00:00",
+                "actualizado_por": "Ajuste solicitado por el usuario"
+            }
+        },
+        {
+            "grupo": "bancos",
+            "id": "f407f5bd27f148c01d5046425515e3ba813fe8999088e4fee583e36813d196c7",
+            "ajuste": {
+                "modo": "clasificar",
+                "tipo": "Devoluci?n",
+                "observaciones": "Devoluci?n de peajes de agregados.",
+                "actualizado_en": "2026-12-11T14:54:40+00:00",
+                "actualizado_por": "Ajuste solicitado por el usuario"
+            }
+        },
+        {
+            "grupo": "bancos",
+            "id": "29a9d5288b6f2942563909b0cf12e0d4a205979f93b2b3c8f7564d52dea964a7",
+            "ajuste": {
+                "modo": "clasificar",
+                "tipo": "Devolución",
+                "observaciones": "Devolución de peajes de agregados.",
+                "actualizado_en": "2026-12-11T14:55:44+00:00",
+                "actualizado_por": "Ajuste solicitado por el usuario"
+            }
+        },
+        {
+            "grupo": "bancos",
+            "id": "f407f5bd27f148c01d5046425515e3ba813fe8999088e4fee583e36813d196c7",
+            "ajuste": {
+                "modo": "clasificar",
+                "tipo": "Devolución",
+                "observaciones": "Devolución de peajes de agregados.",
+                "actualizado_en": "2026-12-11T14:55:45+00:00",
+                "actualizado_por": "Ajuste solicitado por el usuario"
+            }
+        },
+        {
+            "grupo": "bancos",
+            "id": "9d3ebd6ac5266eeef18f4e19a1478f197eac3743301463330892588d712f4c74",
+            "ajuste": {
+                "modo": "clasificar",
+                "tipo": "Agregados",
+                "cliente": "MIXTO LARA",
+                "material": "PIEDRA PICADA",
+                "observaciones": "Cruce único por importe y fecha con el registro de Agregados.\r\nCruce único",
+                "monto_usd_aplicado": 523.58,
+                "actualizado_en": "2026-12-11T15:06:55+00:00",
+                "actualizado_por": "Administrador"
+            }
+        },
+        {
+            "grupo": "bancos",
+            "id": "59b9ca131173d982ae67871699c0e32d329e9f2445d9904f2bb267ec1abf5001",
+            "ajuste": {
+                "modo": "clasificar",
+                "tipo": "Asfalto",
+                "cliente": "Lara-Trujillo",
+                "observaciones": "Asfalto atribuido a Lara-Trujillo; origen por confirmar, sin recibo coincidente.",
+                "actualizado_en": "2026-12-11T15:31:07+00:00",
+                "actualizado_por": "Ajuste solicitado por el usuario"
+            }
+        },
+        {
+            "grupo": "bancos",
+            "id": "742e0d2341a2fab6fe1f843a141387c6570cd813e55cce336f85f01d5a1f43b3",
+            "ajuste": {
+                "tipo": "Agregados",
+                "cliente": "TRANSPORTE CHICO",
+                "material": "ARENA LAVADA",
+                "monto_usd_aplicado": 660,
+                "estado_cruce": "Cruce agrupado",
+                "observaciones": "Pago agrupado de las boletas 29787 (26\/11\/2026) y 29810 (27\/11\/2026), Arena Lavada, US$330,00 cada una. Total aplicado: US$660,00. Sin tasa histórica oficial disponible para la fecha del depósito.",
+                "modo": "clasificar",
+                "actualizado_en": "2026-12-11T16:00:44+00:00",
+                "actualizado_por": "Conciliación respaldada por despachos"
+            }
+        },
+        {
+            "grupo": "bancos",
+            "id": "e8f5fe1cd16baf20dd49162ae3b745aa30f4a30c3d713f5fb4800435c97762a1",
+            "ajuste": {
+                "tipo": "Agregados",
+                "cliente": "AVELARDO ALMAO",
+                "material": "PIEDRA PICADA",
+                "monto_usd_aplicado": 238.92,
+                "monto_usd_pendiente": 15.65,
+                "estado_cruce": "Pago parcial",
+                "observaciones": "Pago parcial de la boleta 5891 (23\/11\/2026), despacho US$254,57. Aplicado US$238,92; saldo pendiente del despacho US$15,65.",
+                "modo": "clasificar",
+                "actualizado_en": "2026-12-11T16:00:47+00:00",
+                "actualizado_por": "Conciliación respaldada por despachos"
+            }
+        },
+        {
+            "grupo": "bancos",
+            "id": "8ac9945a25dd4602577c038cbcffc3fc92f8624cd02311f5c1cc823eeb1d1e03",
+            "ajuste": {
+                "tipo": "Agregados",
+                "cliente": "MIXTO LARA",
+                "material": "PIEDRA PICADA",
+                "monto_usd_aplicado": 1706.98,
+                "estado_cruce": "Cruce agrupado",
+                "observaciones": "Pago agrupado de las boletas 5787 (US$486,25), 5791 (US$491,14), 5793 (US$498,97) y 5822 (US$230,62) de Piedra Picada. Total aplicado: US$1.706,98.",
+                "modo": "clasificar",
+                "actualizado_en": "2026-12-11T16:00:47+00:00",
+                "actualizado_por": "Conciliación respaldada por despachos"
+            }
+        },
+        {
+            "grupo": "bancos",
+            "id": "ecae6c81f17c02f38d664cee4993410b90f63ba0e6140590f6b2ce9e8ad20914",
+            "ajuste": {
+                "tipo": "Agregados",
+                "cliente": "ENGELBERTH RODRIGUEZ",
+                "material": "PIEDRA PICADA",
+                "monto_usd_aplicado": 170.01,
+                "estado_cruce": "Cruce por referencia",
+                "observaciones": "Referencia bancaria 4245051136 asociada al despacho de Piedra Picada, boleta 5908 (24\/11\/2026), US$170,01. Excedente bancario US$6,54 no aplicado a ventas.",
+                "modo": "clasificar",
+                "actualizado_en": "2026-12-11T16:00:47+00:00",
+                "actualizado_por": "Conciliación respaldada por despachos"
+            }
+        },
+        {
+            "grupo": "bancos",
+            "id": "4f05d20a71449742d6360a45a02282d82ff8b9b7476a6e90d0dbb3f257246721",
+            "ajuste": {
+                "tipo": "Agregados",
+                "cliente": "FELIX CASTILLO",
+                "material": "PIEDRA PICADA",
+                "monto_usd_aplicado": 72.93,
+                "estado_cruce": "Cruce por referencia",
+                "observaciones": "Referencia bancaria 4245726981 asociada al despacho de Piedra Picada, boleta 5939 (24\/11\/2026), US$72,93. Excedente bancario US$2,80 no aplicado a ventas.",
+                "modo": "clasificar",
+                "actualizado_en": "2026-12-11T16:00:47+00:00",
+                "actualizado_por": "Conciliación respaldada por despachos"
+            }
+        },
+        {
+            "grupo": "bancos",
+            "id": "a824e543ec2fd76601feab152190fa3a5446f9819ea43d9709915e480cdfe229",
+            "ajuste": {
+                "modo": "clasificar",
+                "tipo": "Agregados",
+                "cliente": "MIXTO LARA",
+                "material": "PIEDRA PICADA",
+                "estado_cruce": "Cliente identificado; despacho pendiente",
+                "observaciones": "Identificado por el usuario como pago de Mixto Lara. Los registros disponibles de este cliente son de Piedra Picada; no se encontró una boleta o combinación exacta para US$514,83, por lo que queda pendiente asignar el despacho.",
+                "actualizado_en": "2026-12-11T16:16:27+00:00",
+                "actualizado_por": "Clasificación de cliente confirmada por el usuario"
+            }
+        },
+        {
+            "grupo": "bancos",
+            "id": "bccbb47834bdfdc47d1a236f9d766e5fba36d0bc70ad1553a84768a2625fee22",
+            "ajuste": {
+                "modo": "clasificar",
+                "tipo": "Agregados",
+                "cliente": "AVELARDO ALMAO",
+                "material": "PIEDRA PICADA",
+                "estado_cruce": "Cruce manual",
+                "observaciones": "Asociado a la boleta 5891 de Avelardo Almao (Piedra Picada): cr?dito del 23\/11 y despacho del mismo d?a. Se conserva el importe bancario en Bs.",
+                "actualizado_en": "2026-12-11T17:10:01+00:00",
+                "actualizado_por": "Copilot"
+            }
+        },
+        {
+            "grupo": "bancos",
+            "id": "05ca785f6ef5f2bd3000dc3a6cd45eb76e5338529ecdeed6aae3796468c47ccd",
+            "ajuste": {
+                "modo": "clasificar",
+                "tipo": "Agregados",
+                "cliente": "PAOLO INDELICATO",
+                "material": "PIEDRA PICADA",
+                "monto_usd_aplicado": 42.82,
+                "estado_cruce": "Cruce manual",
+                "observaciones": "Asociado al despacho de Piedra Picada, boleta 6122, del 01\/12. Se aplican $42.82 al despacho y se deja el excedente bancario de $1.65 separado, sin imputarlo a ventas.",
+                "actualizado_en": "2026-12-11T17:16:50+00:00",
+                "actualizado_por": "Copilot"
+            }
+        },
+        {
+            "grupo": "bancos",
+            "id": "bccbb47834bdfdc47d1a236f9d766e5fba36d0bc70ad1553a84768a2625fee22",
+            "ajuste": {
+                "modo": "clasificar",
+                "tipo": "Agregados",
+                "cliente": "AVELARDO ALMAO",
+                "material": "PIEDRA PICADA",
+                "monto_usd_aplicado": 254.57,
+                "estado_cruce": "Cruce manual",
+                "observaciones": "Asociado a la boleta 5891 de Avelardo Almao (Piedra Picada): cr?dito del 23\/11 y despacho del mismo d?a. Se aplica el importe exacto del despacho: US$254.57.",
+                "actualizado_en": "2026-12-11T17:20:37+00:00",
+                "actualizado_por": "Copilot"
+            }
+        },
+        {
+            "grupo": "bancos",
+            "id": "e8f5fe1cd16baf20dd49162ae3b745aa30f4a30c3d713f5fb4800435c97762a1",
+            "ajuste": {
+                "modo": "clasificar",
+                "tipo": "Agregados",
+                "cliente": "AVELARDO ALMAO",
+                "material": "PIEDRA PICADA",
+                "monto_usd_aplicado": 0,
+                "estado_cruce": "Cliente identificado; despacho pendiente",
+                "observaciones": "Cr?dito del 24\/11 de Avelardo Almao. La boleta 5891 ya qued? cubierta con el abono del 23\/11; este segundo importe no se vuelve a imputar a esa venta y queda pendiente de asociar a otro despacho.",
+                "actualizado_en": "2026-12-11T17:20:37+00:00",
+                "actualizado_por": "Copilot"
+            }
+        },
+        {
+            "grupo": "bancos",
+            "id": "70843d3e073b96e7e3f6c640390112ecccf149031f9cee6af7052f5cb3c45eef",
+            "ajuste": {
+                "modo": "clasificar",
+                "tipo": "Agregados",
+                "cliente": "CONSTRUCCIONES PERPICA",
+                "material": "ARENA LAVADA",
+                "estado_cruce": "Cliente identificado; despacho pendiente",
+                "observaciones": "Identificado por el usuario como pago de Construcciones Perpica por Arena Lavada, despacho del 26\/06\/2026. La importacion disponible no contiene un registro de esa fecha; queda pendiente asignar el importe a una boleta especifica para evitar una aplicacion sin respaldo.",
+                "actualizado_en": "2026-12-14T12:39:05+00:00",
+                "actualizado_por": "Clasificacion confirmada por el usuario"
+            }
+        }
+    ]
+}

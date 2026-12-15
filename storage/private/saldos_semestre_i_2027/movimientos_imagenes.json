@@ -1,0 +1,188 @@
+{
+    "100% TAR": {
+        "imagenes": [
+            {
+                "archivo": "1f15fb806c6f61a7d2977e5528dcbb1c.jpg",
+                "nombre_original": "100TAR.jpeg",
+                "desde": "2026-12-01",
+                "hasta": "2026-12-08",
+                "cargado_en": "2026-12-10T21:48:39+00:00",
+                "movimientos": [
+                    {
+                        "fecha": "2026-12-01",
+                        "referencia": "706385547",
+                        "descripcion": "Emision de Estados de Cuenta",
+                        "monto": -54,
+                        "saldo": 502.59,
+                        "tipo": "D?bito"
+                    },
+                    {
+                        "fecha": "2026-12-01",
+                        "referencia": "706392258",
+                        "descripcion": "Cuota de Mantenimiento Mensual",
+                        "monto": -4370.97,
+                        "saldo": -3868.38,
+                        "tipo": "D?bito"
+                    },
+                    {
+                        "fecha": "2026-12-01",
+                        "referencia": "61742026120120250296",
+                        "descripcion": "Credito Inmediato 20250296",
+                        "monto": 70000,
+                        "saldo": 66131.62,
+                        "tipo": "Cr?dito"
+                    },
+                    {
+                        "fecha": "2026-12-01",
+                        "referencia": "",
+                        "descripcion": "Compra POS - Estacion de Servicio D CCS Noreste",
+                        "monto": -23259.38,
+                        "saldo": 42872.24,
+                        "tipo": "D?bito"
+                    },
+                    {
+                        "fecha": "2026-12-02",
+                        "referencia": "",
+                        "descripcion": "Compra POS - Cantoral 42 C.A. Barquisimeto",
+                        "monto": -4846.88,
+                        "saldo": 38025.36,
+                        "tipo": "D?bito"
+                    },
+                    {
+                        "fecha": "2026-12-02",
+                        "referencia": "",
+                        "descripcion": "Compra POS - Inversiones Aponte CCS Noreste",
+                        "monto": -3728.36,
+                        "saldo": 34297,
+                        "tipo": "D?bito"
+                    },
+                    {
+                        "fecha": "2026-12-02",
+                        "referencia": "",
+                        "descripcion": "Compra POS - Estacion de Servicio CCS Lara",
+                        "monto": -27031,
+                        "saldo": 7266,
+                        "tipo": "D?bito"
+                    },
+                    {
+                        "fecha": "2026-12-04",
+                        "referencia": "71742026120420369716",
+                        "descripcion": "Credito Inmediato 20369716",
+                        "monto": 70000,
+                        "saldo": 77266,
+                        "tipo": "Cr?dito"
+                    },
+                    {
+                        "fecha": "2026-12-04",
+                        "referencia": "",
+                        "descripcion": "Compra POS - Grupo YEM CCS Noreste",
+                        "monto": -21517,
+                        "saldo": 55749,
+                        "tipo": "D?bito"
+                    },
+                    {
+                        "fecha": "2026-12-04",
+                        "referencia": "",
+                        "descripcion": "Compra POS - Mi Super Trinitarias Lara",
+                        "monto": -27530.48,
+                        "saldo": 28218.52,
+                        "tipo": "D?bito"
+                    },
+                    {
+                        "fecha": "2026-12-04",
+                        "referencia": "",
+                        "descripcion": "Compra POS - Servicentro Layara CCS Noreste",
+                        "monto": -21996,
+                        "saldo": 6222.52,
+                        "tipo": "D?bito"
+                    },
+                    {
+                        "fecha": "2026-12-07",
+                        "referencia": "81742026120720477026",
+                        "descripcion": "Credito Inmediato 20477026",
+                        "monto": 30000,
+                        "saldo": 36222.52,
+                        "tipo": "Cr?dito"
+                    },
+                    {
+                        "fecha": "2026-12-07",
+                        "referencia": "",
+                        "descripcion": "Compra POS - Tecn itex C.A. Lara",
+                        "monto": -21067.82,
+                        "saldo": 15154.7,
+                        "tipo": "D?bito"
+                    },
+                    {
+                        "fecha": "2026-12-08",
+                        "referencia": "",
+                        "descripcion": "Compra POS - Estacion San Luis del Lara",
+                        "monto": -4750,
+                        "saldo": 10404.7,
+                        "tipo": "D?bito"
+                    },
+                    {
+                        "fecha": "2026-12-08",
+                        "referencia": "",
+                        "descripcion": "Compra POS - Paseo Lara",
+                        "monto": -4611.8,
+                        "saldo": 5792.9,
+                        "tipo": "D?bito"
+                    },
+                    {
+                        "fecha": "2026-12-08",
+                        "referencia": "11742026120820493910",
+                        "descripcion": "Credito Inmediato 20493910",
+                        "monto": 70000,
+                        "saldo": 75792.9,
+                        "tipo": "Cr?dito"
+                    }
+                ]
+            }
+        ]
+    },
+    "100% TRANSFERENCIA": {
+        "imagenes": [
+            {
+                "archivo": "013b0fd8c553d8b1c6c71ebadf63c590.jpg",
+                "nombre_original": "100TRANS.jpeg",
+                "desde": "2026-12-04",
+                "hasta": "2026-12-08",
+                "cargado_en": "2026-12-10T21:48:39+00:00",
+                "movimientos": [
+                    {
+                        "fecha": "2026-12-04",
+                        "referencia": "CI33877146",
+                        "descripcion": "Comision Credito Inmediato",
+                        "monto": -5220,
+                        "saldo": 10257619.74,
+                        "tipo": "D?bito"
+                    },
+                    {
+                        "fecha": "2026-12-04",
+                        "referencia": "CI33877146",
+                        "descripcion": "Credito Inmediato 013405205832105706",
+                        "monto": -1740000,
+                        "saldo": 8517619.74,
+                        "tipo": "D?bito"
+                    },
+                    {
+                        "fecha": "2026-12-08",
+                        "referencia": "707692379",
+                        "descripcion": "Compra de Divisas IBCV 156067586 VXDINTBCV",
+                        "monto": -1873920.8,
+                        "saldo": 6643698.94,
+                        "tipo": "D?bito"
+                    },
+                    {
+                        "fecha": "2026-12-08",
+                        "referencia": "707692380",
+                        "descripcion": "Comision Compra Divisas",
+                        "monto": -9369.6,
+                        "saldo": 6634329.34,
+                        "tipo": "D?bito"
+                    }
+                ]
+            }
+        ]
+    }
+}

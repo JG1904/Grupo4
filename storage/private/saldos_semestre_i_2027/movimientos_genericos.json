@@ -1,0 +1,3726 @@
+{
+    "100% TAR": {
+        "cargas": [
+            {
+                "archivo": "7a39bc808ecc9e08f55744d6b57f2c0f.pdf",
+                "extension": "pdf",
+                "nombre_original": "EstadoCuenta_11_2026 100TAR.pdf",
+                "desde": "2026-11-02",
+                "hasta": "2026-11-30",
+                "cargado_en": "2026-12-10T21:36:24+00:00",
+                "movimientos": [
+                    {
+                        "fecha": "2026-11-02",
+                        "referencia": "",
+                        "descripcion": "COMPRA POS DE C\/C",
+                        "monto": -23573.55,
+                        "saldo": 55310.51,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-02",
+                        "referencia": "",
+                        "descripcion": "COMPRA POS DE C\/C",
+                        "monto": -7500,
+                        "saldo": 47810.51,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-02",
+                        "referencia": "",
+                        "descripcion": "COMPRA POS DE C\/C",
+                        "monto": -4010,
+                        "saldo": 43800.51,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-03",
+                        "referencia": "",
+                        "descripcion": "COMPRA POS DE C\/C",
+                        "monto": -4100,
+                        "saldo": 39700.51,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-03",
+                        "referencia": "",
+                        "descripcion": "COMPRA POS DE C\/C",
+                        "monto": -1200,
+                        "saldo": 38500.51,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-04",
+                        "referencia": "",
+                        "descripcion": "COMPRA POS DE C\/C",
+                        "monto": -1670.32,
+                        "saldo": 36830.19,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-05",
+                        "referencia": "",
+                        "descripcion": "COMPRA POS DE C\/C",
+                        "monto": -25505,
+                        "saldo": 11325.19,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-05",
+                        "referencia": "",
+                        "descripcion": "COMPRA POS DE C\/C",
+                        "monto": -3600,
+                        "saldo": 7725.19,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-06",
+                        "referencia": "19446525",
+                        "descripcion": "Credito Inmediato",
+                        "monto": 60000,
+                        "saldo": 67725.19,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-11-06",
+                        "referencia": "",
+                        "descripcion": "COMPRA POS DE C\/C",
+                        "monto": -18371,
+                        "saldo": 49354.19,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-09",
+                        "referencia": "19514512",
+                        "descripcion": "Credito Inmediato",
+                        "monto": 60000,
+                        "saldo": 109354.19,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-11-09",
+                        "referencia": "",
+                        "descripcion": "COMPRA POS DE C\/C",
+                        "monto": -25132,
+                        "saldo": 84222.19,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-09",
+                        "referencia": "",
+                        "descripcion": "COMPRA POS DE C\/C",
+                        "monto": -19745.84,
+                        "saldo": 64476.35,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-09",
+                        "referencia": "",
+                        "descripcion": "COMPRA POS DE C\/C",
+                        "monto": -4308,
+                        "saldo": 60168.35,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-09",
+                        "referencia": "",
+                        "descripcion": "COMPRA POS DE C\/C",
+                        "monto": -3200,
+                        "saldo": 56968.35,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-10",
+                        "referencia": "",
+                        "descripcion": "COMPRA POS DE C\/C",
+                        "monto": -3590,
+                        "saldo": 53378.35,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-11",
+                        "referencia": "19576357",
+                        "descripcion": "Credito Inmediato",
+                        "monto": 108194.1,
+                        "saldo": 161572.45,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-11-11",
+                        "referencia": "19568535",
+                        "descripcion": "Credito Inmediato",
+                        "monto": 70000,
+                        "saldo": 231572.45,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-11-11",
+                        "referencia": "",
+                        "descripcion": "COMPRA POS DE C\/C",
+                        "monto": -111042.25,
+                        "saldo": 120530.2,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-11",
+                        "referencia": "",
+                        "descripcion": "COMPRA POS DE C\/C",
+                        "monto": -35153.77,
+                        "saldo": 85376.43,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-11",
+                        "referencia": "",
+                        "descripcion": "COMPRA POS DE C\/C",
+                        "monto": -21607.81,
+                        "saldo": 63768.62,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-11",
+                        "referencia": "",
+                        "descripcion": "COMPRA POS DE C\/C",
+                        "monto": -18483.16,
+                        "saldo": 45285.46,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-11",
+                        "referencia": "",
+                        "descripcion": "COMPRA POS DE C\/C",
+                        "monto": -3200,
+                        "saldo": 42085.46,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-11",
+                        "referencia": "",
+                        "descripcion": "COMPRA POS DE C\/C",
+                        "monto": -1050,
+                        "saldo": 41035.46,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-12",
+                        "referencia": "19602651",
+                        "descripcion": "Credito Inmediato",
+                        "monto": 70000,
+                        "saldo": 111035.46,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-11-12",
+                        "referencia": "",
+                        "descripcion": "COMPRA POS DE C\/C",
+                        "monto": -27121.5,
+                        "saldo": 83913.96,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-12",
+                        "referencia": "",
+                        "descripcion": "COMPRA POS DE C\/C",
+                        "monto": -18088.97,
+                        "saldo": 65824.99,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-13",
+                        "referencia": "19685109",
+                        "descripcion": "Credito Inmediato",
+                        "monto": 10000,
+                        "saldo": 75824.99,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-11-13",
+                        "referencia": "",
+                        "descripcion": "COMPRA POS DE C\/C",
+                        "monto": -4102,
+                        "saldo": 71722.99,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-16",
+                        "referencia": "",
+                        "descripcion": "COMPRA POS DE C\/C",
+                        "monto": -25981,
+                        "saldo": 45741.99,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-16",
+                        "referencia": "",
+                        "descripcion": "COMPRA POS DE C\/C",
+                        "monto": -20566,
+                        "saldo": 25175.99,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-16",
+                        "referencia": "",
+                        "descripcion": "COMPRA POS DE C\/C",
+                        "monto": -9597.21,
+                        "saldo": 15578.78,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-17",
+                        "referencia": "19776748",
+                        "descripcion": "Credito Inmediato",
+                        "monto": 35000,
+                        "saldo": 50578.78,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-11-17",
+                        "referencia": "",
+                        "descripcion": "COMPRA POS DE C\/C",
+                        "monto": -24725,
+                        "saldo": 25853.78,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-17",
+                        "referencia": "",
+                        "descripcion": "COMPRA POS DE C\/C",
+                        "monto": -23809.44,
+                        "saldo": 2044.34,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-18",
+                        "referencia": "19821668",
+                        "descripcion": "Credito Inmediato",
+                        "monto": 70000,
+                        "saldo": 72044.34,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-11-18",
+                        "referencia": "",
+                        "descripcion": "COMPRA POS DE C\/C",
+                        "monto": -3750,
+                        "saldo": 68294.34,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-19",
+                        "referencia": "",
+                        "descripcion": "COMPRA POS DE C\/C",
+                        "monto": -27534,
+                        "saldo": 40760.34,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-19",
+                        "referencia": "",
+                        "descripcion": "COMPRA POS DE C\/C",
+                        "monto": -15150,
+                        "saldo": 25610.34,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-20",
+                        "referencia": "19896376",
+                        "descripcion": "Credito Inmediato",
+                        "monto": 70000,
+                        "saldo": 95610.34,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-11-20",
+                        "referencia": "19929519",
+                        "descripcion": "Credito Inmediato",
+                        "monto": 50000,
+                        "saldo": 145610.34,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-11-20",
+                        "referencia": "",
+                        "descripcion": "COMPRA POS DE C\/C",
+                        "monto": -23442.43,
+                        "saldo": 122167.91,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-20",
+                        "referencia": "",
+                        "descripcion": "COMPRA POS DE C\/C",
+                        "monto": -22970,
+                        "saldo": 99197.91,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-20",
+                        "referencia": "",
+                        "descripcion": "COMPRA POS DE C\/C",
+                        "monto": -4150,
+                        "saldo": 95047.91,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-24",
+                        "referencia": "20002145",
+                        "descripcion": "Credito Inmediato",
+                        "monto": 60000,
+                        "saldo": 155047.91,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-11-24",
+                        "referencia": "",
+                        "descripcion": "COMPRA POS DE C\/C",
+                        "monto": -25755,
+                        "saldo": 129292.91,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-24",
+                        "referencia": "",
+                        "descripcion": "COMPRA POS DE C\/C",
+                        "monto": -25296,
+                        "saldo": 103996.91,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-24",
+                        "referencia": "",
+                        "descripcion": "COMPRA POS DE C\/C",
+                        "monto": -21600,
+                        "saldo": 82396.91,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-24",
+                        "referencia": "",
+                        "descripcion": "COMPRA POS DE C\/C",
+                        "monto": -10698.92,
+                        "saldo": 71697.99,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-24",
+                        "referencia": "",
+                        "descripcion": "COMPRA POS DE C\/C",
+                        "monto": -8300,
+                        "saldo": 63397.99,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-24",
+                        "referencia": "",
+                        "descripcion": "COMPRA POS DE C\/C",
+                        "monto": -4599.1,
+                        "saldo": 58798.89,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-24",
+                        "referencia": "",
+                        "descripcion": "COMPRA POS DE C\/C",
+                        "monto": -3750,
+                        "saldo": 55048.89,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-24",
+                        "referencia": "",
+                        "descripcion": "COMPRA POS DE C\/C",
+                        "monto": -3700,
+                        "saldo": 51348.89,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-24",
+                        "referencia": "",
+                        "descripcion": "COMPRA POS DE C\/C",
+                        "monto": -3700,
+                        "saldo": 47648.89,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-24",
+                        "referencia": "",
+                        "descripcion": "COMPRA POS DE C\/C",
+                        "monto": -1850,
+                        "saldo": 45798.89,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-25",
+                        "referencia": "20052094",
+                        "descripcion": "Credito Inmediato",
+                        "monto": 50000,
+                        "saldo": 95798.89,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-11-25",
+                        "referencia": "",
+                        "descripcion": "COMPRA POS DE C\/C",
+                        "monto": -25370,
+                        "saldo": 70428.89,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-25",
+                        "referencia": "",
+                        "descripcion": "COMPRA POS DE C\/C",
+                        "monto": -16144,
+                        "saldo": 54284.89,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-25",
+                        "referencia": "",
+                        "descripcion": "COMPRA POS DE C\/C",
+                        "monto": -9225.6,
+                        "saldo": 45059.29,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-25",
+                        "referencia": "",
+                        "descripcion": "COMPRA POS DE C\/C",
+                        "monto": -6780.85,
+                        "saldo": 38278.44,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-25",
+                        "referencia": "",
+                        "descripcion": "COMPRA POS DE C\/C",
+                        "monto": -4200,
+                        "saldo": 34078.44,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-26",
+                        "referencia": "",
+                        "descripcion": "COMPRA POS DE C\/C",
+                        "monto": -4700,
+                        "saldo": 29378.44,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-26",
+                        "referencia": "",
+                        "descripcion": "COMPRA POS DE C\/C",
+                        "monto": -924.35,
+                        "saldo": 28454.09,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-27",
+                        "referencia": "",
+                        "descripcion": "COMPRA POS DE C\/C",
+                        "monto": -9263.6,
+                        "saldo": 19190.49,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-30",
+                        "referencia": "87697598",
+                        "descripcion": "Credito Inmediato",
+                        "monto": 50000,
+                        "saldo": 69190.49,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-11-30",
+                        "referencia": "",
+                        "descripcion": "COMPRA POS DE C\/C",
+                        "monto": -27791,
+                        "saldo": 41399.49,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-30",
+                        "referencia": "",
+                        "descripcion": "COMPRA POS DE C\/C",
+                        "monto": -20428,
+                        "saldo": 20971.49,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-30",
+                        "referencia": "",
+                        "descripcion": "COMPRA POS DE C\/C",
+                        "monto": -10153.46,
+                        "saldo": 10818.03,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-30",
+                        "referencia": "",
+                        "descripcion": "COMPRA POS DE C\/C",
+                        "monto": -4700,
+                        "saldo": 6118.03,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-30",
+                        "referencia": "",
+                        "descripcion": "COMPRA POS DE C\/C",
+                        "monto": -2900,
+                        "saldo": 3218.03,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-30",
+                        "referencia": "",
+                        "descripcion": "Credito Inmediato Recibido",
+                        "monto": -750,
+                        "saldo": 2468.03,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-30",
+                        "referencia": "",
+                        "descripcion": "Cuota de Mantenimiento Mensual",
+                        "monto": -2468.03,
+                        "saldo": 0,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-30",
+                        "referencia": "",
+                        "descripcion": "Pago de Intereses",
+                        "monto": 585.88,
+                        "saldo": 585.88,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-11-30",
+                        "referencia": "",
+                        "descripcion": "Impuesto sobre ints:",
+                        "monto": -29.29,
+                        "saldo": 556.59,
+                        "tipo": "Débito"
+                    }
+                ]
+            }
+        ]
+    },
+    "100% TRANSFERENCIA": {
+        "cargas": [
+            {
+                "archivo": "b4b525034c0c742d2a434a08e61167fe.pdf",
+                "extension": "pdf",
+                "nombre_original": "EstadoCuenta_11_2026 100TRANSFERENCIA.pdf",
+                "desde": "2026-11-30",
+                "hasta": "2026-11-30",
+                "cargado_en": "2026-12-10T21:36:36+00:00",
+                "movimientos": [
+                    {
+                        "fecha": "2026-11-30",
+                        "referencia": "",
+                        "descripcion": "Emisión de Estados de Cuenta",
+                        "monto": -54,
+                        "saldo": 10152533.92,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-30",
+                        "referencia": "",
+                        "descripcion": "Cuota de Mantenimiento Mensual",
+                        "monto": -6839,
+                        "saldo": 10145694.92,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-30",
+                        "referencia": "",
+                        "descripcion": "Uso de Canal Electrónico",
+                        "monto": -684,
+                        "saldo": 10145010.92,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-30",
+                        "referencia": "",
+                        "descripcion": "Servicio Mensajeria SMS",
+                        "monto": -54,
+                        "saldo": 10144956.92,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-30",
+                        "referencia": "",
+                        "descripcion": "Pago de Intereses",
+                        "monto": 124087.18,
+                        "saldo": 10269044.1,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-11-30",
+                        "referencia": "",
+                        "descripcion": "Impuesto sobre ints:",
+                        "monto": -6204.36,
+                        "saldo": 10262839.74,
+                        "tipo": "Débito"
+                    }
+                ]
+            }
+        ]
+    },
+    "PLAZA ANDREA": {
+        "cargas": [
+            {
+                "archivo": "d2f6e5e881ce5eb8a83091f17c60f3dd.xlsx",
+                "extension": "xlsx",
+                "nombre_original": "MOVIMIENTOS NOVIEMBRE PLAZA ANDREA LUCENA.xlsx",
+                "desde": "2026-11-01",
+                "hasta": "2026-11-30",
+                "cargado_en": "2026-12-10T21:41:01+00:00",
+                "movimientos": [
+                    {
+                        "fecha": "2026-11-30",
+                        "referencia": "000000000",
+                        "descripcion": "INTERESES",
+                        "monto": 272742.23,
+                        "saldo": 12450985.69,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-11-30",
+                        "referencia": "000000000",
+                        "descripcion": "CARGO POR MANTENIMIENTO CTA",
+                        "monto": -0.1,
+                        "saldo": 12178243.46,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-30",
+                        "referencia": "000000000",
+                        "descripcion": "CARGO POR MANTENIMIENTO DE CTA",
+                        "monto": -684,
+                        "saldo": 12178244.26,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-30",
+                        "referencia": "000000000",
+                        "descripcion": "CARGO EMISION EDO DE CUENTA",
+                        "monto": -0.7,
+                        "saldo": 12178243.56,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-30",
+                        "referencia": "080700478",
+                        "descripcion": "COM TRF 080700478",
+                        "monto": -3098.41,
+                        "saldo": 13211730.82,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-30",
+                        "referencia": "080700478",
+                        "descripcion": "TRF PROVIN V016139138 RAUL HER",
+                        "monto": -1032802.56,
+                        "saldo": 12178928.26,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-30",
+                        "referencia": "036902116",
+                        "descripcion": "TRF BANESC J413089912 HANZA MO",
+                        "monto": -127469.97,
+                        "saldo": 13214829.23,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-30",
+                        "referencia": "011055372",
+                        "descripcion": "TRF PROVIN V012933665 ORELIA G",
+                        "monto": -222850.9,
+                        "saldo": 13342299.2,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-30",
+                        "referencia": "011055372",
+                        "descripcion": "COM TRF 011055372",
+                        "monto": -668.55,
+                        "saldo": 13565150.1,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-30",
+                        "referencia": "076310340",
+                        "descripcion": "TRF MERCAN V018334011 DIAZ BAS",
+                        "monto": 334276.34,
+                        "saldo": 13565818.65,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-11-29",
+                        "referencia": "071862940",
+                        "descripcion": "TRF PROVIN V026798564 YONNY EN",
+                        "monto": 613249.76,
+                        "saldo": 13231542.31,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-11-27",
+                        "referencia": "421244322",
+                        "descripcion": "TRF PLAZA  V003829736 DIAZ ROD",
+                        "monto": -450000,
+                        "saldo": 12618292.55,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-27",
+                        "referencia": "793231796",
+                        "descripcion": "TRF PLAZA  V003829736 DIAZ ROD",
+                        "monto": -300000,
+                        "saldo": 13068292.55,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-27",
+                        "referencia": "907212993",
+                        "descripcion": "TRF PLAZA  V003829736 DIAZ ROD",
+                        "monto": -400000,
+                        "saldo": 13368292.55,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-27",
+                        "referencia": "176885742",
+                        "descripcion": "TRF PLAZA  V003829736 DIAZ ROD",
+                        "monto": -1145000,
+                        "saldo": 13768292.55,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-27",
+                        "referencia": "099511026",
+                        "descripcion": "TRF VZLA   J501563829 MANTECO",
+                        "monto": -200000,
+                        "saldo": 14913292.55,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-27",
+                        "referencia": "033718415",
+                        "descripcion": "TRF VZLA   J501563829 MANTECO",
+                        "monto": -1100000,
+                        "saldo": 15113292.55,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-27",
+                        "referencia": "092117818",
+                        "descripcion": "TRF VZLA   J501563829 MANTECO",
+                        "monto": -1700000,
+                        "saldo": 16213292.55,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-27",
+                        "referencia": "016356426",
+                        "descripcion": "TRF VZLA   J501563829 MANTECO",
+                        "monto": -1000000,
+                        "saldo": 17913292.55,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-27",
+                        "referencia": "091315114",
+                        "descripcion": "TRF VZLA   J501563829 MANTECO",
+                        "monto": -1800000,
+                        "saldo": 18913292.55,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-26",
+                        "referencia": "001845562",
+                        "descripcion": "TRF VZLA   J503748028 ES LA RE",
+                        "monto": -480663.77,
+                        "saldo": 20713292.55,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-26",
+                        "referencia": "029806391",
+                        "descripcion": "TRF BANESC V013433413 MARCOS Z",
+                        "monto": -281731.37,
+                        "saldo": 21193956.32,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-26",
+                        "referencia": "029806391",
+                        "descripcion": "COM TRF 029806391",
+                        "monto": -845.19,
+                        "saldo": 21475687.69,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-26",
+                        "referencia": "024574318",
+                        "descripcion": "TRF BANESC V013433413 MARCOS Z",
+                        "monto": -130614.44,
+                        "saldo": 21476532.88,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-26",
+                        "referencia": "024574318",
+                        "descripcion": "COM TRF 024574318",
+                        "monto": -391.84,
+                        "saldo": 21607147.32,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-26",
+                        "referencia": "089775916",
+                        "descripcion": "TRF PROVIN V012020569 ANTONIO",
+                        "monto": -1848706.8,
+                        "saldo": 21607539.16,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-26",
+                        "referencia": "089775916",
+                        "descripcion": "COM TRF 089775916",
+                        "monto": -5546.12,
+                        "saldo": 23456245.96,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-26",
+                        "referencia": "069732139",
+                        "descripcion": "TRF PROVIN V012020569 ANTONIO",
+                        "monto": -1848706.8,
+                        "saldo": 23461792.08,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-26",
+                        "referencia": "069732139",
+                        "descripcion": "COM TRF 069732139",
+                        "monto": -5546.12,
+                        "saldo": 25310498.88,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-26",
+                        "referencia": "066469149",
+                        "descripcion": "TRF BDT    V002727446 SERENO I",
+                        "monto": -554612.04,
+                        "saldo": 25316045,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-26",
+                        "referencia": "066469149",
+                        "descripcion": "COM TRF 066469149",
+                        "monto": -1663.84,
+                        "saldo": 25870657.04,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-25",
+                        "referencia": "036441964",
+                        "descripcion": "TRF VZLA   V024393337 BETZABET",
+                        "monto": 479733.12,
+                        "saldo": 25872320.88,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-11-25",
+                        "referencia": "020840109",
+                        "descripcion": "TRF PROVIN V016794019 PEDRO GA",
+                        "monto": -1000000,
+                        "saldo": 25392587.76,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-25",
+                        "referencia": "020840109",
+                        "descripcion": "COM TRF 020840109",
+                        "monto": -3000,
+                        "saldo": 26392587.76,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-25",
+                        "referencia": "034740779",
+                        "descripcion": "TRF BANESC V012536822 ZAPATA C",
+                        "monto": 646354.76,
+                        "saldo": 26395587.76,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-11-25",
+                        "referencia": "066427361",
+                        "descripcion": "TRF VZLA   J503748028 LA RECTA",
+                        "monto": -461281.85,
+                        "saldo": 25749233,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-25",
+                        "referencia": "034545622",
+                        "descripcion": "TRF BANESC J405262729 INTER CO",
+                        "monto": 2973312.1,
+                        "saldo": 26210514.85,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-11-25",
+                        "referencia": "076282345",
+                        "descripcion": "TRF BANESC V021125794 JUAN ISR",
+                        "monto": -1500000,
+                        "saldo": 23237202.75,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-25",
+                        "referencia": "076282345",
+                        "descripcion": "COM TRF 076282345",
+                        "monto": -4500,
+                        "saldo": 24737202.75,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-25",
+                        "referencia": "007923935",
+                        "descripcion": "TRF BANESC V021125794 JUAN ISR",
+                        "monto": -2500000,
+                        "saldo": 24741702.75,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-25",
+                        "referencia": "007923935",
+                        "descripcion": "COM TRF 007923935",
+                        "monto": -7500,
+                        "saldo": 27241702.75,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-24",
+                        "referencia": "495724510",
+                        "descripcion": "TRF PLAZA  V014582636 SEGOVIA",
+                        "monto": -2000000,
+                        "saldo": 27249202.75,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-24",
+                        "referencia": "430718031",
+                        "descripcion": "TRF PLAZA  V019576638 COLOMBO",
+                        "monto": -1000000,
+                        "saldo": 29249202.75,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-24",
+                        "referencia": "871412655",
+                        "descripcion": "TRF PLAZA  V019576638 COLOMBO",
+                        "monto": -1000000,
+                        "saldo": 30249202.75,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-24",
+                        "referencia": "034157822",
+                        "descripcion": "TRF BANESC J085074210 MIXTOLAR",
+                        "monto": 1570118.96,
+                        "saldo": 31249202.75,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-11-24",
+                        "referencia": "004072488",
+                        "descripcion": "TRF VZLA   J503748028 LA RECTA",
+                        "monto": -459911.35,
+                        "saldo": 29679083.79,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-23",
+                        "referencia": "078284371",
+                        "descripcion": "TRF BANESC J507010104 AGRILAN",
+                        "monto": -180180,
+                        "saldo": 30138995.14,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-23",
+                        "referencia": "021326197",
+                        "descripcion": "COM TRF 021326197",
+                        "monto": -1047.39,
+                        "saldo": 30319175.14,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-23",
+                        "referencia": "021326197",
+                        "descripcion": "TRF VZLA   V021296446 OSCAR ES",
+                        "monto": -349131.16,
+                        "saldo": 30320222.53,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-22",
+                        "referencia": "035902066",
+                        "descripcion": "TRF VZLA   V022263669 ENRIQUE",
+                        "monto": 606388.2,
+                        "saldo": 30669353.69,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-11-20",
+                        "referencia": "099767094",
+                        "descripcion": "TRF VZLA   V005926150 LEYBA CA",
+                        "monto": -2539057.67,
+                        "saldo": 30062965.49,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-20",
+                        "referencia": "099767094",
+                        "descripcion": "COM TRF 099767094",
+                        "monto": -7617.17,
+                        "saldo": 32602023.16,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-20",
+                        "referencia": "035800408",
+                        "descripcion": "TRF PROVIN V032809834 JOSE MON",
+                        "monto": -108533.85,
+                        "saldo": 32609640.33,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-20",
+                        "referencia": "035800408",
+                        "descripcion": "COM TRF 035800408",
+                        "monto": -325.6,
+                        "saldo": 32718174.18,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-20",
+                        "referencia": "022974731",
+                        "descripcion": "TRF PROVIN V010058290 ROMULO R",
+                        "monto": -96470.45,
+                        "saldo": 32718499.78,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-20",
+                        "referencia": "022974731",
+                        "descripcion": "COM TRF 022974731",
+                        "monto": -289.41,
+                        "saldo": 32814970.23,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-20",
+                        "referencia": "030088952",
+                        "descripcion": "COM TRF 030088952",
+                        "monto": -273.81,
+                        "saldo": 32906528.24,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-20",
+                        "referencia": "030088952",
+                        "descripcion": "TRF BANESC V013433413 MARCOS Z",
+                        "monto": -91268.6,
+                        "saldo": 32815259.64,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-20",
+                        "referencia": "045706450",
+                        "descripcion": "TRF VZLA   V030480437 ALEJANDR",
+                        "monto": -45938.31,
+                        "saldo": 32906802.05,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-20",
+                        "referencia": "045706450",
+                        "descripcion": "COM TRF 045706450",
+                        "monto": -137.81,
+                        "saldo": 32952740.36,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-20",
+                        "referencia": "007968656",
+                        "descripcion": "TRF MERCAN V017880004 ALEJANDR",
+                        "monto": -14700.26,
+                        "saldo": 32952878.17,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-20",
+                        "referencia": "007968656",
+                        "descripcion": "COM TRF 007968656",
+                        "monto": -44.1,
+                        "saldo": 32967578.43,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-20",
+                        "referencia": "033625136",
+                        "descripcion": "TRF BAMIGA V010776638 JOAN COL",
+                        "monto": -918766.2,
+                        "saldo": 32967622.53,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-20",
+                        "referencia": "033625136",
+                        "descripcion": "COM TRF 033625136",
+                        "monto": -2756.3,
+                        "saldo": 33886388.73,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-20",
+                        "referencia": "003072987",
+                        "descripcion": "TRF VZLA   V015906362 MARIA AR",
+                        "monto": -216828.82,
+                        "saldo": 33889145.03,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-20",
+                        "referencia": "003072987",
+                        "descripcion": "COM TRF 003072987",
+                        "monto": -650.49,
+                        "saldo": 34105973.85,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-20",
+                        "referencia": "089524889",
+                        "descripcion": "TRF BANESC V013433413 MARCOS Z",
+                        "monto": -41344.48,
+                        "saldo": 34106624.34,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-20",
+                        "referencia": "089524889",
+                        "descripcion": "COM TRF 089524889",
+                        "monto": -124.03,
+                        "saldo": 34147968.82,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-20",
+                        "referencia": "065344961",
+                        "descripcion": "TRF BANESC V013433413 MARCOS Z",
+                        "monto": -45938.31,
+                        "saldo": 34148092.85,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-20",
+                        "referencia": "065344961",
+                        "descripcion": "COM TRF 065344961",
+                        "monto": -137.81,
+                        "saldo": 34194031.16,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-20",
+                        "referencia": "094733072",
+                        "descripcion": "TRF BANESC V013433413 MARCOS Z",
+                        "monto": -36750.65,
+                        "saldo": 34194168.97,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-20",
+                        "referencia": "094733072",
+                        "descripcion": "COM TRF 094733072",
+                        "monto": -110.25,
+                        "saldo": 34230919.62,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-20",
+                        "referencia": "031616168",
+                        "descripcion": "TRF BANESC V013433413 MARCOS Z",
+                        "monto": -16537.79,
+                        "saldo": 34231029.87,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-20",
+                        "referencia": "031616168",
+                        "descripcion": "COM TRF 031616168",
+                        "monto": -49.61,
+                        "saldo": 34247567.66,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-19",
+                        "referencia": "056339080",
+                        "descripcion": "TRF BDT    C299651540 CONSEJO",
+                        "monto": 9177.75,
+                        "saldo": 34247617.27,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-11-19",
+                        "referencia": "019716387",
+                        "descripcion": "TRF BDT    C299651540 CONSEJO",
+                        "monto": 192732.77,
+                        "saldo": 34238439.52,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-11-19",
+                        "referencia": "074837767",
+                        "descripcion": "TRF VZLA   J313557021 FERRE HE",
+                        "monto": -33429.2,
+                        "saldo": 34045706.75,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-19",
+                        "referencia": "000579351",
+                        "descripcion": "TDY COM.P2P MERCAN 4145234342",
+                        "monto": -14,
+                        "saldo": 34079135.95,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-19",
+                        "referencia": "000579351",
+                        "descripcion": "TDY ENVIO A MERCAN 4145234342",
+                        "monto": -4588.88,
+                        "saldo": 34079149.95,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-19",
+                        "referencia": "000577684",
+                        "descripcion": "TDY COM.P2P PROVIN 4245238299",
+                        "monto": -82.59,
+                        "saldo": 34083738.83,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-19",
+                        "referencia": "000577684",
+                        "descripcion": "TDY ENVIO A PROVIN 4245238299",
+                        "monto": -27533.25,
+                        "saldo": 34083821.42,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-19",
+                        "referencia": "000577419",
+                        "descripcion": "TDY PAGO DE PLAZA  4245922188",
+                        "monto": -32112,
+                        "saldo": 34111354.67,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-19",
+                        "referencia": "000567775",
+                        "descripcion": "TDY COM.P2P VZLA   4245973555",
+                        "monto": -110.13,
+                        "saldo": 34143466.67,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-19",
+                        "referencia": "000567775",
+                        "descripcion": "TDY ENVIO A VZLA   4245973555",
+                        "monto": -36711,
+                        "saldo": 34143576.8,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-19",
+                        "referencia": "000562263",
+                        "descripcion": "TDY COM.P2P VZLA   4168520004",
+                        "monto": -27,
+                        "saldo": 34180287.8,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-19",
+                        "referencia": "000562263",
+                        "descripcion": "TDY ENVIO A VZLA   4168520004",
+                        "monto": -9000,
+                        "saldo": 34180314.8,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-19",
+                        "referencia": "000556234",
+                        "descripcion": "TDY COM.P2P VZLA   4145783176",
+                        "monto": -114.2,
+                        "saldo": 34189314.8,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-19",
+                        "referencia": "000556234",
+                        "descripcion": "TDY ENVIO A VZLA   4145783176",
+                        "monto": -38067.49,
+                        "saldo": 34189429,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-19",
+                        "referencia": "000555436",
+                        "descripcion": "TDY COM.P2P VZLA   4145309574",
+                        "monto": -276,
+                        "saldo": 34227496.49,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-19",
+                        "referencia": "000555436",
+                        "descripcion": "TDY ENVIO A VZLA   4145309574",
+                        "monto": -92000,
+                        "saldo": 34227772.49,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-19",
+                        "referencia": "000545042",
+                        "descripcion": "TDY COM.P2P VZLA   4268049721",
+                        "monto": -66.43,
+                        "saldo": 34319772.49,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-19",
+                        "referencia": "000545042",
+                        "descripcion": "TDY ENVIO A VZLA   4268049721",
+                        "monto": -22145,
+                        "saldo": 34319838.92,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-19",
+                        "referencia": "071250600",
+                        "descripcion": "TRF VZLA   V016737866 LILIANA",
+                        "monto": -466400,
+                        "saldo": 34341983.92,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-19",
+                        "referencia": "071250600",
+                        "descripcion": "COM TRF 071250600",
+                        "monto": -1399.2,
+                        "saldo": 34808383.92,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-18",
+                        "referencia": "000502986",
+                        "descripcion": "TDY COM.P2P VZLA   4120924498",
+                        "monto": -192.49,
+                        "saldo": 34809783.12,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-18",
+                        "referencia": "000502986",
+                        "descripcion": "TDY ENVIO A VZLA   4120924498",
+                        "monto": -64165.34,
+                        "saldo": 34809975.61,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-18",
+                        "referencia": "000498665",
+                        "descripcion": "TDY COM.P2P VZLA   4245930382",
+                        "monto": -51.14,
+                        "saldo": 34874140.95,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-18",
+                        "referencia": "000498665",
+                        "descripcion": "TDY ENVIO A VZLA   4245930382",
+                        "monto": -17049.65,
+                        "saldo": 34874192.09,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-18",
+                        "referencia": "050542901",
+                        "descripcion": "TRF BAMIGA V011879199 CARLOS S",
+                        "monto": 696652.25,
+                        "saldo": 34891241.74,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-11-18",
+                        "referencia": "000489379",
+                        "descripcion": "TDY COM.P2P VZLA   4245221244",
+                        "monto": -151.1,
+                        "saldo": 34194589.49,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-18",
+                        "referencia": "000489379",
+                        "descripcion": "TDY ENVIO A VZLA   4245221244",
+                        "monto": -50369.33,
+                        "saldo": 34194740.59,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-18",
+                        "referencia": "084624156",
+                        "descripcion": "TRF VZLA   V010845256 CARLOS C",
+                        "monto": 2317743.71,
+                        "saldo": 34245109.92,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-11-18",
+                        "referencia": "062830342",
+                        "descripcion": "TRF VZLA   V016737866 LILIANA",
+                        "monto": -932800,
+                        "saldo": 31927366.21,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-18",
+                        "referencia": "062830342",
+                        "descripcion": "COM TRF 062830342",
+                        "monto": -2798.4,
+                        "saldo": 32860166.21,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-18",
+                        "referencia": "000479301",
+                        "descripcion": "TDY COM.P2P BANESC 4145134915",
+                        "monto": -549.98,
+                        "saldo": 32862964.61,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-18",
+                        "referencia": "000479301",
+                        "descripcion": "TDY ENVIO A BANESC 4145134915",
+                        "monto": -183329.54,
+                        "saldo": 32863514.59,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-18",
+                        "referencia": "000477752",
+                        "descripcion": "TDY COM.P2P VZLA   4145420699",
+                        "monto": -83.87,
+                        "saldo": 33046844.13,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-18",
+                        "referencia": "000477752",
+                        "descripcion": "TDY ENVIO A VZLA   4145420699",
+                        "monto": -27957.75,
+                        "saldo": 33046928,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-18",
+                        "referencia": "057319163",
+                        "descripcion": "TRF PROVIN V012701824 MONICA C",
+                        "monto": -420000,
+                        "saldo": 33074885.75,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-18",
+                        "referencia": "057319163",
+                        "descripcion": "COM TRF 057319163",
+                        "monto": -1260,
+                        "saldo": 33494885.75,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-17",
+                        "referencia": "043187040",
+                        "descripcion": "TRF BANESC V013433413 MARCOS Z",
+                        "monto": -166666.52,
+                        "saldo": 33496145.75,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-17",
+                        "referencia": "043187040",
+                        "descripcion": "COM TRF 043187040",
+                        "monto": -500,
+                        "saldo": 33662812.27,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-17",
+                        "referencia": "056060481",
+                        "descripcion": "TRF BANESC V013433413 MARCOS Z",
+                        "monto": -175824,
+                        "saldo": 33663312.27,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-17",
+                        "referencia": "056060481",
+                        "descripcion": "COM TRF 056060481",
+                        "monto": -527.47,
+                        "saldo": 33839136.27,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-17",
+                        "referencia": "066521915",
+                        "descripcion": "TRF BANESC V013433413 MARCOS Z",
+                        "monto": -25641,
+                        "saldo": 33839663.74,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-17",
+                        "referencia": "066521915",
+                        "descripcion": "COM TRF 066521915",
+                        "monto": -76.92,
+                        "saldo": 33865304.74,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-17",
+                        "referencia": "000755899",
+                        "descripcion": "TRF BANESC V013433413 MARCOS Z",
+                        "monto": -749000,
+                        "saldo": 33865381.66,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-17",
+                        "referencia": "000755899",
+                        "descripcion": "COM TRF 000755899",
+                        "monto": -2247,
+                        "saldo": 34614381.66,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-17",
+                        "referencia": "050242750",
+                        "descripcion": "TRF BAMIGA V011879199 CARLOS S",
+                        "monto": 695968.16,
+                        "saldo": 34616628.66,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-11-17",
+                        "referencia": "000382237",
+                        "descripcion": "TDY COM.P2P PROVIN 4145671768",
+                        "monto": -14,
+                        "saldo": 33920660.5,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-17",
+                        "referencia": "000382237",
+                        "descripcion": "TDY ENVIO A PROVIN 4145671768",
+                        "monto": -3000,
+                        "saldo": 33920674.5,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-16",
+                        "referencia": "094560352",
+                        "descripcion": "TRF MERCAN V020654567 CHRISTIA",
+                        "monto": -822619.62,
+                        "saldo": 33923674.5,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-16",
+                        "referencia": "094560352",
+                        "descripcion": "COM TRF 094560352",
+                        "monto": -2467.86,
+                        "saldo": 34746294.12,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-16",
+                        "referencia": "000343923",
+                        "descripcion": "TDY COM.P2P B.PLUS 4266524070",
+                        "monto": -14,
+                        "saldo": 34748761.98,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-16",
+                        "referencia": "000343923",
+                        "descripcion": "TDY ENVIO A B.PLUS 4266524070",
+                        "monto": -800,
+                        "saldo": 34748775.98,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-16",
+                        "referencia": "000341635",
+                        "descripcion": "TDY COM.P2P B.PLUS 4266524070",
+                        "monto": -14,
+                        "saldo": 34749575.98,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-16",
+                        "referencia": "000341635",
+                        "descripcion": "TDY ENVIO A B.PLUS 4266524070",
+                        "monto": -800,
+                        "saldo": 34749589.98,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-16",
+                        "referencia": "000340654",
+                        "descripcion": "TDY COM.P2P TESORO 4244528425",
+                        "monto": -54.84,
+                        "saldo": 34750389.98,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-16",
+                        "referencia": "000340654",
+                        "descripcion": "TDY ENVIO A TESORO 4244528425",
+                        "monto": -18280.44,
+                        "saldo": 34750444.82,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-16",
+                        "referencia": "003352020",
+                        "descripcion": "COM TRF 003352020",
+                        "monto": -945,
+                        "saldo": 34768725.26,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-16",
+                        "referencia": "003352020",
+                        "descripcion": "TRF PROVIN V012701824 MONICA C",
+                        "monto": -315000,
+                        "saldo": 34769670.26,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-14",
+                        "referencia": "000144235",
+                        "descripcion": "TDY COM.P2P VZLA   4167545020",
+                        "monto": -600,
+                        "saldo": 35084670.26,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-14",
+                        "referencia": "000144235",
+                        "descripcion": "TDY ENVIO A VZLA   4167545020",
+                        "monto": -200000,
+                        "saldo": 35085270.26,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-14",
+                        "referencia": "000144166",
+                        "descripcion": "TDY COM.P2P BDT    4167545020",
+                        "monto": -14,
+                        "saldo": 35285270.26,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-14",
+                        "referencia": "075694916",
+                        "descripcion": "TRF BANESC V013433413 MARCOS Z",
+                        "monto": -18232.48,
+                        "saldo": 35285284.26,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-14",
+                        "referencia": "075694916",
+                        "descripcion": "COM TRF 075694916",
+                        "monto": -54.7,
+                        "saldo": 35303516.74,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-14",
+                        "referencia": "000143442",
+                        "descripcion": "TDY COM.P2P VZLA   4121847064",
+                        "monto": -2045.68,
+                        "saldo": 35303571.44,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-14",
+                        "referencia": "000143442",
+                        "descripcion": "TDY ENVIO A VZLA   4121847064",
+                        "monto": -681894.96,
+                        "saldo": 35305617.12,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-13",
+                        "referencia": "000106379",
+                        "descripcion": "TDY COM.P2P PROVIN 4145671768",
+                        "monto": -14,
+                        "saldo": 35987512.08,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-13",
+                        "referencia": "000106379",
+                        "descripcion": "TDY ENVIO A PROVIN 4145671768",
+                        "monto": -2300,
+                        "saldo": 35987526.08,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-13",
+                        "referencia": "000097883",
+                        "descripcion": "TDY COM.P2P VZLA   4245221244",
+                        "monto": -151.4,
+                        "saldo": 35989826.08,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-13",
+                        "referencia": "000097883",
+                        "descripcion": "TDY ENVIO A VZLA   4245221244",
+                        "monto": -50467.07,
+                        "saldo": 35989977.48,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-13",
+                        "referencia": "000093861",
+                        "descripcion": "TDY PAGO DE PLAZA  4245922188",
+                        "monto": -1824,
+                        "saldo": 36040444.55,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-13",
+                        "referencia": "000092220",
+                        "descripcion": "TDY COM.P2P BANESC 4245617129",
+                        "monto": -89.97,
+                        "saldo": 36042268.55,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-13",
+                        "referencia": "000092220",
+                        "descripcion": "TDY ENVIO A BANESC 4245617129",
+                        "monto": -29992.63,
+                        "saldo": 36042358.52,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-13",
+                        "referencia": "000083967",
+                        "descripcion": "TDY COM.P2P VZLA   4120963783",
+                        "monto": -218.78,
+                        "saldo": 36072351.15,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-13",
+                        "referencia": "000083967",
+                        "descripcion": "TDY ENVIO A VZLA   4120963783",
+                        "monto": -72929.94,
+                        "saldo": 36072569.93,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-13",
+                        "referencia": "028756750",
+                        "descripcion": "TRF BANESC V012536822 ZAPATA C",
+                        "monto": 391996.6,
+                        "saldo": 36145499.87,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-11-13",
+                        "referencia": "000068117",
+                        "descripcion": "TDY ENVIO A VZLA   4145783176",
+                        "monto": -190745,
+                        "saldo": 35754075.5,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-13",
+                        "referencia": "000068117",
+                        "descripcion": "TDY COM.P2P VZLA   4145783176",
+                        "monto": -572.23,
+                        "saldo": 35753503.27,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-13",
+                        "referencia": "000060733",
+                        "descripcion": "TDY COM.P2P PROVIN 4245292899",
+                        "monto": -246.13,
+                        "saldo": 35944820.5,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-13",
+                        "referencia": "000060733",
+                        "descripcion": "TDY ENVIO A PROVIN 4245292899",
+                        "monto": -82046.19,
+                        "saldo": 35945066.63,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-13",
+                        "referencia": "065260856",
+                        "descripcion": "TRF BDT    C299651540 CONSEJO",
+                        "monto": 2476174.18,
+                        "saldo": 36027112.82,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-11-13",
+                        "referencia": "064853668",
+                        "descripcion": "TRF BDT    C299651540 CONSEJO",
+                        "monto": 2476174.18,
+                        "saldo": 33550938.64,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-11-13",
+                        "referencia": "015768363",
+                        "descripcion": "TRF BDT    C299651540 CONSEJO",
+                        "monto": 2476174.18,
+                        "saldo": 31074764.46,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-11-13",
+                        "referencia": "098090275",
+                        "descripcion": "TRF BDT    C299651540 CONSEJO",
+                        "monto": 2476174.18,
+                        "saldo": 28598590.28,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-11-13",
+                        "referencia": "080915425",
+                        "descripcion": "TRF BDT    C299651540 CONSEJO",
+                        "monto": 2476174.18,
+                        "saldo": 26122416.1,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-11-13",
+                        "referencia": "093428177",
+                        "descripcion": "TRF BDT    C299651540 CONSEJO",
+                        "monto": 2476174.18,
+                        "saldo": 23646241.92,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-11-13",
+                        "referencia": "082809585",
+                        "descripcion": "TRF BDT    C299651540 CONSEJO",
+                        "monto": 2476174.18,
+                        "saldo": 21170067.74,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-11-13",
+                        "referencia": "086840632",
+                        "descripcion": "TRF BDT    C299651540 CONSEJO",
+                        "monto": 2476174.18,
+                        "saldo": 18693893.56,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-11-13",
+                        "referencia": "071685048",
+                        "descripcion": "TRF BDT    C299651540 CONSEJO",
+                        "monto": 2476174.18,
+                        "saldo": 16217719.38,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-11-13",
+                        "referencia": "021998766",
+                        "descripcion": "TRF VZLA   V007444587 SORAYA V",
+                        "monto": -1859000,
+                        "saldo": 13741545.2,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-13",
+                        "referencia": "021998766",
+                        "descripcion": "COM TRF 021998766",
+                        "monto": -5577,
+                        "saldo": 15600545.2,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-13",
+                        "referencia": "003580701",
+                        "descripcion": "COM TRF 003580701",
+                        "monto": -10500,
+                        "saldo": 19106122.2,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-13",
+                        "referencia": "003580701",
+                        "descripcion": "TRF VZLA   V007444587 SORAYA V",
+                        "monto": -3500000,
+                        "saldo": 15606122.2,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-13",
+                        "referencia": "000024776",
+                        "descripcion": "TDY COM.P2P VZLA   4245965150",
+                        "monto": -185.97,
+                        "saldo": 19116622.2,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-13",
+                        "referencia": "000024776",
+                        "descripcion": "TDY ENVIO A VZLA   4245965150",
+                        "monto": -61990.16,
+                        "saldo": 19116808.17,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-12",
+                        "referencia": "062829227",
+                        "descripcion": "TRF BANESC V013526532 CHENG LI",
+                        "monto": 2300000,
+                        "saldo": 19178798.33,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-11-12",
+                        "referencia": "028086146",
+                        "descripcion": "TRF BANESC J404269959 INVERSIO",
+                        "monto": 1872181,
+                        "saldo": 16878798.33,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-11-12",
+                        "referencia": "098834512",
+                        "descripcion": "TRF BANESC V020009254 FRANZULL",
+                        "monto": -2677869,
+                        "saldo": 15006617.33,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-12",
+                        "referencia": "098834512",
+                        "descripcion": "COM TRF 098834512",
+                        "monto": -8033.61,
+                        "saldo": 17684486.33,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-12",
+                        "referencia": "040055472",
+                        "descripcion": "TRF BANESC V020009254 FRANZULL",
+                        "monto": -2102869.01,
+                        "saldo": 17692519.94,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-12",
+                        "referencia": "040055472",
+                        "descripcion": "COM TRF 040055472",
+                        "monto": -6308.61,
+                        "saldo": 19795388.95,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-12",
+                        "referencia": "000958984",
+                        "descripcion": "TDY COM.P2P B.EXTE 4145018124",
+                        "monto": -14,
+                        "saldo": 19801697.56,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-12",
+                        "referencia": "000958984",
+                        "descripcion": "TDY ENVIO A B.EXTE 4145018124",
+                        "monto": -3319.33,
+                        "saldo": 19801711.56,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-12",
+                        "referencia": "000953804",
+                        "descripcion": "TDY COM.P2P B.EXTE 4145018124",
+                        "monto": -14,
+                        "saldo": 19805030.89,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-12",
+                        "referencia": "000953804",
+                        "descripcion": "TDY ENVIO A B.EXTE 4145018124",
+                        "monto": -1419.98,
+                        "saldo": 19805044.89,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-11",
+                        "referencia": "000896996",
+                        "descripcion": "TDY ENVIO A BANESC 4245201338",
+                        "monto": -36064.8,
+                        "saldo": 19806573.06,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-11",
+                        "referencia": "000896996",
+                        "descripcion": "TDY COM.P2P BANESC 4245201338",
+                        "monto": -108.19,
+                        "saldo": 19806464.87,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-11",
+                        "referencia": "000887010",
+                        "descripcion": "TDY COM.P2P MERCAN 4145234342",
+                        "monto": -14,
+                        "saldo": 19842637.86,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-11",
+                        "referencia": "000887010",
+                        "descripcion": "TDY ENVIO A MERCAN 4145234342",
+                        "monto": -4508.09,
+                        "saldo": 19842651.86,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-10",
+                        "referencia": "000834932",
+                        "descripcion": "TDY COM.P2P VZLA   4142616509",
+                        "monto": -750,
+                        "saldo": 19847159.95,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-10",
+                        "referencia": "000834932",
+                        "descripcion": "TDY ENVIO A VZLA   4142616509",
+                        "monto": -250000,
+                        "saldo": 19847909.95,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-10",
+                        "referencia": "043451723",
+                        "descripcion": "TRF BANESC V013433413 MARCOS Z",
+                        "monto": -24131.17,
+                        "saldo": 20097909.95,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-10",
+                        "referencia": "043451723",
+                        "descripcion": "COM TRF 043451723",
+                        "monto": -72.39,
+                        "saldo": 20122041.12,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-10",
+                        "referencia": "000083933",
+                        "descripcion": "TRF BANESC V013652791 JOSE ROD",
+                        "monto": -179854.1,
+                        "saldo": 20122113.51,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-10",
+                        "referencia": "000083933",
+                        "descripcion": "COM TRF 000083933",
+                        "monto": -539.56,
+                        "saldo": 20301967.61,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-10",
+                        "referencia": "000811032",
+                        "descripcion": "TDY COM.P2P VZLA   4245930382",
+                        "monto": -32.1,
+                        "saldo": 20302507.17,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-10",
+                        "referencia": "000811032",
+                        "descripcion": "TDY ENVIO A VZLA   4245930382",
+                        "monto": -10701.32,
+                        "saldo": 20302539.27,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-10",
+                        "referencia": "026369648",
+                        "descripcion": "TRF BANESC INTER CONCRETO C.A.",
+                        "monto": 5206072.18,
+                        "saldo": 20313240.59,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-11-09",
+                        "referencia": "000777849",
+                        "descripcion": "TDY COM.P2P BNC    4120589479",
+                        "monto": -185.79,
+                        "saldo": 15107168.41,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-09",
+                        "referencia": "000777849",
+                        "descripcion": "TDY ENVIO A BNC    4120589479",
+                        "monto": -61930.14,
+                        "saldo": 15107354.2,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-09",
+                        "referencia": "096249509",
+                        "descripcion": "TRF BANESC V013433413 MARCOS Z",
+                        "monto": -361034.78,
+                        "saldo": 15169284.34,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-09",
+                        "referencia": "096249509",
+                        "descripcion": "COM TRF 096249509",
+                        "monto": -1083.1,
+                        "saldo": 15530319.12,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-09",
+                        "referencia": "044649843",
+                        "descripcion": "TRF BANESC V013433413 MARCOS Z",
+                        "monto": -1042094.77,
+                        "saldo": 15531402.22,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-09",
+                        "referencia": "044649843",
+                        "descripcion": "COM TRF 044649843",
+                        "monto": -3126.28,
+                        "saldo": 16573496.99,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-09",
+                        "referencia": "000760022",
+                        "descripcion": "TDY COM.P2P TESORO 4244528425",
+                        "monto": -51.77,
+                        "saldo": 16576623.27,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-09",
+                        "referencia": "000760022",
+                        "descripcion": "TDY ENVIO A TESORO 4244528425",
+                        "monto": -17259.66,
+                        "saldo": 16576675.04,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-09",
+                        "referencia": "077576637",
+                        "descripcion": "TRF VZLA   VENSUR 17575 CA",
+                        "monto": 2324624.2,
+                        "saldo": 16593934.7,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-11-09",
+                        "referencia": "092578860",
+                        "descripcion": "COM TRF 092578860",
+                        "monto": -2154.09,
+                        "saldo": 14987341.14,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-09",
+                        "referencia": "092578860",
+                        "descripcion": "TRF BNC    V026059798 LEANDRO",
+                        "monto": -718030.64,
+                        "saldo": 14269310.5,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-09",
+                        "referencia": "069210980",
+                        "descripcion": "TRF BNC    V017329627 JAIBER D",
+                        "monto": -448769.15,
+                        "saldo": 14989495.23,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-09",
+                        "referencia": "069210980",
+                        "descripcion": "COM TRF 069210980",
+                        "monto": -1346.31,
+                        "saldo": 15438264.38,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-09",
+                        "referencia": "000744307",
+                        "descripcion": "TDY COM.P2P BANESC 4145134915",
+                        "monto": -538.52,
+                        "saldo": 15439610.69,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-09",
+                        "referencia": "000744307",
+                        "descripcion": "TDY ENVIO A BANESC 4145134915",
+                        "monto": -179507.66,
+                        "saldo": 15440149.21,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-09",
+                        "referencia": "000717649",
+                        "descripcion": "TDY COM.P2P VZLA   4120668814",
+                        "monto": -16.5,
+                        "saldo": 15619656.87,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-09",
+                        "referencia": "000717649",
+                        "descripcion": "TDY ENVIO A VZLA   4120668814",
+                        "monto": -5500,
+                        "saldo": 15619673.37,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-09",
+                        "referencia": "021075102",
+                        "descripcion": "TRF BANESC V008033514 ORANGEL",
+                        "monto": -632764.5,
+                        "saldo": 15625173.37,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-09",
+                        "referencia": "021075102",
+                        "descripcion": "COM TRF 021075102",
+                        "monto": -1898.29,
+                        "saldo": 16257937.87,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-09",
+                        "referencia": "003947246",
+                        "descripcion": "TRF BAMIGA V010776638 JOAN COL",
+                        "monto": -807784.47,
+                        "saldo": 16259836.16,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-09",
+                        "referencia": "003947246",
+                        "descripcion": "COM TRF 003947246",
+                        "monto": -2423.35,
+                        "saldo": 17067620.63,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-07",
+                        "referencia": "000589420",
+                        "descripcion": "TDY ENVIO A PLAZA  4220092158",
+                        "monto": -5000,
+                        "saldo": 17070043.98,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-07",
+                        "referencia": "000578633",
+                        "descripcion": "TDY COM.P2P PROVIN 4145671768",
+                        "monto": -21.9,
+                        "saldo": 17075043.98,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-07",
+                        "referencia": "000578633",
+                        "descripcion": "TDY ENVIO A PROVIN 4145671768",
+                        "monto": -7300,
+                        "saldo": 17075065.88,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-07",
+                        "referencia": "024674485",
+                        "descripcion": "TRF PROVIN J410529644 SPECIALI",
+                        "monto": -484623.05,
+                        "saldo": 17082365.88,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-07",
+                        "referencia": "000555217",
+                        "descripcion": "TDY COM.P2P MERCAN 4166414862",
+                        "monto": -35.47,
+                        "saldo": 17566988.93,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-07",
+                        "referencia": "000555217",
+                        "descripcion": "TDY ENVIO A MERCAN 4166414862",
+                        "monto": -11825.23,
+                        "saldo": 17567024.4,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-06",
+                        "referencia": "000537552",
+                        "descripcion": "TDY COM.P2P B.PLUS 4245173713",
+                        "monto": -40.5,
+                        "saldo": 17578849.63,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-06",
+                        "referencia": "000537552",
+                        "descripcion": "TDY ENVIO A B.PLUS 4245173713",
+                        "monto": -13500,
+                        "saldo": 17578890.13,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-06",
+                        "referencia": "068776188",
+                        "descripcion": "TRF PROVIN V026798564 YONNY EN",
+                        "monto": 1006345.57,
+                        "saldo": 17592390.13,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-11-06",
+                        "referencia": "001364584",
+                        "descripcion": "TRF BANESC V016795192 QUIROZ C",
+                        "monto": 1021579.65,
+                        "saldo": 16586044.56,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-11-06",
+                        "referencia": "000506001",
+                        "descripcion": "TDY COM.P2P BANESC 4245476234",
+                        "monto": -80.65,
+                        "saldo": 15564464.91,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-06",
+                        "referencia": "000506001",
+                        "descripcion": "TDY ENVIO A BANESC 4245476234",
+                        "monto": -26883.67,
+                        "saldo": 15564545.56,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-06",
+                        "referencia": "107216228",
+                        "descripcion": "TDY RECIB DE PROVIN 4164576159",
+                        "monto": 162931.2,
+                        "saldo": 15591429.23,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-11-06",
+                        "referencia": "046384914",
+                        "descripcion": "TRF BNC    V016737370 GOMEZ CH",
+                        "monto": -1000000,
+                        "saldo": 15428498.03,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-06",
+                        "referencia": "046384914",
+                        "descripcion": "COM TRF 046384914",
+                        "monto": -3000,
+                        "saldo": 16428498.03,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-06",
+                        "referencia": "952025879",
+                        "descripcion": "TDY RECIB DE PROVIN 4143874018",
+                        "monto": 156350.18,
+                        "saldo": 16431498.03,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-11-06",
+                        "referencia": "018246941",
+                        "descripcion": "TRF VZLA   C402336810 COMUNA E",
+                        "monto": 4411611.07,
+                        "saldo": 16275147.85,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-11-06",
+                        "referencia": "000455147",
+                        "descripcion": "TDY COM.P2P MERCAN 4166414862",
+                        "monto": -24.41,
+                        "saldo": 11863536.78,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-06",
+                        "referencia": "000455147",
+                        "descripcion": "TDY ENVIO A MERCAN 4166414862",
+                        "monto": -8139.56,
+                        "saldo": 11863561.19,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-06",
+                        "referencia": "000455061",
+                        "descripcion": "TDY COM.P2P MERCAN 4166414862",
+                        "monto": -66.41,
+                        "saldo": 11871700.75,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-06",
+                        "referencia": "000455061",
+                        "descripcion": "TDY ENVIO A MERCAN 4166414862",
+                        "monto": -22138.62,
+                        "saldo": 11871767.16,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-05",
+                        "referencia": "047747586",
+                        "descripcion": "TRF BAMIGA V020350160 AIZQUELL",
+                        "monto": 530326.4,
+                        "saldo": 11893905.78,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-11-05",
+                        "referencia": "000734462",
+                        "descripcion": "TRF V.CRED V020350160 AIZQUELL",
+                        "monto": 1500000,
+                        "saldo": 11363579.38,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-11-05",
+                        "referencia": "920571307",
+                        "descripcion": "TDY RECIB DE VZLA   4245897083",
+                        "monto": 167273.29,
+                        "saldo": 9863579.38,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-11-05",
+                        "referencia": "096563356",
+                        "descripcion": "TRF BANESC V013346331 ALDAZORO",
+                        "monto": 154444,
+                        "saldo": 9696306.09,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-11-05",
+                        "referencia": "000611912",
+                        "descripcion": "TRF V.CRED V020350160 AIZQUELL",
+                        "monto": 10000,
+                        "saldo": 9541862.09,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-11-05",
+                        "referencia": "933134196",
+                        "descripcion": "TDY RECIB DE MERCAN 4140562038",
+                        "monto": 139766.97,
+                        "saldo": 9531862.09,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-11-05",
+                        "referencia": "932999365",
+                        "descripcion": "TDY RECIB DE MERCAN 4167408998",
+                        "monto": 136249.32,
+                        "saldo": 9392095.12,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-11-05",
+                        "referencia": "091182700",
+                        "descripcion": "COM TRF 091182700",
+                        "monto": -93.96,
+                        "saldo": 9287166.87,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-05",
+                        "referencia": "091182700",
+                        "descripcion": "TRF BANESC V011791229 ELI SALO",
+                        "monto": -31321.07,
+                        "saldo": 9255845.8,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-05",
+                        "referencia": "000376858",
+                        "descripcion": "TDY COM.P2P MERCAN 4166414862",
+                        "monto": -51.36,
+                        "saldo": 9287260.83,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-05",
+                        "referencia": "000376858",
+                        "descripcion": "TDY ENVIO A MERCAN 4166414862",
+                        "monto": -17122.08,
+                        "saldo": 9287312.19,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-04",
+                        "referencia": "727057008",
+                        "descripcion": "TDY RECIB DE PROVIN 4164576159",
+                        "monto": 157362.56,
+                        "saldo": 9304434.27,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-11-04",
+                        "referencia": "909468295",
+                        "descripcion": "TDY RECIB DE VZLA   4123876355",
+                        "monto": 144725.32,
+                        "saldo": 9147071.71,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-11-04",
+                        "referencia": "723259216",
+                        "descripcion": "TDY RECIB DE PROVIN 4164576159",
+                        "monto": 160208.35,
+                        "saldo": 9002346.39,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-11-04",
+                        "referencia": "000318858",
+                        "descripcion": "TDY COM.P2P VZLA   4245930382",
+                        "monto": -17.91,
+                        "saldo": 8842138.04,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-04",
+                        "referencia": "000318858",
+                        "descripcion": "TDY ENVIO A VZLA   4245930382",
+                        "monto": -5970.41,
+                        "saldo": 8842155.95,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-04",
+                        "referencia": "000305592",
+                        "descripcion": "TDY COM.P2P VZLA   4125128018",
+                        "monto": -179.11,
+                        "saldo": 8848126.36,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-04",
+                        "referencia": "000305592",
+                        "descripcion": "TDY ENVIO A VZLA   4125128018",
+                        "monto": -59704.06,
+                        "saldo": 8848305.47,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-04",
+                        "referencia": "047402600",
+                        "descripcion": "TRF BAMIGA V011879199 CARLOS S",
+                        "monto": 678845.15,
+                        "saldo": 8908009.53,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-11-03",
+                        "referencia": "000285622",
+                        "descripcion": "TDY COM.P2P B.EXTE 4145018124",
+                        "monto": -14,
+                        "saldo": 8229164.38,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-03",
+                        "referencia": "000285622",
+                        "descripcion": "TDY ENVIO A B.EXTE 4145018124",
+                        "monto": -2664.41,
+                        "saldo": 8229178.38,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-03",
+                        "referencia": "000264894",
+                        "descripcion": "TDY ENVIO A BANESC 4128494115",
+                        "monto": -178221.08,
+                        "saldo": 8232377.45,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-03",
+                        "referencia": "000264894",
+                        "descripcion": "TDY COM.P2P BANESC 4128494115",
+                        "monto": -534.66,
+                        "saldo": 8231842.79,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-03",
+                        "referencia": "949785884",
+                        "descripcion": "TDY RECIB DE BNC    4264368087",
+                        "monto": 60439,
+                        "saldo": 8410598.53,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-11-03",
+                        "referencia": "949542913",
+                        "descripcion": "TDY RECIB DE BNC    4245051136",
+                        "monto": 159334.3,
+                        "saldo": 8350159.53,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-11-02",
+                        "referencia": "000209960",
+                        "descripcion": "TDY COM.P2P MERCAN 4166414862",
+                        "monto": -14,
+                        "saldo": 8190825.23,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-02",
+                        "referencia": "000209960",
+                        "descripcion": "TDY ENVIO A MERCAN 4166414862",
+                        "monto": -2557.53,
+                        "saldo": 8190839.23,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-02",
+                        "referencia": "000209815",
+                        "descripcion": "TDY COM.P2P VZLA   4143517180",
+                        "monto": -18,
+                        "saldo": 8193396.76,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-02",
+                        "referencia": "000209815",
+                        "descripcion": "TDY ENVIO A VZLA   4143517180",
+                        "monto": -6000,
+                        "saldo": 8193414.76,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-02",
+                        "referencia": "520500497",
+                        "descripcion": "TRF PLAZA  V014068090 VAZQUEZ",
+                        "monto": -889575.4,
+                        "saldo": 8199414.76,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-02",
+                        "referencia": "011565636",
+                        "descripcion": "TRF BANESC V013433413 MARCOS Z",
+                        "monto": -20000,
+                        "saldo": 9088990.16,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-02",
+                        "referencia": "011565636",
+                        "descripcion": "COM TRF 011565636",
+                        "monto": -60,
+                        "saldo": 9108990.16,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-02",
+                        "referencia": "055452291",
+                        "descripcion": "TRF MERCAN V013644773 AGUILAR",
+                        "monto": 69053.29,
+                        "saldo": 9109050.16,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-11-02",
+                        "referencia": "066505773",
+                        "descripcion": "TRF BANESC V013433413 MARCOS Z",
+                        "monto": -8896,
+                        "saldo": 9039996.87,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-02",
+                        "referencia": "066505773",
+                        "descripcion": "COM TRF 066505773",
+                        "monto": -26.69,
+                        "saldo": 9048892.87,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-02",
+                        "referencia": "075682264",
+                        "descripcion": "TRF PLAZA  V014068090 VAZQUEZ",
+                        "monto": -26255,
+                        "saldo": 9048919.56,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-02",
+                        "referencia": "068057836",
+                        "descripcion": "TRF PROVIN V020021934 GUBIANGE",
+                        "monto": 97820,
+                        "saldo": 9075174.56,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-11-01",
+                        "referencia": "000069746",
+                        "descripcion": "TDY COM.P2P B.PLUS 4266524070",
+                        "monto": -69,
+                        "saldo": 8977354.56,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-01",
+                        "referencia": "000069746",
+                        "descripcion": "TDY ENVIO A B.PLUS 4266524070",
+                        "monto": -23000,
+                        "saldo": 8977423.56,
+                        "tipo": "Débito"
+                    }
+                ]
+            }
+        ]
+    },
+    "BANCAMIGA": {
+        "cargas": [
+            {
+                "archivo": "ed97f27993decb5e54e2434199233044.xls",
+                "extension": "xls",
+                "nombre_original": "BANCAMIGA.xls",
+                "desde": "2026-12-01",
+                "hasta": "2026-12-11",
+                "cargado_en": "2026-12-11T13:06:50+00:00",
+                "movimientos": [
+                    {
+                        "fecha": "2026-12-01",
+                        "referencia": "'20254572",
+                        "descripcion": "NC Credito Inmediato",
+                        "monto": 5000000,
+                        "saldo": 5366693.27,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-12-01",
+                        "referencia": "'53358402",
+                        "descripcion": "ND Credito Inmediato Dist Cliente",
+                        "monto": -3759280,
+                        "saldo": 1607413.27,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-01",
+                        "referencia": "'53358402",
+                        "descripcion": "Comisión Crédito Inmediato",
+                        "monto": -11277.84,
+                        "saldo": 1596135.43,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-01",
+                        "referencia": "'53359953",
+                        "descripcion": "ND Credito Inmediato Dist Cliente",
+                        "monto": -1000000,
+                        "saldo": 596135.43,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-01",
+                        "referencia": "'53359953",
+                        "descripcion": "Comisión Crédito Inmediato",
+                        "monto": -3000,
+                        "saldo": 593135.43,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-01",
+                        "referencia": "'53420334",
+                        "descripcion": "ND Credito Inmediato Dist Cliente",
+                        "monto": -96333.45,
+                        "saldo": 496801.98,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-01",
+                        "referencia": "'53420334",
+                        "descripcion": "Comisión Crédito Inmediato",
+                        "monto": -289,
+                        "saldo": 496512.98,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-01",
+                        "referencia": "'53421860",
+                        "descripcion": "ND Credito Inmediato Dist Cliente",
+                        "monto": -49907.7,
+                        "saldo": 446605.28,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-01",
+                        "referencia": "'53421860",
+                        "descripcion": "Comisión Crédito Inmediato",
+                        "monto": -149.72,
+                        "saldo": 446455.56,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-01",
+                        "referencia": "'1343331282",
+                        "descripcion": "Consumo Masterdebit Nacional - GRUPO YEM CCS NOROESTE VEN",
+                        "monto": -22320.08,
+                        "saldo": 424135.48,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-01",
+                        "referencia": "'53437897",
+                        "descripcion": "ND Credito Inmediato Dist Cliente",
+                        "monto": -175097.05,
+                        "saldo": 249038.43,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-01",
+                        "referencia": "'53437897",
+                        "descripcion": "Comisión Crédito Inmediato",
+                        "monto": -525.29,
+                        "saldo": 248513.14,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-02",
+                        "referencia": "'53657772",
+                        "descripcion": "ND Credito Inmediato Dist Cliente",
+                        "monto": -89187.33,
+                        "saldo": 159325.81,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-02",
+                        "referencia": "'53657772",
+                        "descripcion": "Comisión Crédito Inmediato",
+                        "monto": -267.56,
+                        "saldo": 159058.25,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-02",
+                        "referencia": "'53658663",
+                        "descripcion": "ND Credito Inmediato Dist Cliente",
+                        "monto": -92851.51,
+                        "saldo": 66206.74,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-02",
+                        "referencia": "'53658663",
+                        "descripcion": "Comisión Crédito Inmediato",
+                        "monto": -278.55,
+                        "saldo": 65928.19,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-02",
+                        "referencia": "'1139128",
+                        "descripcion": "Pago de intereses",
+                        "monto": 51582.55,
+                        "saldo": 117510.74,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-12-02",
+                        "referencia": "'1139130",
+                        "descripcion": "Impuesto Sobre la Renta",
+                        "monto": -2579.12,
+                        "saldo": 114931.62,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-04",
+                        "referencia": "'1355260941",
+                        "descripcion": "Consumo Masterdebit Nacional - GRUPO YEM CCS NOROESTE VEN",
+                        "monto": -21516.9,
+                        "saldo": 93414.72,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-05",
+                        "referencia": "'1357604639",
+                        "descripcion": "Consumo Masterdebit Nacional - ESTACION SAN LUIS DEL LARA VEN",
+                        "monto": -4250,
+                        "saldo": 89164.72,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-05",
+                        "referencia": "'1358001297",
+                        "descripcion": "ND Consumo Masterdebit Propio Nacional - FERRETERIA EPA CA VALENCIA VEN",
+                        "monto": -13680.09,
+                        "saldo": 75484.63,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-05",
+                        "referencia": "'1358661965",
+                        "descripcion": "Consumo Masterdebit Nacional - BODEG LLAN MARKET TRIN CCS NOROESTE VEN",
+                        "monto": -30890.2,
+                        "saldo": 44594.43,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-07",
+                        "referencia": "'81148897149",
+                        "descripcion": "ND Transf. Terc. Otros Bancos P2C",
+                        "monto": -40000,
+                        "saldo": 4594.43,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-07",
+                        "referencia": "'20452641",
+                        "descripcion": "NC Credito Inmediato",
+                        "monto": 5000000,
+                        "saldo": 5004594.43,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-12-07",
+                        "referencia": "'83319906127",
+                        "descripcion": "ND Transf. Terc. Otros Bancos P2C",
+                        "monto": -100000,
+                        "saldo": 4904594.43,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-07",
+                        "referencia": "'54702998",
+                        "descripcion": "ND Credito Inmediato Dist Cliente",
+                        "monto": -1038800,
+                        "saldo": 3865794.43,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-07",
+                        "referencia": "'54702998",
+                        "descripcion": "Comisión Crédito Inmediato",
+                        "monto": -3116.4,
+                        "saldo": 3862678.03,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-07",
+                        "referencia": "'54703871",
+                        "descripcion": "ND Credito Inmediato Dist Cliente",
+                        "monto": -1050000,
+                        "saldo": 2812678.03,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-07",
+                        "referencia": "'54703871",
+                        "descripcion": "Comisión Crédito Inmediato",
+                        "monto": -3150,
+                        "saldo": 2809528.03,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-07",
+                        "referencia": "'54704598",
+                        "descripcion": "ND Credito Inmediato Dist Cliente",
+                        "monto": -1241200,
+                        "saldo": 1568328.03,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-07",
+                        "referencia": "'54704598",
+                        "descripcion": "Comisión Crédito Inmediato",
+                        "monto": -3723.6,
+                        "saldo": 1564604.43,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-07",
+                        "referencia": "'54747603",
+                        "descripcion": "ND Credito Inmediato Dist Cliente",
+                        "monto": -315176.02,
+                        "saldo": 1249428.41,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-07",
+                        "referencia": "'54747603",
+                        "descripcion": "Comisión Crédito Inmediato",
+                        "monto": -945.52,
+                        "saldo": 1248482.89,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-07",
+                        "referencia": "'54747989",
+                        "descripcion": "ND Credito Inmediato Dist Cliente",
+                        "monto": -315176.02,
+                        "saldo": 933306.87,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-07",
+                        "referencia": "'54747989",
+                        "descripcion": "Comisión Crédito Inmediato",
+                        "monto": -945.52,
+                        "saldo": 932361.35,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-07",
+                        "referencia": "'54749335",
+                        "descripcion": "ND Credito Inmediato Dist Cliente",
+                        "monto": -24345.1,
+                        "saldo": 908016.25,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-07",
+                        "referencia": "'54749335",
+                        "descripcion": "Comisión Crédito Inmediato",
+                        "monto": -73.03,
+                        "saldo": 907943.22,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-07",
+                        "referencia": "'309513",
+                        "descripcion": "NC Credito Inmediato",
+                        "monto": 315176.02,
+                        "saldo": 1223119.24,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-12-08",
+                        "referencia": "'20495429",
+                        "descripcion": "Entradas de Fondos BCV",
+                        "monto": 6000000,
+                        "saldo": 7223119.24,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-12-08",
+                        "referencia": "'1369162542",
+                        "descripcion": "Consumo Masterdebit Nacional - E SERVICIO LAS TRINITA CCS NOROESTE VEN",
+                        "monto": -18270.73,
+                        "saldo": 7204848.51,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-08",
+                        "referencia": "'1369751956",
+                        "descripcion": "Consumo Masterdebit Nacional - E SERVICIO LAS TRINITA CCS NOROESTE VEN",
+                        "monto": -19207.69,
+                        "saldo": 7185640.82,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-08",
+                        "referencia": "'165917638846",
+                        "descripcion": "ND Transf. Terc. Otros Bancos P2C",
+                        "monto": -50000,
+                        "saldo": 7135640.82,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-10",
+                        "referencia": "'55307809",
+                        "descripcion": "ND Credito Inmediato Dist Cliente",
+                        "monto": -100000,
+                        "saldo": 7035640.82,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-10",
+                        "referencia": "'55307809",
+                        "descripcion": "Comisión Crédito Inmediato",
+                        "monto": -300,
+                        "saldo": 7035340.82,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-10",
+                        "referencia": "'55320640",
+                        "descripcion": "ND Credito Inmediato Dist Cliente",
+                        "monto": -3753614.8,
+                        "saldo": 3281726.02,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-10",
+                        "referencia": "'55320640",
+                        "descripcion": "Comisión Crédito Inmediato",
+                        "monto": -11260.84,
+                        "saldo": 3270465.18,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-10",
+                        "referencia": "'1376307787",
+                        "descripcion": "Transf. Internet Terceros",
+                        "monto": -372876.51,
+                        "saldo": 2897588.67,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-10",
+                        "referencia": "'55367626",
+                        "descripcion": "ND Credito Inmediato Dist Cliente",
+                        "monto": -1053034.95,
+                        "saldo": 1844553.72,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-10",
+                        "referencia": "'55367626",
+                        "descripcion": "Comisión Crédito Inmediato",
+                        "monto": -3159.1,
+                        "saldo": 1841394.62,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-10",
+                        "referencia": "'20576049",
+                        "descripcion": "Entradas de Fondos BCV",
+                        "monto": 8000000,
+                        "saldo": 9841394.62,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-12-10",
+                        "referencia": "'439575",
+                        "descripcion": "Pago mixto nomina",
+                        "monto": -724335.19,
+                        "saldo": 9117059.43,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-10",
+                        "referencia": "'439575",
+                        "descripcion": "Pago mixto nomina",
+                        "monto": -203042.08,
+                        "saldo": 8914017.35,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-10",
+                        "referencia": "'439575",
+                        "descripcion": "Comisión servicio pago de nomina",
+                        "monto": -1810.83,
+                        "saldo": 8912206.52,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-10",
+                        "referencia": "'439575",
+                        "descripcion": "Comisión servicio pago de nomina",
+                        "monto": -507.6,
+                        "saldo": 8911698.92,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-10",
+                        "referencia": "'55419404",
+                        "descripcion": "ND Credito Inmediato Dist Cliente",
+                        "monto": -70380.28,
+                        "saldo": 8841318.64,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-10",
+                        "referencia": "'55419404",
+                        "descripcion": "Comisión Crédito Inmediato",
+                        "monto": -211.14,
+                        "saldo": 8841107.5,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-10",
+                        "referencia": "'55421474",
+                        "descripcion": "ND Credito Inmediato Dist Cliente",
+                        "monto": -127660.11,
+                        "saldo": 8713447.39,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-10",
+                        "referencia": "'55421474",
+                        "descripcion": "Comisión Crédito Inmediato",
+                        "monto": -382.98,
+                        "saldo": 8713064.41,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-10",
+                        "referencia": "'55423365",
+                        "descripcion": "ND Credito Inmediato Dist Cliente",
+                        "monto": -11260.84,
+                        "saldo": 8701803.57,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-10",
+                        "referencia": "'55423365",
+                        "descripcion": "Comisión Crédito Inmediato",
+                        "monto": -33.78,
+                        "saldo": 8701769.79,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-10",
+                        "referencia": "'55424391",
+                        "descripcion": "ND Credito Inmediato Dist Cliente",
+                        "monto": -222870.88,
+                        "saldo": 8478898.91,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-10",
+                        "referencia": "'55424391",
+                        "descripcion": "Comisión Crédito Inmediato",
+                        "monto": -668.61,
+                        "saldo": 8478230.3,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-10",
+                        "referencia": "'55426650",
+                        "descripcion": "ND Credito Inmediato Dist Cliente",
+                        "monto": -161405.44,
+                        "saldo": 8316824.86,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-10",
+                        "referencia": "'55426650",
+                        "descripcion": "Comisión Crédito Inmediato",
+                        "monto": -484.21,
+                        "saldo": 8316340.65,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-10",
+                        "referencia": "'55427077",
+                        "descripcion": "ND Credito Inmediato Dist Cliente",
+                        "monto": -131376.52,
+                        "saldo": 8184964.13,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-10",
+                        "referencia": "'55427077",
+                        "descripcion": "Comisión Crédito Inmediato",
+                        "monto": -394.12,
+                        "saldo": 8184570.01,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-10",
+                        "referencia": "'55427428",
+                        "descripcion": "ND Credito Inmediato Dist Cliente",
+                        "monto": -84456.33,
+                        "saldo": 8100113.68,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-10",
+                        "referencia": "'55427428",
+                        "descripcion": "Comisión Crédito Inmediato",
+                        "monto": -253.36,
+                        "saldo": 8099860.32,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-10",
+                        "referencia": "'55427803",
+                        "descripcion": "ND Credito Inmediato Dist Cliente",
+                        "monto": -79248.19,
+                        "saldo": 8020612.13,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-10",
+                        "referencia": "'55427803",
+                        "descripcion": "Comisión Crédito Inmediato",
+                        "monto": -237.74,
+                        "saldo": 8020374.39,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-10",
+                        "referencia": "'55428013",
+                        "descripcion": "ND Credito Inmediato Dist Cliente",
+                        "monto": -42228.17,
+                        "saldo": 7978146.22,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-10",
+                        "referencia": "'55428013",
+                        "descripcion": "Comisión Crédito Inmediato",
+                        "monto": -126.68,
+                        "saldo": 7978019.54,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-10",
+                        "referencia": "'554304121",
+                        "descripcion": "Comisión Crédito Inmediato",
+                        "monto": -506.73,
+                        "saldo": 7977512.81,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-10",
+                        "referencia": "'55432059",
+                        "descripcion": "ND Credito Inmediato Dist Cliente",
+                        "monto": -152773.64,
+                        "saldo": 7824739.17,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-10",
+                        "referencia": "'55432059",
+                        "descripcion": "Comisión Crédito Inmediato",
+                        "monto": -458.32,
+                        "saldo": 7824280.85,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-10",
+                        "referencia": "'1377431213",
+                        "descripcion": "NC Transf. Distinto cliente Internet",
+                        "monto": 11330661.64,
+                        "saldo": 19154942.49,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-12-11",
+                        "referencia": "'1378071390",
+                        "descripcion": "Transf. Internet Terceros",
+                        "monto": -8690922.24,
+                        "saldo": 10464020.25,
+                        "tipo": "Débito"
+                    }
+                ]
+            }
+        ]
+    },
+    "VENEZUELA ACM": {
+        "cargas": [
+            {
+                "archivo": "308d59d6ea4433c35404834d09099925.xlsx",
+                "extension": "xlsx",
+                "nombre_original": "VENEZUELA.xlsx",
+                "desde": "2026-12-01",
+                "hasta": "2026-12-09",
+                "cargado_en": "2026-12-11T13:07:08+00:00",
+                "movimientos": [
+                    {
+                        "fecha": "2026-12-01",
+                        "referencia": "0120200000452",
+                        "descripcion": "COM MANTENIMIENTO DE CUENTA",
+                        "monto": -6839,
+                        "saldo": 249258.12,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-01",
+                        "referencia": "0130900000453",
+                        "descripcion": "ABONO INTERESES LIQUIDACION CU",
+                        "monto": 3165.06,
+                        "saldo": 252423.18,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-12-01",
+                        "referencia": "9512000000454",
+                        "descripcion": "RETENCION IMPUESTO SOBRE LA RE",
+                        "monto": -158.25,
+                        "saldo": 252264.93,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-08",
+                        "referencia": "0421720498215",
+                        "descripcion": "PAGO RECIBIDO OTROS BANCOS 0174 J501465304",
+                        "monto": 6000000,
+                        "saldo": 6252264.93,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-12-08",
+                        "referencia": "0100705497847",
+                        "descripcion": "PAGO IVSS",
+                        "monto": -6188.75,
+                        "saldo": 6246076.18,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-08",
+                        "referencia": "0828605921504",
+                        "descripcion": "PAGO BANAVIH",
+                        "monto": -101767.18,
+                        "saldo": 6144309,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-12-09",
+                        "referencia": "0429673418230",
+                        "descripcion": "PAGO RECIBIDO OTROS BANCOS 0108 J313643726",
+                        "monto": 306498.35,
+                        "saldo": 6450807.35,
+                        "tipo": "Crédito"
+                    }
+                ]
+            }
+        ]
+    },
+    "ELI VENEZUELA": {
+        "cargas": [
+            {
+                "archivo": "21a88bc9f4aaf7785a77a7185e22b657.pdf",
+                "extension": "pdf",
+                "nombre_original": "ELI VENEZUELA.pdf",
+                "desde": "2026-10-14",
+                "hasta": "2026-11-30",
+                "cargado_en": "2026-12-11T13:16:12+00:00",
+                "movimientos": [
+                    {
+                        "fecha": "2026-10-14",
+                        "referencia": "0050900258524",
+                        "descripcion": "OP PAGOMOVILBDV OTROS BAN",
+                        "monto": 200,
+                        "saldo": 200,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-11-01",
+                        "referencia": "00000002",
+                        "descripcion": "ABONO INTERESES LIQUIDACI",
+                        "monto": 1.08,
+                        "saldo": 201.08,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-11-02",
+                        "referencia": "9553100000003",
+                        "descripcion": "COM BANCA MOVIL BDV",
+                        "monto": -54,
+                        "saldo": 147.08,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-27",
+                        "referencia": "0591374506500",
+                        "descripcion": "TRASPASO OTRAS CTAS BDV E",
+                        "monto": 9782354,
+                        "saldo": 9782501.08,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-11-27",
+                        "referencia": "9540427112026",
+                        "descripcion": "COM MANTENIMIENTO DE CUEN",
+                        "monto": -684,
+                        "saldo": 9781817.08,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-27",
+                        "referencia": "9540427112026",
+                        "descripcion": "COM MANTENIMIENTO DE CUEN",
+                        "monto": -684,
+                        "saldo": 9781133.08,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-27",
+                        "referencia": "0050915691398",
+                        "descripcion": "OP PAGOMOVILBDV OTROS BAN",
+                        "monto": 1500,
+                        "saldo": 9782633.08,
+                        "tipo": "Crédito"
+                    },
+                    {
+                        "fecha": "2026-11-27",
+                        "referencia": "0591374635150",
+                        "descripcion": "TRASPASO OTRAS CTAS BDV E",
+                        "monto": -1245809.98,
+                        "saldo": 8536823.1,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-27",
+                        "referencia": "0591374667100",
+                        "descripcion": "TRASPASO OTRAS CTAS BDV E",
+                        "monto": -1746926.26,
+                        "saldo": 6789896.84,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-27",
+                        "referencia": "0591375704800",
+                        "descripcion": "TRASPASO OTRAS CTAS BDV E",
+                        "monto": -3019675,
+                        "saldo": 3770221.84,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-27",
+                        "referencia": "0370136752066",
+                        "descripcion": "TRANSF LINEA BDVAPP NAT N",
+                        "monto": -18804.78,
+                        "saldo": 3751417.06,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-27",
+                        "referencia": "0370136752066",
+                        "descripcion": "COM TRANS LINEA BDVAPP NA",
+                        "monto": -56.41,
+                        "saldo": 3751360.65,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-27",
+                        "referencia": "0050374999762",
+                        "descripcion": "PAGOMOVIL OTROS BANCOS 0134 017572905 0414***4466",
+                        "monto": -952000,
+                        "saldo": 2799360.65,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-27",
+                        "referencia": "0027274999762",
+                        "descripcion": "COMISION PAGOMOVILBDV",
+                        "monto": -2856,
+                        "saldo": 2796504.65,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-27",
+                        "referencia": "0591382923330",
+                        "descripcion": "TRASPASO OTRAS CTAS BDV E",
+                        "monto": -1333957.36,
+                        "saldo": 1462547.29,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-27",
+                        "referencia": "0591383044860",
+                        "descripcion": "TRASPASO OTRAS CTAS BDV E",
+                        "monto": -555815.52,
+                        "saldo": 906731.77,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-30",
+                        "referencia": "0677205607992",
+                        "descripcion": "PAGOMOVIL TERCEROS BDV 017378483 MARIA GUERRA CANAL 54 0414***4603",
+                        "monto": -53500,
+                        "saldo": 853231.77,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-30",
+                        "referencia": "0210005607992",
+                        "descripcion": "COBRO COMISION PAG MOVIL",
+                        "monto": -160.5,
+                        "saldo": 853071.27,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-30",
+                        "referencia": "0591312251000",
+                        "descripcion": "TRASPASO OTRAS CTAS BDV E",
+                        "monto": -321000,
+                        "saldo": 532071.27,
+                        "tipo": "Débito"
+                    },
+                    {
+                        "fecha": "2026-11-30",
+                        "referencia": "0591312297500",
+                        "descripcion": "TRASPASO OTRAS CTAS BDV E",
+                        "monto": -27820,
+                        "saldo": 504251.27,
+                        "tipo": "Débito"
+                    }
+                ]
+            }
+        ]
+    }
+}

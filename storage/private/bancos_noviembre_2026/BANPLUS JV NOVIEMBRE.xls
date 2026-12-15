@@ -1,0 +1,791 @@
+<div>
+	<table class="tabla-movimientosConsolidado" cellspacing="0" border="0" id="gvBalance" style="width:573px;border-collapse:collapse;">
+		<tr class="rowsHeader">
+			<th align="left" scope="col" style="width:40px;">Fecha</th><th align="left" scope="col" style="width:40px;">Referencia</th><th align="left" scope="col" style="width:60px;">Descripci&#243;n</th><th align="right" scope="col" style="width:55px;">D&#233;bito</th><th align="right" scope="col" style="width:55px;">Cr&#233;dito</th><th align="right" scope="col" style="width:55px;">Saldo</th>
+		</tr><tr class="totales">
+			<td align="left" style="width:130px;"></td><td align="left" style="width:130px;">&nbsp;</td><td align="left" style="width:230px;">Saldo Total</td><td align="right" style="width:130px;"></td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">95.833.575,01</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">11/11/2026</td><td align="left" style="width:130px;">'115719579236</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">47,25</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">95.833.575,01</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">11/11/2026</td><td align="left" style="width:130px;">'115719579236</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">15.753,10</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">95.833.622,26</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">11/11/2026</td><td align="left" style="width:130px;">'110619579133</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">67,67</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">95.849.375,36</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">11/11/2026</td><td align="left" style="width:130px;">'110619579133</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">22.558,33</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">95.849.443,03</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">11/11/2026</td><td align="left" style="width:130px;">'112919578059</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">827,68</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">95.872.001,36</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">11/11/2026</td><td align="left" style="width:130px;">'112919578059</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">275.894,96</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">95.872.829,04</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">11/11/2026</td><td align="left" style="width:130px;">'110419576457</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">320,58</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">96.148.724,00</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">11/11/2026</td><td align="left" style="width:130px;">'110419576457</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">106.861,87</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">96.149.044,58</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">11/11/2026</td><td align="left" style="width:130px;">'110419576357</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">324,58</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">96.255.906,45</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">11/11/2026</td><td align="left" style="width:130px;">'110419576357</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">108.194,10</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">96.256.231,03</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">11/11/2026</td><td align="left" style="width:130px;">'115019575553</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">40,87</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">96.364.425,13</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">11/11/2026</td><td align="left" style="width:130px;">'115019575553</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">13.624,52</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">96.364.466,00</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">11/11/2026</td><td align="left" style="width:130px;">'112019570533</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">213,23</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">96.378.090,52</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">11/11/2026</td><td align="left" style="width:130px;">'112019570533</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">71.077,76</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">96.378.303,75</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">11/11/2026</td><td align="left" style="width:130px;">'115419570239</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">112,52</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">96.449.381,51</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">11/11/2026</td><td align="left" style="width:130px;">'115419570239</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">37.507,60</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">96.449.494,03</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">11/11/2026</td><td align="left" style="width:130px;">'110419570102</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">67,26</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">96.487.001,63</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">11/11/2026</td><td align="left" style="width:130px;">'110419570102</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">22.422,51</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">96.487.068,89</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">11/11/2026</td><td align="left" style="width:130px;">'113519568535</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">210,00</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">96.509.491,40</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">11/11/2026</td><td align="left" style="width:130px;">'113519568535</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">70.000,00</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">96.509.701,40</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">11/11/2026</td><td align="left" style="width:130px;">'115719565166</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">812,67</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">96.579.701,40</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">11/11/2026</td><td align="left" style="width:130px;">'115719565166</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">270.891,59</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">96.580.514,07</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">11/11/2026</td><td align="left" style="width:130px;">'1532872484</td><td align="left" style="width:230px;">Transf. Internet Terceros Banplus</td><td align="right" style="width:130px;">31.556,61</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">96.851.405,66</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">11/11/2026</td><td align="left" style="width:130px;">'111319561606</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">33,00</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">96.882.962,27</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">11/11/2026</td><td align="left" style="width:130px;">'111319561606</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">11.000,00</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">96.882.995,27</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">11/11/2026</td><td align="left" style="width:130px;">'112719561482</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">10.634,22</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">96.893.995,27</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">11/11/2026</td><td align="left" style="width:130px;">'112719561482</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">3.544.741,81</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">96.904.629,49</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">10/11/2026</td><td align="left" style="width:130px;">'114419553953</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">183,81</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">100.449.371,30</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">10/11/2026</td><td align="left" style="width:130px;">'114419553953</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">61.273,27</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">100.449.555,11</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">10/11/2026</td><td align="left" style="width:130px;">'112119552436</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">55,66</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">100.510.828,38</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">10/11/2026</td><td align="left" style="width:130px;">'112119552436</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">18.555,23</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">100.510.884,04</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">10/11/2026</td><td align="left" style="width:130px;">'111719552331</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">222,34</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">100.529.439,27</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">10/11/2026</td><td align="left" style="width:130px;">'111719552331</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">74.113,43</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">100.529.661,61</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">10/11/2026</td><td align="left" style="width:130px;">'114119552252</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">416,79</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">100.603.775,04</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">10/11/2026</td><td align="left" style="width:130px;">'114119552252</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">138.931,33</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">100.604.191,83</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">10/11/2026</td><td align="left" style="width:130px;">'115019550037</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">178,86</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">100.743.123,16</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">10/11/2026</td><td align="left" style="width:130px;">'115019550037</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">59.621,63</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">100.743.302,02</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">10/11/2026</td><td align="left" style="width:130px;">'115119549934</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">156,85</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">100.802.923,65</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">10/11/2026</td><td align="left" style="width:130px;">'115119549934</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">52.283,58</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">100.803.080,50</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">10/11/2026</td><td align="left" style="width:130px;">'115719549199</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">93,56</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">100.855.364,08</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">10/11/2026</td><td align="left" style="width:130px;">'115719549199</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">31.186,70</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">100.855.457,64</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">10/11/2026</td><td align="left" style="width:130px;">'115619547870</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">89,78</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">100.886.644,34</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">10/11/2026</td><td align="left" style="width:130px;">'115619547870</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">29.927,75</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">100.886.734,12</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">10/11/2026</td><td align="left" style="width:130px;">'115819547740</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">416,22</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">100.916.661,87</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">10/11/2026</td><td align="left" style="width:130px;">'115819547740</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">138.743,07</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">100.917.078,09</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">10/11/2026</td><td align="left" style="width:130px;">'115419547552</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">84,17</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">101.055.821,16</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">10/11/2026</td><td align="left" style="width:130px;">'115419547552</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">28.057,24</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">101.055.905,33</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">10/11/2026</td><td align="left" style="width:130px;">'111619547320</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">1.234,51</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">101.083.962,57</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">10/11/2026</td><td align="left" style="width:130px;">'111619547320</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">411.505,95</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">101.085.197,08</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">10/11/2026</td><td align="left" style="width:130px;">'115619547254</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">487,65</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">101.496.703,03</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">10/11/2026</td><td align="left" style="width:130px;">'115619547254</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">162.552,33</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">101.497.190,68</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">10/11/2026</td><td align="left" style="width:130px;">'1532621292</td><td align="left" style="width:230px;">Transf. Internet Terceros Banplus</td><td align="right" style="width:130px;">12.000,00</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">101.659.743,01</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">10/11/2026</td><td align="left" style="width:130px;">'110219536192</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">82,55</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">101.671.743,01</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">10/11/2026</td><td align="left" style="width:130px;">'110219536192</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">27.517,67</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">101.671.825,56</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">10/11/2026</td><td align="left" style="width:130px;">'114219536000</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">426,17</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">101.699.343,23</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">10/11/2026</td><td align="left" style="width:130px;">'114219536000</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">142.059,87</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">101.699.769,40</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">10/11/2026</td><td align="left" style="width:130px;">'115219535853</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">440,23</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">101.841.829,27</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">10/11/2026</td><td align="left" style="width:130px;">'115219535853</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">146.745,00</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">101.842.269,50</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">10/11/2026</td><td align="left" style="width:130px;">'115519535736</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">378,00</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">101.989.014,50</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">10/11/2026</td><td align="left" style="width:130px;">'115519535736</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">126.000,00</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">101.989.392,50</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">10/11/2026</td><td align="left" style="width:130px;">'113319535660</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">591,30</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">102.115.392,50</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">10/11/2026</td><td align="left" style="width:130px;">'113319535660</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">197.100,00</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">102.115.983,80</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">10/11/2026</td><td align="left" style="width:130px;">'115619535559</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">175,77</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">102.313.083,80</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">10/11/2026</td><td align="left" style="width:130px;">'115619535559</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">58.590,00</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">102.313.259,57</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">10/11/2026</td><td align="left" style="width:130px;">'115519535431</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">2.218,76</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">102.371.849,57</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">10/11/2026</td><td align="left" style="width:130px;">'115519535431</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">739.588,43</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">102.374.068,33</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">10/11/2026</td><td align="left" style="width:130px;">'113419531801</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">573,21</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">103.113.656,76</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">10/11/2026</td><td align="left" style="width:130px;">'113419531801</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">191.071,31</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">103.114.229,97</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">10/11/2026</td><td align="left" style="width:130px;">'114219531336</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">16,50</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">103.305.301,28</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">10/11/2026</td><td align="left" style="width:130px;">'114219531336</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">5.500,00</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">103.305.317,78</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">10/11/2026</td><td align="left" style="width:130px;">'113619531279</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">16,50</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">103.310.817,78</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">10/11/2026</td><td align="left" style="width:130px;">'113619531279</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">5.500,00</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">103.310.834,28</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">10/11/2026</td><td align="left" style="width:130px;">'1532558930</td><td align="left" style="width:230px;">Transf. Internet Terceros Banplus</td><td align="right" style="width:130px;">6.000,00</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">103.316.334,28</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">10/11/2026</td><td align="left" style="width:130px;">'110419529569</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">43,16</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">103.322.334,28</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">10/11/2026</td><td align="left" style="width:130px;">'110419529569</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">14.388,33</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">103.322.377,44</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">09/11/2026</td><td align="left" style="width:130px;">'110019518188</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">67,31</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">103.336.765,77</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">09/11/2026</td><td align="left" style="width:130px;">'110019518188</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">22.438,50</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">103.336.833,08</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">09/11/2026</td><td align="left" style="width:130px;">'114919516557</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">41,16</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">103.359.271,58</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">09/11/2026</td><td align="left" style="width:130px;">'114919516557</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">13.721,58</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">103.359.312,74</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">09/11/2026</td><td align="left" style="width:130px;">'110419516298</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">98,01</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">103.373.034,32</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">09/11/2026</td><td align="left" style="width:130px;">'110419516298</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">32.670,39</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">103.373.132,33</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">09/11/2026</td><td align="left" style="width:130px;">'115019514512</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">180,00</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">103.405.802,72</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">09/11/2026</td><td align="left" style="width:130px;">'115019514512</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">60.000,00</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">103.405.982,72</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">09/11/2026</td><td align="left" style="width:130px;">'112419514240</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">72,42</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">103.465.982,72</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">09/11/2026</td><td align="left" style="width:130px;">'112419514240</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">24.140,67</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">103.466.055,14</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">09/11/2026</td><td align="left" style="width:130px;">'111019514040</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">112,01</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">103.490.195,81</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">09/11/2026</td><td align="left" style="width:130px;">'111019514040</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">37.337,67</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">103.490.307,82</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">09/11/2026</td><td align="left" style="width:130px;">'112919512295</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">14,00</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">103.527.645,49</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">09/11/2026</td><td align="left" style="width:130px;">'112919512295</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">3.244,17</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">103.527.659,49</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">09/11/2026</td><td align="left" style="width:130px;">'111919511558</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">5.376,63</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">103.530.903,66</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">09/11/2026</td><td align="left" style="width:130px;">'111919511558</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">1.792.212,31</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">103.536.280,29</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">09/11/2026</td><td align="left" style="width:130px;">'110719511208</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">2.297,70</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">105.328.492,60</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">09/11/2026</td><td align="left" style="width:130px;">'110719511208</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">765.902,70</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">105.330.790,30</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">09/11/2026</td><td align="left" style="width:130px;">'114219510351</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">1.680,19</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">106.096.693,00</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">09/11/2026</td><td align="left" style="width:130px;">'114219510351</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">560.063,90</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">106.098.373,19</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">09/11/2026</td><td align="left" style="width:130px;">'1532323261</td><td align="left" style="width:230px;">Transf. Internet Terceros Banplus</td><td align="right" style="width:130px;">12.000,00</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">106.658.437,09</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">09/11/2026</td><td align="left" style="width:130px;">'114219506101</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">4.697,10</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">106.670.437,09</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">09/11/2026</td><td align="left" style="width:130px;">'114219506101</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">1.565.700,85</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">106.675.134,19</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">09/11/2026</td><td align="left" style="width:130px;">'113019506004</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">86,16</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">108.240.835,04</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">09/11/2026</td><td align="left" style="width:130px;">'113019506004</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">28.720,96</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">108.240.921,20</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">09/11/2026</td><td align="left" style="width:130px;">'111019504346</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">494,35</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">108.269.642,16</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">09/11/2026</td><td align="left" style="width:130px;">'111019504346</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">164.786,50</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">108.270.136,51</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">09/11/2026</td><td align="left" style="width:130px;">'110919502839</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">7.046,30</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">108.434.923,01</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">09/11/2026</td><td align="left" style="width:130px;">'110919502839</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">2.348.768,28</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">108.441.969,31</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">09/11/2026</td><td align="left" style="width:130px;">'113119501571</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">1.064,11</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">110.790.737,59</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">09/11/2026</td><td align="left" style="width:130px;">'113119501571</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">354.703,85</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">110.791.801,70</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">09/11/2026</td><td align="left" style="width:130px;">'22647578215</td><td align="left" style="width:230px;">NC Transf Inmediata</td><td align="right" style="width:130px;"></td><td align="right" style="width:130px;">58.770,50</td><td align="right" style="width:230px;">111.146.505,55</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">09/11/2026</td><td align="left" style="width:130px;">'114119497574</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">12.118,14</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">111.087.735,05</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">09/11/2026</td><td align="left" style="width:130px;">'114119497574</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">4.039.380,09</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">111.099.853,19</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">09/11/2026</td><td align="left" style="width:130px;">'112319490920</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">101,65</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">115.139.233,28</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">09/11/2026</td><td align="left" style="width:130px;">'112319490920</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">33.885,00</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">115.139.334,93</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">09/11/2026</td><td align="left" style="width:130px;">'1532208621</td><td align="left" style="width:230px;">Transf. Internet Terceros Banplus</td><td align="right" style="width:130px;">12.000,00</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">115.173.219,93</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">06/11/2026</td><td align="left" style="width:130px;">'112419453087</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">249,44</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">115.185.219,93</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">06/11/2026</td><td align="left" style="width:130px;">'112419453087</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">83.148,80</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">115.185.469,37</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">06/11/2026</td><td align="left" style="width:130px;">'113319452941</td><td align="left" style="width:230px;">NC Reverso Comision</td><td align="right" style="width:130px;"></td><td align="right" style="width:130px;">249,44</td><td align="right" style="width:230px;">115.268.618,17</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">06/11/2026</td><td align="left" style="width:130px;">'113319452941</td><td align="left" style="width:230px;">Comision Rechazo Transferencia</td><td align="right" style="width:130px;">14,00</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">115.268.368,73</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">06/11/2026</td><td align="left" style="width:130px;">'113319452941</td><td align="left" style="width:230px;">Dev. Transferencia</td><td align="right" style="width:130px;"></td><td align="right" style="width:130px;">83.148,80</td><td align="right" style="width:230px;">115.268.382,73</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">06/11/2026</td><td align="left" style="width:130px;">'113319452941</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">249,44</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">115.185.233,93</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">06/11/2026</td><td align="left" style="width:130px;">'113319452941</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">83.148,80</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">115.185.483,37</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">06/11/2026</td><td align="left" style="width:130px;">'202606111719417</td><td align="left" style="width:230px;">Servicios canales electronicos</td><td align="right" style="width:130px;">684,00</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">115.268.632,17</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">06/11/2026</td><td align="left" style="width:130px;">'115019446525</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">180,00</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">115.269.316,17</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">06/11/2026</td><td align="left" style="width:130px;">'115019446525</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">60.000,00</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">115.269.496,17</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">06/11/2026</td><td align="left" style="width:130px;">'115619445535</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">3.789,61</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">115.329.496,17</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">06/11/2026</td><td align="left" style="width:130px;">'115619445535</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">1.263.203,60</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">115.333.285,78</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">06/11/2026</td><td align="left" style="width:130px;">'115519445397</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">6.933,34</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">116.596.489,38</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">06/11/2026</td><td align="left" style="width:130px;">'115519445397</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">2.311.114,00</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">116.603.422,72</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">06/11/2026</td><td align="left" style="width:130px;">'111319444653</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">6.181,31</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">118.914.536,72</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">06/11/2026</td><td align="left" style="width:130px;">'111319444653</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">2.060.438,40</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">118.920.718,03</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">06/11/2026</td><td align="left" style="width:130px;">'113419443894</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">483,90</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">120.981.156,43</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">06/11/2026</td><td align="left" style="width:130px;">'113419443894</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">161.302,05</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">120.981.640,33</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">06/11/2026</td><td align="left" style="width:130px;">'114419443822</td><td align="left" style="width:230px;">NC Reverso Comision</td><td align="right" style="width:130px;"></td><td align="right" style="width:130px;">483,90</td><td align="right" style="width:230px;">121.142.942,38</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">06/11/2026</td><td align="left" style="width:130px;">'114419443822</td><td align="left" style="width:230px;">Comision Rechazo Transferencia</td><td align="right" style="width:130px;">14,00</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">121.142.458,48</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">06/11/2026</td><td align="left" style="width:130px;">'114419443822</td><td align="left" style="width:230px;">Dev. Transferencia</td><td align="right" style="width:130px;"></td><td align="right" style="width:130px;">161.302,05</td><td align="right" style="width:230px;">121.142.472,48</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">06/11/2026</td><td align="left" style="width:130px;">'114419443822</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">483,90</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">120.981.170,43</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">06/11/2026</td><td align="left" style="width:130px;">'114419443822</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">161.302,05</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">120.981.654,33</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">06/11/2026</td><td align="left" style="width:130px;">'112619443691</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">1.146,67</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">121.142.956,38</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">06/11/2026</td><td align="left" style="width:130px;">'112619443691</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">382.224,50</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">121.144.103,05</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">06/11/2026</td><td align="left" style="width:130px;">'113719443637</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">403,25</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">121.526.327,55</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">06/11/2026</td><td align="left" style="width:130px;">'113719443637</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">134.418,38</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">121.526.730,80</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">06/11/2026</td><td align="left" style="width:130px;">'111119443497</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">107,53</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">121.661.149,18</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">06/11/2026</td><td align="left" style="width:130px;">'111119443497</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">35.844,90</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">121.661.256,71</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">06/11/2026</td><td align="left" style="width:130px;">'111519443441</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">516,00</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">121.697.101,61</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">06/11/2026</td><td align="left" style="width:130px;">'111519443441</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">172.001,03</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">121.697.617,61</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">06/11/2026</td><td align="left" style="width:130px;">'1531566794</td><td align="left" style="width:230px;">Transf. Internet Terceros Banplus</td><td align="right" style="width:130px;">309.479,56</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">121.869.618,64</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">06/11/2026</td><td align="left" style="width:130px;">'115419437355</td><td align="left" style="width:230px;">NC Reverso Comision</td><td align="right" style="width:130px;"></td><td align="right" style="width:130px;">658,02</td><td align="right" style="width:230px;">122.179.098,20</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">06/11/2026</td><td align="left" style="width:130px;">'115419437355</td><td align="left" style="width:230px;">Comision Rechazo Transferencia</td><td align="right" style="width:130px;">14,00</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">122.178.440,18</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">06/11/2026</td><td align="left" style="width:130px;">'115419437355</td><td align="left" style="width:230px;">Dev. Transferencia</td><td align="right" style="width:130px;"></td><td align="right" style="width:130px;">219.341,13</td><td align="right" style="width:230px;">122.178.454,18</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">06/11/2026</td><td align="left" style="width:130px;">'115419437355</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">658,02</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">121.959.113,05</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">06/11/2026</td><td align="left" style="width:130px;">'115419437355</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">219.341,13</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">121.959.771,07</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">06/11/2026</td><td align="left" style="width:130px;">'110419436889</td><td align="left" style="width:230px;">NC Reverso Comision</td><td align="right" style="width:130px;"></td><td align="right" style="width:130px;">658,02</td><td align="right" style="width:230px;">122.179.112,20</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">06/11/2026</td><td align="left" style="width:130px;">'110419436889</td><td align="left" style="width:230px;">Comision Rechazo Transferencia</td><td align="right" style="width:130px;">14,00</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">122.178.454,18</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">06/11/2026</td><td align="left" style="width:130px;">'110419436889</td><td align="left" style="width:230px;">Dev. Transferencia</td><td align="right" style="width:130px;"></td><td align="right" style="width:130px;">219.341,13</td><td align="right" style="width:230px;">122.178.468,18</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">06/11/2026</td><td align="left" style="width:130px;">'110419436889</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">658,02</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">121.959.127,05</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">06/11/2026</td><td align="left" style="width:130px;">'110419436889</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">219.341,13</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">121.959.785,07</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">06/11/2026</td><td align="left" style="width:130px;">'114319436502</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">1.142,55</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">122.179.126,20</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">06/11/2026</td><td align="left" style="width:130px;">'114319436502</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">380.852,06</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">122.180.268,75</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">06/11/2026</td><td align="left" style="width:130px;">'1531521756</td><td align="left" style="width:230px;">Transf. Internet Terceros Banplus</td><td align="right" style="width:130px;">12.000,00</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">122.561.120,81</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">06/11/2026</td><td align="left" style="width:130px;">'394458</td><td align="left" style="width:230px;">Servicio SMS PLUS</td><td align="right" style="width:130px;">54,00</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">122.573.120,81</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">06/11/2026</td><td align="left" style="width:130px;">'113919428519</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">230,10</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">122.573.174,81</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">06/11/2026</td><td align="left" style="width:130px;">'113919428519</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">76.700,92</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">122.573.404,91</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">06/11/2026</td><td align="left" style="width:130px;">'110819427771</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">470,62</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">122.650.105,83</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">06/11/2026</td><td align="left" style="width:130px;">'110819427771</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">156.874,84</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">122.650.576,45</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">06/11/2026</td><td align="left" style="width:130px;">'111519425889</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">14,00</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">122.807.451,29</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">06/11/2026</td><td align="left" style="width:130px;">'111519425889</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">2.795,90</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">122.807.465,29</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">06/11/2026</td><td align="left" style="width:130px;">'111219425758</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">67,20</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">122.810.261,19</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">06/11/2026</td><td align="left" style="width:130px;">'111219425758</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">22.403,06</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">122.810.328,39</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">06/11/2026</td><td align="left" style="width:130px;">'1</td><td align="left" style="width:230px;">Servicio de Atencion Banplus</td><td align="right" style="width:130px;">54,00</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">122.832.731,45</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">06/11/2026</td><td align="left" style="width:130px;">'113719425533</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">998,72</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">122.832.785,45</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">06/11/2026</td><td align="left" style="width:130px;">'113719425533</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">332.909,51</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">122.833.784,17</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">06/11/2026</td><td align="left" style="width:130px;">'112419424991</td><td align="left" style="width:230px;">Comision Transferencia</td><td align="right" style="width:130px;">24.873,63</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">123.166.693,68</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">06/11/2026</td><td align="left" style="width:130px;">'112419424991</td><td align="left" style="width:230px;">Transferencia SGLBTR</td><td align="right" style="width:130px;">8.291.212,80</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">123.191.567,31</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">06/11/2026</td><td align="left" style="width:130px;">'111519418167</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">3.988,02</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">131.482.780,11</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">06/11/2026</td><td align="left" style="width:130px;">'111519418167</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">1.329.340,65</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">131.486.768,13</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">06/11/2026</td><td align="left" style="width:130px;">'112219417957</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">3.988,02</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">132.816.108,78</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">06/11/2026</td><td align="left" style="width:130px;">'112219417957</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">1.329.340,65</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">132.820.096,80</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">06/11/2026</td><td align="left" style="width:130px;">'112219417867</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">3.988,02</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">134.149.437,45</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">06/11/2026</td><td align="left" style="width:130px;">'112219417867</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">1.329.340,65</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">134.153.425,47</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">06/11/2026</td><td align="left" style="width:130px;">'114119417724</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">912,15</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">135.482.766,12</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">06/11/2026</td><td align="left" style="width:130px;">'114119417724</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">304.052,49</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">135.483.678,27</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'114719410303</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">6.525,92</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">135.787.730,76</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'114719410303</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">2.175.309,06</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">135.794.256,68</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'115919410272</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">10.500,00</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">137.969.565,74</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'115919410272</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">3.500.000,00</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">137.980.065,74</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'113519409576</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">353,70</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">141.480.065,74</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'113519409576</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">117.901,44</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">141.480.419,44</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'6</td><td align="left" style="width:230px;">Comision convenio nomina</td><td align="right" style="width:130px;">10.098,06</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">141.598.320,88</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'6</td><td align="left" style="width:230px;">Debitos Nomina Plus</td><td align="right" style="width:130px;">504.903,42</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">141.608.418,94</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'1531294917</td><td align="left" style="width:230px;">Transf. Internet Terceros Banplus</td><td align="right" style="width:130px;">49.218,82</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">142.113.322,36</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'1531294702</td><td align="left" style="width:230px;">Transf. Internet Terceros Banplus</td><td align="right" style="width:130px;">268.466,28</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">142.162.541,18</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'1531294450</td><td align="left" style="width:230px;">Transf. Internet Terceros Banplus</td><td align="right" style="width:130px;">80.539,88</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">142.431.007,46</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'114219409393</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">59,24</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">142.511.547,34</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'114219409393</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">19.747,35</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">142.511.606,58</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'115319409346</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">59,24</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">142.531.353,93</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'115319409346</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">19.747,35</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">142.531.413,17</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'113119409252</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">72,74</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">142.551.160,52</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'113119409252</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">24.248,56</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">142.551.233,26</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'115719409202</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">72,74</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">142.575.481,82</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'115719409202</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">24.248,56</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">142.575.554,56</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'110819409174</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">59,24</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">142.599.803,12</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'110819409174</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">19.747,35</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">142.599.862,36</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'112119409154</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">59,24</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">142.619.609,71</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'112119409154</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">19.747,35</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">142.619.668,95</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'1531291505</td><td align="left" style="width:230px;">NC Transf. Distinto cliente Internet</td><td align="right" style="width:130px;"></td><td align="right" style="width:130px;">4.729.480,97</td><td align="right" style="width:230px;">142.639.416,30</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'110119409108</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">59,24</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">137.909.935,33</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'110119409108</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">19.747,35</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">137.909.994,57</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'115119409072</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">120,80</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">137.929.741,92</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'115119409072</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">40.269,94</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">137.929.862,72</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'111119409050</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">182,55</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">137.970.132,66</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'111119409050</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">60.852,36</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">137.970.315,21</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'112319409025</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">32,47</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">138.031.167,57</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'112319409025</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">10.823,52</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">138.031.200,04</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'114519408996</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">137,81</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">138.042.023,56</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'114519408996</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">45.938,90</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">138.042.161,37</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'110719408967</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">241,61</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">138.088.100,27</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'110719408967</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">80.539,88</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">138.088.341,88</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'112419408949</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">58,45</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">138.168.881,76</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'112419408949</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">19.486,45</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">138.168.940,21</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'114419408921</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">32,12</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">138.188.426,66</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'114419408921</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">10.707,61</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">138.188.458,78</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'111019408893</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">182,55</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">138.199.166,39</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'111019408893</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">60.852,36</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">138.199.348,94</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'112119408858</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">266,98</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">138.260.201,30</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'112119408858</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">88.996,57</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">138.260.468,28</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'114819408843</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">391,58</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">138.349.464,85</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'114819408843</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">130.528,31</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">138.349.856,43</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'110119408831</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">42,08</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">138.480.384,74</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'110119408831</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">14.027,21</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">138.480.426,82</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'112519408815</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">164,03</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">138.494.454,03</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'112519408815</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">54.677,63</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">138.494.618,06</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'114219408805</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">177,83</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">138.549.295,69</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'114219408805</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">59.277,35</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">138.549.473,52</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'110219408793</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">134,23</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">138.608.750,87</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'110219408793</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">44.744,38</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">138.608.885,10</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'110719408753</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">241,61</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">138.653.629,48</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'110719408753</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">80.539,88</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">138.653.871,09</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'110619408731</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">26,83</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">138.734.410,97</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'110619408731</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">8.944,25</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">138.734.437,80</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'110819408677</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">53,92</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">138.743.382,05</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'110819408677</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">17.973,67</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">138.743.435,97</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'10</td><td align="left" style="width:230px;">Comision convenio nomina</td><td align="right" style="width:130px;">12.523,25</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">138.761.409,64</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'10</td><td align="left" style="width:230px;">Debitos Nomina Plus</td><td align="right" style="width:130px;">626.162,85</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">138.773.932,89</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'113619408296</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">61,21</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">139.400.095,74</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'113619408296</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">20.403,49</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">139.400.156,95</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'111219408043</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">2.187,13</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">139.420.560,44</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'111219408043</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">729.046,63</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">139.422.747,57</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'114819404504</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">110,60</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">140.151.794,20</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'114819404504</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">36.869,55</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">140.151.904,80</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'110519404456</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">58,62</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">140.188.774,35</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'110519404456</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">19.542,84</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">140.188.832,97</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'111719404408</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">110,60</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">140.208.375,81</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'111719404408</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">36.869,55</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">140.208.486,41</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'113619404370</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">58,62</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">140.245.355,96</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'113619404370</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">19.542,84</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">140.245.414,58</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'114519404308</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">110,60</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">140.264.957,42</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'114519404308</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">36.869,55</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">140.265.068,02</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'110119404271</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">71,99</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">140.301.937,57</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'110119404271</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">23.999,03</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">140.302.009,56</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'111019404228</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">110,60</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">140.326.008,59</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'111019404228</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">36.869,55</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">140.326.119,19</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'115219404133</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">71,99</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">140.362.988,74</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'115219404133</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">23.999,03</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">140.363.060,73</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'115319404065</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">110,60</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">140.387.059,76</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'115319404065</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">36.869,55</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">140.387.170,36</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'110519403975</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">58,62</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">140.424.039,91</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'110519403975</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">19.542,84</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">140.424.098,53</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'115219403837</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">110,60</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">140.443.641,37</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'115219403837</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">36.869,55</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">140.443.751,97</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'110819403797</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">58,62</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">140.480.621,52</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'110819403797</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">19.542,84</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">140.480.680,14</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'112819403747</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">110,60</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">140.500.222,98</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'112819403747</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">36.869,55</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">140.500.333,58</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'114819403712</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">58,62</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">140.537.203,13</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'114819403712</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">19.542,84</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">140.537.261,75</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'1531243474</td><td align="left" style="width:230px;">Transf. Internet Terceros Banplus</td><td align="right" style="width:130px;">3.311.084,12</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">140.556.804,59</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'110719397510</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">1.131,53</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">143.867.888,71</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'110719397510</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">377.177,96</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">143.869.020,24</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'7</td><td align="left" style="width:230px;">Comision convenio nomina</td><td align="right" style="width:130px;">19.909,55</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">144.246.198,20</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'7</td><td align="left" style="width:230px;">Debitos Nomina Plus</td><td align="right" style="width:130px;">995.477,85</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">144.266.107,75</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'5</td><td align="left" style="width:230px;">Comision convenio nomina</td><td align="right" style="width:130px;">10.554,67</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">145.261.585,60</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'5</td><td align="left" style="width:230px;">Debitos Nomina Plus</td><td align="right" style="width:130px;">527.733,83</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">145.272.140,27</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'1531184035</td><td align="left" style="width:230px;">Impuestos Seniat v&#237;a Web</td><td align="right" style="width:130px;">2.405.927,47</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">145.799.874,10</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'1531183595</td><td align="left" style="width:230px;">Impuestos Seniat v&#237;a Web</td><td align="right" style="width:130px;">241.483,51</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">148.205.801,57</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'1531182678</td><td align="left" style="width:230px;">Impuestos Seniat v&#237;a Web</td><td align="right" style="width:130px;">39.048.337,94</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">148.447.285,08</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'1</td><td align="left" style="width:230px;">Atencion Telefonica IVR</td><td align="right" style="width:130px;">54,00</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">187.495.623,02</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'113419391601</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">3.622,27</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">187.495.677,02</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'113419391601</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">1.207.423,34</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">187.499.299,29</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'110419391102</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">903,65</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">188.706.722,63</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'110419391102</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">301.219,16</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">188.707.626,28</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'110819389781</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">55,84</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">189.008.845,44</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'110819389781</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">18.613,66</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">189.008.901,28</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'111619389021</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">393,90</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">189.027.514,94</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'111619389021</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">131.302,95</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">189.027.908,84</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'113919388426</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">781,76</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">189.159.211,79</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'113919388426</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">260.589,57</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">189.159.993,55</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'1531135262</td><td align="left" style="width:230px;">Transf. Internet Terceros Banplus</td><td align="right" style="width:130px;">42.874,43</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">189.420.583,12</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'114019383591</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">154,73</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">189.463.457,55</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'114019383591</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">51.578,42</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">189.463.612,28</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'112319383053</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">111,68</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">189.515.190,70</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'112319383053</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">37.227,32</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">189.515.302,38</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'111719380649</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">247,44</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">189.552.529,70</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'111719380649</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">82.481,15</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">189.552.777,14</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'1531095202</td><td align="left" style="width:230px;">Transf. Internet Terceros Banplus</td><td align="right" style="width:130px;">40.073,17</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">189.635.258,29</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'112419380076</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">1.131,78</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">189.675.331,46</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">05/11/2026</td><td align="left" style="width:130px;">'112419380076</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">377.262,24</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">189.676.463,24</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">04/11/2026</td><td align="left" style="width:130px;">'111519372634</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">158,69</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">190.053.725,48</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">04/11/2026</td><td align="left" style="width:130px;">'111519372634</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">52.897,22</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">190.053.884,17</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">04/11/2026</td><td align="left" style="width:130px;">'115619372608</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">101,37</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">190.106.781,39</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">04/11/2026</td><td align="left" style="width:130px;">'115619372608</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">33.791,50</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">190.106.882,76</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">04/11/2026</td><td align="left" style="width:130px;">'112019372571</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">169,47</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">190.140.674,26</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">04/11/2026</td><td align="left" style="width:130px;">'112019372571</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">56.490,43</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">190.140.843,73</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">04/11/2026</td><td align="left" style="width:130px;">'115819370241</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">899,09</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">190.197.334,16</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">04/11/2026</td><td align="left" style="width:130px;">'115819370241</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">299.696,80</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">190.198.233,25</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">04/11/2026</td><td align="left" style="width:130px;">'110719368237</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">55,98</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">190.497.930,05</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">04/11/2026</td><td align="left" style="width:130px;">'110719368237</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">18.660,48</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">190.497.986,03</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">04/11/2026</td><td align="left" style="width:130px;">'113519368107</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">529,49</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">190.516.646,51</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">04/11/2026</td><td align="left" style="width:130px;">'113519368107</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">176.499,74</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">190.517.176,00</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">04/11/2026</td><td align="left" style="width:130px;">'111819367943</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">133,76</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">190.693.675,74</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">04/11/2026</td><td align="left" style="width:130px;">'111819367943</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">44.589,54</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">190.693.809,50</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">04/11/2026</td><td align="left" style="width:130px;">'112619367889</td><td align="left" style="width:230px;">NC Reverso Comision</td><td align="right" style="width:130px;"></td><td align="right" style="width:130px;">133,76</td><td align="right" style="width:230px;">190.738.399,04</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">04/11/2026</td><td align="left" style="width:130px;">'112619367889</td><td align="left" style="width:230px;">Comision Rechazo Transferencia</td><td align="right" style="width:130px;">14,00</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">190.738.265,28</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">04/11/2026</td><td align="left" style="width:130px;">'112619367889</td><td align="left" style="width:230px;">Dev. Transferencia</td><td align="right" style="width:130px;"></td><td align="right" style="width:130px;">44.589,54</td><td align="right" style="width:230px;">190.738.279,28</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">04/11/2026</td><td align="left" style="width:130px;">'112619367889</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">133,76</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">190.693.689,74</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">04/11/2026</td><td align="left" style="width:130px;">'112619367889</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">44.589,54</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">190.693.823,50</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">04/11/2026</td><td align="left" style="width:130px;">'110019365256</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">80,38</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">190.738.413,04</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">04/11/2026</td><td align="left" style="width:130px;">'110019365256</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">26.796,52</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">190.738.493,42</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">04/11/2026</td><td align="left" style="width:130px;">'112719360671</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">144,29</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">190.765.289,94</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">04/11/2026</td><td align="left" style="width:130px;">'112719360671</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">48.099,75</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">190.765.434,23</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">04/11/2026</td><td align="left" style="width:130px;">'114129845</td><td align="left" style="width:230px;">Emision Estado de Cuenta en Divisas</td><td align="right" style="width:130px;">1.370,00</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">190.813.533,98</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">04/11/2026</td><td align="left" style="width:130px;">'1</td><td align="left" style="width:230px;">Emision de Estado de Cuenta</td><td align="right" style="width:130px;">54,00</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">190.814.903,98</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">04/11/2026</td><td align="left" style="width:130px;">'369002</td><td align="left" style="width:230px;">Mantenimiento de Cuenta</td><td align="right" style="width:130px;">6.839,00</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">190.814.957,98</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">04/11/2026</td><td align="left" style="width:130px;">'113219350698</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">55,60</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">190.821.796,98</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">04/11/2026</td><td align="left" style="width:130px;">'113219350698</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">18.535,11</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">190.821.852,58</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">04/11/2026</td><td align="left" style="width:130px;">'113019346354</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">757,10</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">190.840.387,69</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">04/11/2026</td><td align="left" style="width:130px;">'113019346354</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">252.369,61</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">190.841.144,79</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">04/11/2026</td><td align="left" style="width:130px;">'113219345116</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">79,04</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">191.093.514,40</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">04/11/2026</td><td align="left" style="width:130px;">'113219345116</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">26.349,99</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">191.093.593,44</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">04/11/2026</td><td align="left" style="width:130px;">'112419342667</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">272,13</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">191.119.943,43</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">04/11/2026</td><td align="left" style="width:130px;">'112419342667</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">90.711,59</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">191.120.215,56</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">04/11/2026</td><td align="left" style="width:130px;">'9010974610</td><td align="left" style="width:230px;">Acreditacion de Plazo Fijo</td><td align="right" style="width:130px;"></td><td align="right" style="width:130px;">81.564.000,00</td><td align="right" style="width:230px;">191.210.927,15</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">04/11/2026</td><td align="left" style="width:130px;">'9010974607</td><td align="left" style="width:230px;">Acreditacion de Plazo Fijo</td><td align="right" style="width:130px;"></td><td align="right" style="width:130px;">452.000,50</td><td align="right" style="width:230px;">109.646.927,15</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">03/11/2026</td><td align="left" style="width:130px;">'114319331242</td><td align="left" style="width:230px;">Comision Transferencia</td><td align="right" style="width:130px;">18.375,70</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">109.194.926,65</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">03/11/2026</td><td align="left" style="width:130px;">'114319331242</td><td align="left" style="width:230px;">Transferencia SGLBTR</td><td align="right" style="width:130px;">6.125.234,36</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">109.213.302,35</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">03/11/2026</td><td align="left" style="width:130px;">'1530619555</td><td align="left" style="width:230px;">Transf. Internet Terceros Banplus</td><td align="right" style="width:130px;">1.431.440,76</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">115.338.536,71</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">03/11/2026</td><td align="left" style="width:130px;">'113719329192</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">43,25</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">116.769.977,47</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">03/11/2026</td><td align="left" style="width:130px;">'113719329192</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">14.418,09</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">116.770.020,72</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">03/11/2026</td><td align="left" style="width:130px;">'110619322296</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">226,36</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">116.784.438,81</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">03/11/2026</td><td align="left" style="width:130px;">'110619322296</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">75.455,94</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">116.784.665,17</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">03/11/2026</td><td align="left" style="width:130px;">'112219322223</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">14,00</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">116.860.121,11</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">03/11/2026</td><td align="left" style="width:130px;">'112219322223</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">4.355,72</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">116.860.135,11</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">03/11/2026</td><td align="left" style="width:130px;">'112319316731</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">852,36</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">116.864.490,83</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">03/11/2026</td><td align="left" style="width:130px;">'112319316731</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">284.120,66</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">116.865.343,19</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">03/11/2026</td><td align="left" style="width:130px;">'111719316626</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">138,52</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">117.149.463,85</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">03/11/2026</td><td align="left" style="width:130px;">'111719316626</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">46.176,00</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">117.149.602,37</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">03/11/2026</td><td align="left" style="width:130px;">'113119316432</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">155,69</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">117.195.778,37</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">03/11/2026</td><td align="left" style="width:130px;">'113119316432</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">51.899,12</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">117.195.934,06</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">03/11/2026</td><td align="left" style="width:130px;">'112319316231</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">318,78</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">117.247.833,18</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">03/11/2026</td><td align="left" style="width:130px;">'112319316231</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">106.260,96</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">117.248.151,96</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">03/11/2026</td><td align="left" style="width:130px;">'111219315978</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">150,13</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">117.354.412,92</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">03/11/2026</td><td align="left" style="width:130px;">'111219315978</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">50.044,80</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">117.354.563,05</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">03/11/2026</td><td align="left" style="width:130px;">'1530503844</td><td align="left" style="width:230px;">Transf. Internet Terceros Banplus</td><td align="right" style="width:130px;">57.442,33</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">117.404.607,85</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">03/11/2026</td><td align="left" style="width:130px;">'1530501826</td><td align="left" style="width:230px;">Transf. Internet Terceros Banplus</td><td align="right" style="width:130px;">17.822,11</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">117.462.050,18</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">03/11/2026</td><td align="left" style="width:130px;">'1530451404</td><td align="left" style="width:230px;">Transf. Internet Terceros Banplus</td><td align="right" style="width:130px;">12.000,00</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">117.479.872,29</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">02/11/2026</td><td align="left" style="width:130px;">'113919294494</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">194,28</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">117.491.872,29</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">02/11/2026</td><td align="left" style="width:130px;">'113919294494</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">64.760,69</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">117.492.066,57</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">02/11/2026</td><td align="left" style="width:130px;">'112519284063</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">7.886,44</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">117.556.827,26</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">02/11/2026</td><td align="left" style="width:130px;">'112519284063</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">2.628.815,84</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">117.564.713,70</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">02/11/2026</td><td align="left" style="width:130px;">'114519280718</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">625,86</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">120.193.529,54</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">02/11/2026</td><td align="left" style="width:130px;">'114519280718</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">208.620,35</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">120.194.155,40</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">02/11/2026</td><td align="left" style="width:130px;">'112119280170</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">765,65</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">120.402.775,75</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">02/11/2026</td><td align="left" style="width:130px;">'112119280170</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">255.217,37</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">120.403.541,40</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">02/11/2026</td><td align="left" style="width:130px;">'110419280130</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">194,28</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">120.658.758,77</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">02/11/2026</td><td align="left" style="width:130px;">'110419280130</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">64.761,43</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">120.658.953,05</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">02/11/2026</td><td align="left" style="width:130px;">'112119280059</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">514,42</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">120.723.714,48</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">02/11/2026</td><td align="left" style="width:130px;">'112119280059</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">171.474,37</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">120.724.228,90</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">02/11/2026</td><td align="left" style="width:130px;">'1530227552</td><td align="left" style="width:230px;">Transf. Internet Terceros Banplus</td><td align="right" style="width:130px;">6.500,00</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">120.895.703,27</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">02/11/2026</td><td align="left" style="width:130px;">'112019279136</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">9.540,00</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">120.902.203,27</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">02/11/2026</td><td align="left" style="width:130px;">'112019279136</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">3.180.000,00</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">120.911.743,27</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">02/11/2026</td><td align="left" style="width:130px;">'115419279058</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">9.540,00</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">124.091.743,27</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">02/11/2026</td><td align="left" style="width:130px;">'115419279058</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">3.180.000,00</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">124.101.283,27</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">02/11/2026</td><td align="left" style="width:130px;">'330031784381</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">7.331,16</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">127.281.283,27</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">02/11/2026</td><td align="left" style="width:130px;">'330031784381</td><td align="left" style="width:230px;">NC Transf Inmediata</td><td align="right" style="width:130px;"></td><td align="right" style="width:130px;">488.744,15</td><td align="right" style="width:230px;">127.288.614,43</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">02/11/2026</td><td align="left" style="width:130px;">'111419270719</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">35,48</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">126.799.870,28</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">02/11/2026</td><td align="left" style="width:130px;">'111419270719</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">11.827,73</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">126.799.905,76</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">02/11/2026</td><td align="left" style="width:130px;">'110419270658</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">101,15</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">126.811.733,49</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">02/11/2026</td><td align="left" style="width:130px;">'110419270658</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">33.717,40</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">126.811.834,64</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">02/11/2026</td><td align="left" style="width:130px;">'110019268309</td><td align="left" style="width:230px;">Comision Transferencia Inmediata</td><td align="right" style="width:130px;">7.993,01</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">126.845.552,04</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">02/11/2026</td><td align="left" style="width:130px;">'110019268309</td><td align="left" style="width:230px;">ND Transf Inmediata</td><td align="right" style="width:130px;">2.664.339,46</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">126.853.545,05</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">02/11/2026</td><td align="left" style="width:130px;">'111319268073</td><td align="left" style="width:230px;">Comision Transferencia</td><td align="right" style="width:130px;">75.000,00</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">129.517.884,51</td>
+		</tr><tr class="tabla-movimientosConsolidado par" style="font-style:normal;">
+			<td align="left" style="width:130px;">02/11/2026</td><td align="left" style="width:130px;">'111319268073</td><td align="left" style="width:230px;">Transferencia SGLBTR</td><td align="right" style="width:130px;">25.000.000,00</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">129.592.884,51</td>
+		</tr><tr>
+			<td align="left" style="width:130px;">02/11/2026</td><td align="left" style="width:130px;">'1530133477</td><td align="left" style="width:230px;">Transf. Internet Terceros Banplus</td><td align="right" style="width:130px;">9.000,00</td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">154.592.884,51</td>
+		</tr><tr class="totales" style="font-style:normal;">
+			<td align="left" style="width:130px;"></td><td align="left" style="width:130px;">&nbsp;</td><td align="left" style="width:230px;">Saldo Inicial</td><td align="right" style="width:130px;"></td><td align="right" style="width:130px;"></td><td align="right" style="width:230px;">154.601.884,51</td>
+		</tr>
+	</table>
+</div>

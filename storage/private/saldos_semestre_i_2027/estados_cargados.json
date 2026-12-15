@@ -1,0 +1,118 @@
+{
+    "PLAZA DOUGLAS": {
+        "estados": [
+            {
+                "archivo": "a86b35d105db0899035eefc88c90f2bb.xlsx",
+                "nombre_original": "MOVIMIENTOS BANCO PLAZA DOUGLAS DIAZ (2).xlsx",
+                "desde": "2026-11-01",
+                "hasta": "2026-11-30",
+                "cargado_en": "2026-12-01T17:52:21+00:00"
+            },
+            {
+                "archivo": "31c65a84ab907fa5983e223eefd1db3d.xlsx",
+                "nombre_original": "Movimientos de Cuentas SR DOUGLAS DICIEMBRE HASTA 8-12.xlsx",
+                "desde": "2026-12-01",
+                "hasta": "2026-12-08",
+                "cargado_en": "2026-12-10T19:50:12+00:00",
+                "saldo_inicial_estado": null,
+                "fecha_saldo_inicial_estado": null
+            }
+        ]
+    },
+    "BANCAMIGA": {
+        "estados": [
+            {
+                "archivo": "cf8d539505bfb9858afa56f9b6776911.xls",
+                "nombre_original": "BANCAMIGA.xls",
+                "desde": "2026-12-01",
+                "hasta": "2026-12-07",
+                "cargado_en": "2026-12-10T13:47:21+00:00"
+            },
+            {
+                "archivo": "5c9d0491a76d3725def8976fd38da78a.xls",
+                "nombre_original": "BANCAMIGA.xls",
+                "desde": "2026-11-02",
+                "hasta": "2026-11-30",
+                "cargado_en": "2026-12-10T19:44:09+00:00",
+                "saldo_inicial_estado": null,
+                "fecha_saldo_inicial_estado": null
+            }
+        ]
+    },
+    "PLAZA": {
+        "estados": [
+            {
+                "archivo": "66ab1118c68514f34356b9796ffbe0ab.xlsx",
+                "nombre_original": "BANCO PLAZA.xlsx",
+                "desde": "2026-12-01",
+                "hasta": "2026-12-07",
+                "cargado_en": "2026-12-10T13:47:57+00:00"
+            },
+            {
+                "archivo": "f3e794533685b4a9e59637ba0731448e.xlsx",
+                "nombre_original": "BANCO PLAZA.xlsx",
+                "desde": "2026-11-02",
+                "hasta": "2026-11-30",
+                "cargado_en": "2026-12-10T19:45:41+00:00",
+                "saldo_inicial_estado": null,
+                "fecha_saldo_inicial_estado": null
+            }
+        ]
+    },
+    "BANESCO": {
+        "estados": [
+            {
+                "archivo": "a2b4b1d6d287db44c194035bbad6a7e2.xls",
+                "nombre_original": "BANESCO.xls",
+                "desde": "2026-12-01",
+                "hasta": "2026-12-07",
+                "cargado_en": "2026-12-10T13:47:44+00:00"
+            },
+            {
+                "archivo": "c38d2d414962c856a3b5518dff79c230.xls",
+                "nombre_original": "BANESCO.xls",
+                "desde": "2026-11-02",
+                "hasta": "2026-11-30",
+                "cargado_en": "2026-12-10T19:45:11+00:00",
+                "saldo_inicial_estado": null,
+                "fecha_saldo_inicial_estado": null
+            }
+        ]
+    },
+    "BANPLUS": {
+        "estados": [
+            {
+                "archivo": "7ec75e83d759d8ccad5608ed0b4d5a6a.xls",
+                "nombre_original": "BANPLUS.xls",
+                "desde": "2026-12-01",
+                "hasta": "2026-12-08",
+                "cargado_en": "2026-12-10T13:48:09+00:00"
+            },
+            {
+                "archivo": "308816073015c9cc4df7618455dcd7e5.xls",
+                "nombre_original": "BANPLUS.xls",
+                "desde": "2026-11-02",
+                "hasta": "2026-12-01",
+                "cargado_en": "2026-12-10T19:46:41+00:00",
+                "saldo_inicial_estado": null,
+                "fecha_saldo_inicial_estado": null
+            },
+            {
+                "archivo": "e78f36398a0f1dd6a2e30241c6ddb723.xls",
+                "nombre_original": "BANPLUS.xls",
+                "desde": "2026-12-01",
+                "hasta": "2026-12-08",
+                "cargado_en": "2026-12-10T19:48:33+00:00",
+                "saldo_inicial_estado": null,
+                "fecha_saldo_inicial_estado": null
+            }
+        ]
+    },
+    "ELI VENEZUELA": {
+        "archivo": "fbbced1d1658d5671decbcb9298ec364.pdf",
+        "nombre_original": "ELI VENEZUELA.pdf",
+        "desde": "2026-11-01",
+        "hasta": "2026-11-30",
+        "cargado_en": "2026-12-03T15:02:09+00:00"
+    }
+}

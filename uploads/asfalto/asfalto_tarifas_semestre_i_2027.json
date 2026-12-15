@@ -1,0 +1,17 @@
+{
+    "version": 1,
+    "historial": [
+        {
+            "cliente_clave": "AJR EMICA",
+            "cliente": "AJR EMICA",
+            "desde": "2026-12-07",
+            "tarifa": 43,
+            "anterior": null,
+            "anterior_modo": "auto",
+            "nueva": 43,
+            "nueva_modo": "manual",
+            "registrado_en": "2026-12-10T13:07:00+00:00",
+            "registrado_por": "Administrador"
+        }
+    ]
+}
