@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../vendor/autoload.php';
 
 class concreto_importador
 {
@@ -330,30 +331,93 @@ class concreto_importador
             throw new RuntimeException('El archivo excede el máximo permitido de 10.000 filas.');
         }
 
+        $formulaSpreadsheet = null;
+        $formulaWorksheet = null;
+        $getFormulaValue = function ($coordinate) use ($path, $colMap, &$formulaSpreadsheet, &$formulaWorksheet) {
+            if ($formulaWorksheet === null) {
+                $formulaSpreadsheet = \PhpOffice\PhpSpreadsheet\IOFactory::load($path);
+                $formulaWorksheet = $formulaSpreadsheet->getSheetByName('MACRO');
+                if ($formulaWorksheet === null) {
+                    throw new RuntimeException('No se pudo cargar la hoja MACRO para calcular fórmulas.');
+                }
+            }
+
+            $cell = $formulaWorksheet->getCell($coordinate);
+            if ($cell->getDataType() !== \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_FORMULA) {
+                return null;
+            }
+
+            $formula = (string) $cell->getValue();
+            if (strpos($formula, '[#This Row]') !== false) {
+                preg_match('/^([A-Z]+)(\d+)$/', $coordinate, $coordinateParts);
+                $rowNumber = isset($coordinateParts[2]) ? (int) $coordinateParts[2] : 0;
+                $directFormula = preg_replace_callback(
+                    '/[A-Za-z_][A-Za-z0-9_]*\[\[#This Row\],\[([^\]]+)\]\]/',
+                    function ($matches) use ($colMap, $rowNumber) {
+                        $header = self::normalizarTexto($matches[1]);
+                        if (!isset($colMap[$header])) {
+                            return $matches[0];
+                        }
+                        return $colMap[$header] . $rowNumber;
+                    },
+                    $formula
+                );
+                if ($directFormula !== $formula) {
+                    $calculation = \PhpOffice\PhpSpreadsheet\Calculation\Calculation::getInstance($formulaSpreadsheet);
+                    $value = $calculation->calculateFormula(
+                        $directFormula,
+                        $coordinate,
+                        $formulaWorksheet->getCell($coordinate)
+                    );
+                    if (is_string($value) && preg_match('/^#/', $value)) {
+                        throw new RuntimeException('No se pudo calcular la fórmula de la celda ' . $coordinate . ': ' . $value);
+                    }
+                    return $value;
+                }
+            }
+
+            $value = $cell->getCalculatedValue();
+            if (is_string($value) && preg_match('/^#/', $value)) {
+                throw new RuntimeException('No se pudo calcular la fórmula de la celda ' . $coordinate . ': ' . $value);
+            }
+            return $value;
+        };
+
         for ($row = 8; $row <= $lastRow; $row++) {
             $rData = $rows[$row] ?? array();
-            $values = array(
-                'A' => $rData[$colAnio] ?? null,
-                'B' => $rData[$colFecha] ?? null,
-                'C' => $rData[$colMes] ?? null,
-                'D' => $rData[$colBoleta] ?? null,
-                'E' => $rData[$colCliente] ?? null,
-                'F' => $rData[$colConcepto] ?? null,
-                'G' => $rData[$colTipo] ?? null,
-                'H' => $rData[$colAbono] ?? null,
-                'I' => $rData[$colCantidad] ?? null,
-                'J' => $rData[$colPU] ?? null,
-                'K' => $rData[$colDespacho] ?? null,
-                'L' => $rData[$colMontoAbono] ?? null,
-                'M' => $colMontoAbonoBs !== null ? ($rData[$colMontoAbonoBs] ?? null) : null,
-                'N' => $colPorCancelar !== null ? ($rData[$colPorCancelar] ?? null) : null,
-                'O' => $rData[$colTasa] ?? null,
-                'P' => $rData[$colBanco] ?? null,
-                'Q' => $rData[$colRef] ?? null,
-                'R' => $rData[$colDivisa] ?? null,
-                'S' => $rData[$colObra] ?? null,
-                'T' => $rData[$colObs] ?? null,
+            $sourceColumns = array(
+                'A' => $colAnio,
+                'B' => $colFecha,
+                'C' => $colMes,
+                'D' => $colBoleta,
+                'E' => $colCliente,
+                'F' => $colConcepto,
+                'G' => $colTipo,
+                'H' => $colAbono,
+                'I' => $colCantidad,
+                'J' => $colPU,
+                'K' => $colDespacho,
+                'L' => $colMontoAbono,
+                'M' => $colMontoAbonoBs,
+                'N' => $colPorCancelar,
+                'O' => $colTasa,
+                'P' => $colBanco,
+                'Q' => $colRef,
+                'R' => $colDivisa,
+                'S' => $colObra,
+                'T' => $colObs
             );
+            $values = array();
+            foreach ($sourceColumns as $key => $column) {
+                $value = $column !== null ? ($rData[$column] ?? null) : null;
+                if ($column !== null) {
+                    $formulaValue = $getFormulaValue($column . $row);
+                    if ($formulaValue !== null) {
+                        $value = $formulaValue;
+                    }
+                }
+                $values[$key] = $value;
+            }
             if ($this->filaVacia($values)) {
                 continue;
             }

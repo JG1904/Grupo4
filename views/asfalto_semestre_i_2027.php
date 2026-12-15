@@ -1,6 +1,8 @@
 <?php
 require_once __DIR__ . '/../bd/sesion.php';
 require_once __DIR__ . '/../vendor/autoload.php';
+require_once __DIR__ . '/../bd/cuentas_cobrar_dashboard.php';
+require_once __DIR__ . '/../bd/cuentas_cobrar_reporte.php';
 
 $sesion = new sesion();
 $sesion->sesion();
@@ -34,6 +36,7 @@ $mensajeCarga = '';
 $tipoMensajeCarga = 'info';
 $movimientosFuente = array();
 $movimientos = array();
+$abonosFuente = array();
 $clientes = array();
 $clientesTarifa = array();
 $historialTarifas = array();
@@ -118,7 +121,8 @@ function asfalto_i2027_tarifa_base($cliente, $ente, $tarifaFuente)
     }
     if (is_numeric($tarifaFuente)) {
         $tarifa = (float) $tarifaFuente;
-        if (in_array($tarifa, array(35.0, 43.0, 45.0), true) || ($tarifa >= 60 && $tarifa <= 95)) {
+        if (in_array($tarifa, array(35.0, 43.0, 45.0), true) ||
+            ($tarifa >= 60 && $tarifa <= 95 && floor($tarifa) === $tarifa)) {
             return $tarifa;
         }
     }
@@ -459,6 +463,34 @@ try {
     for ($fila = 8; $fila <= $ultimaFila; $fila++) {
         $cliente = trim((string) $hoja->getCell('D' . $fila)->getValue());
         $estado = asfalto_i2027_normalizar($hoja->getCell('L' . $fila)->getValue());
+        $tipoMovimiento = asfalto_i2027_normalizar($hoja->getCell('M' . $fila)->getValue());
+        if ($tipoMovimiento === 'ABONO') {
+            $fechaAbono = asfalto_i2027_fecha($hoja->getCell('B' . $fila)->getValue());
+            if ($fechaAbono === null) {
+                throw new RuntimeException('La fila ' . $fila . ' está marcada como ABONO, pero no tiene una fecha válida.');
+            }
+            if ($fechaAbono >= $fechaInicioPeriodo) {
+                $montoAbono = $hoja->getCell('Q' . $fila)->getCalculatedValue();
+                if (!is_numeric($montoAbono) || (float) $montoAbono < 0) {
+                    throw new RuntimeException('La fila ' . $fila . ' tiene un monto de abono inválido.');
+                }
+                if ((float) $montoAbono > 0) {
+                    $boletoAbono = $hoja->getCell('F' . $fila)->getCalculatedValue();
+                    $abonosFuente[] = array(
+                        'fecha' => $fechaAbono,
+                        'boleta' => is_numeric($boletoAbono) ? (string) (int) $boletoAbono : trim((string) $boletoAbono),
+                        'cliente' => $cliente !== '' ? $cliente : 'Sin cliente',
+                        'referencia' => trim(implode(' ', array_filter(array(
+                            trim((string) $hoja->getCell('R' . $fila)->getValue()),
+                            trim((string) $hoja->getCell('S' . $fila)->getValue())
+                        )))),
+                        'monto_usd' => (float) $montoAbono,
+                        'monto_bs' => null
+                    );
+                }
+            }
+            continue;
+        }
         if ($estado !== 'APLICA' || $cliente === '' || asfalto_i2027_normalizar($cliente) === 'ANULADA') {
             continue;
         }
@@ -743,6 +775,82 @@ $chartNombresClientes = array_column($chartClientes, 'nombre');
 $chartVolumenesClientes = array_map(function ($cliente) {
     return round($cliente['volumen'], 2);
 }, $chartClientes);
+$cxcSemanalFilas = array();
+foreach ($movimientos as $movimiento) {
+    $cxcSemanalFilas[] = array(
+        'tipo' => 'despacho',
+        'fecha' => $movimiento['fecha'],
+        'boleta' => $movimiento['boleto'],
+        'cliente' => $movimiento['cliente'],
+        'detalle' => $movimiento['categoria'] !== null ? $movimiento['categoria'] : 'Mezcla asfáltica',
+        'monto_usd' => $movimiento['tarifa'] !== null ? $movimiento['monto'] : null,
+        'saldo_usd' => null,
+        'monto_bs' => null,
+        'referencia' => ''
+    );
+}
+foreach ($abonosFuente as $abono) {
+    if ($abono['fecha'] < $fechaDesde || $abono['fecha'] > $fechaHasta) {
+        continue;
+    }
+    $cxcSemanalFilas[] = array_merge($abono, array(
+        'tipo' => 'abono',
+        'detalle' => '',
+        'saldo_usd' => null
+    ));
+}
+$cxcSemanalResultado = acm_cxc_semanal_agrupar($cxcSemanalFilas);
+$cxcSemanalArea = 'Asfalto';
+$cxcSemanalId = 'asfalto';
+$cxcSemanalNota = 'Los despachos se calculan con la tarifa del historial vigente. La Macro no incluye un saldo pendiente por boleta; el importe despachado no debe interpretarse como saldo confirmado. Los abonos, cuando estén en el rango, se listan por separado.';
+
+$reporteMovimientos = array();
+foreach ($movimientos as $movimiento) {
+    $reporteMovimientos[] = array(
+        'fecha' => $movimiento['fecha'],
+        'cliente' => asfalto_i2027_nombre_empresa($movimiento['cliente']),
+        'detalle' => $movimiento['categoria'] !== null ? $movimiento['categoria'] : 'Mezcla asfáltica',
+        'cantidad' => (float) $movimiento['cantidad'],
+        'facturado_usd' => $movimiento['tarifa'] !== null ? (float) $movimiento['monto'] : 0.0,
+        'clasificacion' => 'normal'
+    );
+}
+$reporteAbonos = array();
+foreach ($abonosFuente as $abono) {
+    if ($abono['fecha'] < $fechaDesde || $abono['fecha'] > $fechaHasta) {
+        continue;
+    }
+    $reporteAbonos[] = array(
+        'fecha' => $abono['fecha'],
+        'cliente' => asfalto_i2027_nombre_empresa($abono['cliente']),
+        'referencia' => trim(implode(' · ', array_filter(array($abono['boleta'], $abono['referencia'])))),
+        'monto_usd' => (float) $abono['monto_usd'],
+        'monto_bs' => null,
+        'tasa_bcv' => null
+    );
+}
+$reporteProducto = acm_cxc_reporte_compilar(
+    'asfalto',
+    'Asfalto',
+    't',
+    $fechaDesde,
+    $fechaHasta,
+    $reporteMovimientos,
+    $reporteAbonos
+);
+if (isset($_GET['informe']) && in_array($_GET['informe'], array('pdf', 'xlsx'), true)) {
+    if ($errorFuente !== '') {
+        http_response_code(503);
+        exit('No se puede generar el informe porque no se pudo cargar la fuente de Asfalto.');
+    }
+    acm_cxc_reporte_generar($reporteProducto, $_GET['informe']);
+}
+$reportePdfQuery = $_GET;
+$reportePdfQuery['informe'] = 'pdf';
+$reportePdfUrl = '?' . http_build_query($reportePdfQuery);
+$reporteExcelQuery = $_GET;
+$reporteExcelQuery['informe'] = 'xlsx';
+$reporteExcelUrl = '?' . http_build_query($reporteExcelQuery);
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -755,6 +863,7 @@ $chartVolumenesClientes = array_map(function ($cliente) {
   <link rel="stylesheet" href="../plugins/fontawesome/css/all.min.css">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/concreto-reportes.css">
+  <link rel="stylesheet" href="../css/cuentas-cobrar-semanal.css">
   <style>
     :root { --asphalt-primary:#36566f; --asphalt-bg:#f4f6f8; --asphalt-border:#e2e8f0; }
     body { background:var(--asphalt-bg); }
@@ -780,6 +889,8 @@ $chartVolumenesClientes = array_map(function ($cliente) {
     .asphalt-i-filters { display:flex; flex-wrap:wrap; align-items:flex-end; gap:12px; }
     .asphalt-i-filters label { margin:0; color:#475569; font-size:12px; font-weight:700; }
     .asphalt-i-filters input { display:block; min-width:155px; margin-top:5px; padding:7px 9px; border:1px solid #cbd5e1; border-radius:6px; }
+    .asphalt-i-filter-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
+    .asphalt-i-filter-actions a { display:inline-block; text-decoration:none; }
     .asphalt-i-button { padding:8px 14px; border:0; border-radius:6px; background:var(--asphalt-primary); color:#fff; font-weight:700; }
     .asphalt-i-kpis { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; margin-bottom:20px; }
     .asphalt-i-kpi { min-width:0; padding:17px; border:1px solid var(--asphalt-border); border-radius:11px; background:#fff; box-shadow:0 4px 14px rgba(0,0,0,.04); }
@@ -955,6 +1066,13 @@ $chartVolumenesClientes = array_map(function ($cliente) {
       <label>Hasta<input type="date" name="hasta" min="<?php echo asfalto_i2027_esc($fechaInicioPeriodo); ?>" value="<?php echo asfalto_i2027_esc($fechaHasta); ?>"></label>
       <button type="submit" class="asphalt-i-button"><i class="fas fa-filter" aria-hidden="true"></i> Aplicar filtro</button>
     </form>
+    <?php if ($errorFuente === ''): ?>
+      <p class="asphalt-i-subtitle">El informe consolida el rango seleccionado e incluye abonos convertidos a Bs. por tasa BCV y la última relación histórica de CxC, separada del saldo del período.</p>
+      <div class="asphalt-i-filter-actions">
+        <a class="asphalt-i-button" href="<?php echo asfalto_i2027_esc($reportePdfUrl); ?>">Informe PDF</a>
+        <a class="asphalt-i-button" href="<?php echo asfalto_i2027_esc($reporteExcelUrl); ?>">Informe Excel</a>
+      </div>
+    <?php endif; ?>
   </section>
 
   <section class="asphalt-i-kpis" aria-label="Indicadores de Asfalto">
@@ -963,6 +1081,11 @@ $chartVolumenesClientes = array_map(function ($cliente) {
     <article class="asphalt-i-kpi"><div class="asphalt-i-kpi-label">Clientes con despachos</div><div class="asphalt-i-kpi-value"><?php echo (int) $clientesActivos; ?></div></article>
     <article class="asphalt-i-kpi"><div class="asphalt-i-kpi-label">Despachos incluidos</div><div class="asphalt-i-kpi-value"><?php echo count($movimientos); ?></div></article>
   </section>
+  <?php
+    $cxcSemanalArea = 'Asfalto';
+    $cxcSemanalId = 'asfalto';
+    require __DIR__ . '/partials/cuentas_cobrar_semanal.php';
+  ?>
 
   <section class="asphalt-i-panel" aria-labelledby="asphalt-i-charts-title">
     <h2 id="asphalt-i-charts-title">Panel analítico</h2>

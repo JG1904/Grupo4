@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/../bd/sesion.php';
 require_once __DIR__ . '/../vendor/autoload.php';
+require_once __DIR__ . '/../bd/cuentas_cobrar_dashboard.php';
 
 $sesion = new sesion();
 $sesion->sesion();
@@ -23,6 +24,20 @@ $conciliacionBancosSeptiembreUrl = $esAdministrador ? 'conciliacion_bancos_septi
 $conciliacionBancosOctubreUrl = $esAdministrador ? 'conciliacion_bancos_octubre.php' : '../views_usuario/conciliacion_bancos_octubre.php';
 $conciliacionBancosNoviembreUrl = $esAdministrador ? 'conciliacion_bancos_noviembre.php' : '../views_usuario/conciliacion_bancos_noviembre.php';
 $relacionSemestreIIUrl = $esAdministrador ? 'asfalto_relacion_semestre_ii.php' : '../views_usuario/asfalto_relacion_semestre_ii.php';
+$cuentasCobrarUrl = $esAdministrador
+    ? 'cuentas_cobrar.php?semestre=2026-II&area=asfalto'
+    : '../views_usuario/cuentas_cobrar.php?semestre=2026-II&area=asfalto';
+$cxcSemanalUrl = $esAdministrador
+    ? 'asfalto_semestre_i_2027.php'
+    : '../views_usuario/asfalto_semestre_i_2027.php';
+$cuentasCobrarResumen = null;
+$cuentasCobrarError = '';
+try {
+    $cuentasCobrarResumen = acm_cxc_dashboard_resumen('asfalto', '2026-II');
+} catch (Throwable $error) {
+    error_log('No se pudo cargar el resumen de cuentas por cobrar de asfalto: ' . $error->getMessage());
+    $cuentasCobrarError = $error->getMessage();
+}
 $fuente = 'RELACION POR EMPRESA MEZCLA ASFALTICA 2026 SEMESTRE II.xlsx';
 $rutaFuente = __DIR__ . '/../uploads/asfalto/' . $fuente;
 $errorFuente = '';
@@ -283,6 +298,24 @@ $clientesVolumenes = array_map(function ($fila) {
       <div class="asphalt-kpi-icon"><i class="fas fa-road" aria-hidden="true"></i></div>
       <div><div class="asphalt-kpi-label">Mezcla principal</div><div class="asphalt-kpi-value"><?php echo asfalto_esc($mezclaPrincipal['nombre']); ?></div><div class="asphalt-kpi-note"><?php echo asfalto_num($mezclaPrincipal['volumen']); ?> t · <?php echo asfalto_num($mezclaPrincipal['porcentaje'], 1); ?>% del volumen</div></div>
     </article>
+  </section>
+
+  <section class="asphalt-source d-flex align-items-center justify-content-between flex-wrap" aria-label="Cuentas por cobrar de asfalto">
+    <div>
+      <strong><i class="fas fa-file-invoice-dollar mr-2" aria-hidden="true"></i>Cuentas por cobrar · Semestre II 2026</strong>
+      <?php if ($cuentasCobrarError !== ''): ?>
+      <div class="mt-1 text-danger">No se pudieron consultar: <?php echo asfalto_esc($cuentasCobrarError); ?></div>
+      <?php elseif ($cuentasCobrarResumen !== null): ?>
+      <div class="mt-1">Saldo reportado: <strong><?php echo asfalto_esc(acm_cxc_dashboard_formatear_saldo($cuentasCobrarResumen['saldo'], $cuentasCobrarResumen['moneda'])); ?></strong> · <?php echo (int) $cuentasCobrarResumen['cantidad_clientes']; ?> clientes · Última carga: <?php echo asfalto_esc(date('d/m/Y', strtotime($cuentasCobrarResumen['fecha_carga']))); ?></div>
+      <div class="mt-1">Según la última relación importada; el detalle está disponible por cliente.</div>
+      <?php else: ?>
+      <div class="mt-1">No hay una relación importada para este período.</div>
+      <?php endif; ?>
+    </div>
+    <div class="d-flex flex-wrap mt-2 mt-md-0">
+      <a class="btn btn-primary btn-sm mr-2 mb-1" href="<?php echo asfalto_esc($cxcSemanalUrl); ?>">Ver detalle semanal</a>
+      <a class="btn btn-outline-primary btn-sm mb-1" href="<?php echo asfalto_esc($cuentasCobrarUrl); ?>">Ver saldo por cliente</a>
+    </div>
   </section>
 
   <div class="asphalt-grid">

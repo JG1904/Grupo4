@@ -1634,6 +1634,15 @@ function ingresos_i_2027_clasificar_movimientos_concepto(&$creditos)
     unset($credito);
 }
 
+function ingresos_i_2027_tokens_identificador_cliente($texto)
+{
+    $texto = ingresos_i_2027_normalizar($texto);
+    preg_match_all('/(?<![A-Z0-9])[VEJ]\d{9}(?!\d)/u', $texto, $identificadores);
+    preg_match_all('/(?<!\d)\d{10}(?!\d)/', $texto, $telefonos);
+
+    return array_values(array_unique(array_merge($identificadores[0], $telefonos[0])));
+}
+
 function ingresos_i_2027_clasificar_por_cliente_bancario(&$creditos, $recibos, $clientesAsfalto, $perfilesClientes)
 {
     $perfiles = array();
@@ -1670,6 +1679,37 @@ function ingresos_i_2027_clasificar_por_cliente_bancario(&$creditos, $recibos, $
         'Pago parcial',
         'Cliente identificado; despacho pendiente',
     );
+    $perfilesPorIdentificador = array(
+        'J405262729' => array(
+            'tipo' => 'Agregados',
+            'cliente' => 'INTERCONCRETO',
+            'material' => 'PIEDRA PICADA',
+        ),
+    );
+    foreach ($creditos as &$credito) {
+        if (($credito['tipo'] ?? '') !== '' || !empty($credito['ajuste_manual'])) {
+            continue;
+        }
+        $tokens = ingresos_i_2027_tokens_identificador_cliente(
+            (string) ($credito['referencia'] ?? '') . ' ' . (string) ($credito['descripcion'] ?? '')
+        );
+        foreach ($tokens as $token) {
+            if (!isset($perfilesPorIdentificador[$token])) {
+                continue;
+            }
+            $perfil = $perfilesPorIdentificador[$token];
+            $credito['tipo'] = $perfil['tipo'];
+            $credito['cliente'] = $perfil['cliente'];
+            $credito['material'] = $perfil['material'];
+            $credito['estado_cruce'] = 'Cliente identificado; despacho pendiente';
+            $credito['observaciones'] = 'El RIF ' . $token
+                . ' coincide con INTER CONCRETO C.A. y con el cliente INTERCONCRETO de la Macro de Agregados; '
+                . 'el despacho específico queda pendiente de confirmar.';
+            break;
+        }
+    }
+    unset($credito);
+
     foreach ($creditos as $credito) {
         if (in_array($credito['tipo'] ?? '', array('Agregados', 'Concreto', 'Asfalto'), true)
             && trim((string) ($credito['cliente'] ?? '')) !== ''
@@ -1708,8 +1748,7 @@ function ingresos_i_2027_clasificar_por_cliente_bancario(&$creditos, $recibos, $
             . ingresos_i_2027_normalizar($credito['cliente']) . '|'
             . ingresos_i_2027_normalizar($credito['material'] ?? '');
         $texto = ingresos_i_2027_normalizar($credito['descripcion'] ?? '');
-        preg_match_all('/(?<!\d)\d{10}(?!\d)/', $texto, $coincidencias);
-        foreach (array_unique($coincidencias[0]) as $token) {
+        foreach (ingresos_i_2027_tokens_identificador_cliente($texto) as $token) {
             $perfilesPorCuenta[$token][$clavePerfil] = true;
         }
     }
@@ -1723,8 +1762,7 @@ function ingresos_i_2027_clasificar_por_cliente_bancario(&$creditos, $recibos, $
         );
         $compactoTexto = preg_replace('/[^A-Z0-9]/', '', $texto);
         $perfilesCoincidentes = array();
-        preg_match_all('/(?<!\d)\d{10}(?!\d)/', ingresos_i_2027_normalizar($credito['descripcion'] ?? ''), $coincidencias);
-        foreach (array_unique($coincidencias[0]) as $token) {
+        foreach (ingresos_i_2027_tokens_identificador_cliente($credito['descripcion'] ?? '') as $token) {
             if (isset($perfilesPorCuenta[$token]) && count($perfilesPorCuenta[$token]) === 1) {
                 $clave = key($perfilesPorCuenta[$token]);
                 $perfilesCoincidentes[$clave] = 'cuenta';
@@ -1803,6 +1841,13 @@ function ingresos_i_2027_aplicar_interes_y_asfalto(&$creditos, $clientesAsfalto)
             $credito['tipo'] = 'Asfalto';
             $credito['cliente'] = reset($coincidencias);
             $credito['observaciones'] = 'El cliente figura en la Macro de Asfalto; no hay un registro de cobro que permita confirmar el cruce.';
+            continue;
+        }
+
+        if (preg_match('/\bTDY\s+RECIB\b/u', $texto) === 1) {
+            $credito['tipo'] = 'Por definir';
+            $credito['estado_cruce'] = 'Identidad pendiente';
+            $credito['observaciones'] = 'Transferencia recibida de un banco tercero; la descripción solo identifica un teléfono y no coincide con un cliente o cobro registrado.';
             continue;
         }
 

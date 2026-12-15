@@ -2,6 +2,7 @@
 
 require_once __DIR__ . '/../bd/sesion.php';
 require_once __DIR__ . '/../bd/agregados_importador.php';
+require_once __DIR__ . '/../bd/cuentas_cobrar_dashboard.php';
 
 $sesion = new sesion();
 $sesion->sesion();
@@ -12,6 +13,12 @@ $inicioUrl = $esAdministrador ? 'index_admin.php' : 'index_usuario.php';
 $logoutUrl = $esAdministrador ? 'logout.php' : 'logout_usuario.php';
 $comparacionUrl = $esAdministrador ? 'comparacion_semestres.php' : '../views_usuario/comparacion_semestres.php';
 $semestresUrl = $esAdministrador ? 'acm_semestres.php' : '../views_usuario/acm_semestres.php';
+$cuentasCobrarUrl = $esAdministrador
+    ? 'cuentas_cobrar.php?semestre=2026-II&area=agregados'
+    : '../views_usuario/cuentas_cobrar.php?semestre=2026-II&area=agregados';
+$cxcSemanalUrl = $esAdministrador
+    ? 'agregados_movimientos.php'
+    : '../views_usuario/agregados_movimientos.php';
 
 $scriptName = str_replace('\\', '/', isset($_SERVER['SCRIPT_NAME']) ? $_SERVER['SCRIPT_NAME'] : '');
 if (!$esAdministrador && strpos($scriptName, '/views_usuario/') === false) {
@@ -42,6 +49,15 @@ function dash_num($value)
 function dash_json($value)
 {
     return json_encode($value, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP);
+}
+
+$cuentasCobrarResumen = null;
+$cuentasCobrarError = '';
+try {
+    $cuentasCobrarResumen = acm_cxc_dashboard_resumen('agregados', '2026-II');
+} catch (Throwable $error) {
+    error_log('No se pudo cargar el resumen de cuentas por cobrar de agregados: ' . $error->getMessage());
+    $cuentasCobrarError = $error->getMessage();
 }
 
 $semestreLabel = 'Semestre II — 1 de mayo al 10 de noviembre de 2026';
@@ -544,6 +560,24 @@ foreach ($apuMateriales as $material) {
     <div class="dash-kpi-card">
       <div class="dash-kpi-icon emerald"><i class="fas fa-users"></i></div>
       <div><div class="dash-kpi-label">Clientes Únicos</div><div class="dash-kpi-value"><?php echo empty($erroresMacros) ? dash_num(count($clientesUnicos)) : '—'; ?></div></div>
+    </div>
+  </section>
+
+  <section class="dash-source d-flex align-items-center justify-content-between flex-wrap" aria-label="Cuentas por cobrar de agregados">
+    <div>
+      <strong><i class="fas fa-file-invoice-dollar mr-2" aria-hidden="true"></i>Cuentas por cobrar · Semestre II 2026</strong>
+      <?php if ($cuentasCobrarError !== ''): ?>
+      <div class="mt-1 text-danger">No se pudieron consultar: <?php echo dash_esc($cuentasCobrarError); ?></div>
+      <?php elseif ($cuentasCobrarResumen !== null): ?>
+      <div class="mt-1">Saldo reportado: <strong><?php echo dash_esc(acm_cxc_dashboard_formatear_saldo($cuentasCobrarResumen['saldo'], $cuentasCobrarResumen['moneda'])); ?></strong> · <?php echo (int) $cuentasCobrarResumen['cantidad_clientes']; ?> clientes · Última carga: <?php echo dash_esc(date('d/m/Y', strtotime($cuentasCobrarResumen['fecha_carga']))); ?></div>
+      <div class="mt-1">Según la última relación importada; el detalle está disponible por cliente.</div>
+      <?php else: ?>
+      <div class="mt-1">No hay una relación importada para este período.</div>
+      <?php endif; ?>
+    </div>
+    <div class="d-flex flex-wrap mt-2 mt-md-0">
+      <a class="btn btn-primary btn-sm mr-2 mb-1" href="<?php echo dash_esc($cxcSemanalUrl); ?>">Ver detalle semanal</a>
+      <a class="btn btn-outline-primary btn-sm mb-1" href="<?php echo dash_esc($cuentasCobrarUrl); ?>">Ver saldo por cliente</a>
     </div>
   </section>
 

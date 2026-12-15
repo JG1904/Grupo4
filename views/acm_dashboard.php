@@ -3,6 +3,7 @@
 require_once __DIR__ . '/../bd/sesion.php';
 
 require_once __DIR__ . '/../bd/conexion.php';
+require_once __DIR__ . '/../bd/cuentas_cobrar_dashboard.php';
 
 
 
@@ -19,6 +20,12 @@ $inicioUrl = $esAdministrador ? 'index_admin.php' : 'index_usuario.php';
 $logoutUrl = $esAdministrador ? 'logout.php' : 'logout_usuario.php';
 $comparacionUrl = $esAdministrador ? 'comparacion_semestres.php' : '../views_usuario/comparacion_semestres.php';
 $semestresUrl = $esAdministrador ? 'acm_semestres.php' : '../views_usuario/acm_semestres.php';
+$cuentasCobrarUrl = $esAdministrador
+    ? 'cuentas_cobrar.php?semestre=2026-II&area=concreto'
+    : '../views_usuario/cuentas_cobrar.php?semestre=2026-II&area=concreto';
+$cxcSemanalUrl = $esAdministrador
+    ? 'concreto_movimientos.php'
+    : '../views_usuario/concreto_movimientos.php';
 
 
 
@@ -35,6 +42,14 @@ if (!$esAdministrador && strpos($scriptName, '/views_usuario/') === false) {
 
 
 $conn = (new cone())->connect();
+$cuentasCobrarResumen = null;
+$cuentasCobrarError = '';
+try {
+    $cuentasCobrarResumen = acm_cxc_dashboard_resumen('concreto', '2026-II', $conn);
+} catch (Throwable $error) {
+    error_log('No se pudo cargar el resumen de cuentas por cobrar de concreto: ' . $error->getMessage());
+    $cuentasCobrarError = $error->getMessage();
+}
 
 
 
@@ -848,7 +863,23 @@ $clasCrucePorcentaje = $clasTotal > 0 ? ($clasCruceMonto / $clasTotal) * 100 : 0
 
   </section>
 
-
+  <section class="dash-source d-flex align-items-center justify-content-between flex-wrap" aria-label="Cuentas por cobrar de concreto">
+    <div>
+      <strong><i class="fas fa-file-invoice-dollar mr-2" aria-hidden="true"></i>Cuentas por cobrar · Semestre II 2026</strong>
+      <?php if ($cuentasCobrarError !== ''): ?>
+      <div class="mt-1 text-danger">No se pudieron consultar: <?php echo dash_esc($cuentasCobrarError); ?></div>
+      <?php elseif ($cuentasCobrarResumen !== null): ?>
+      <div class="mt-1">Saldo reportado: <strong><?php echo dash_esc(acm_cxc_dashboard_formatear_saldo($cuentasCobrarResumen['saldo'], $cuentasCobrarResumen['moneda'])); ?></strong> · <?php echo (int) $cuentasCobrarResumen['cantidad_clientes']; ?> clientes · Última carga: <?php echo dash_esc(date('d/m/Y', strtotime($cuentasCobrarResumen['fecha_carga']))); ?></div>
+      <div class="mt-1">Según la última relación importada; el detalle está disponible por cliente.</div>
+      <?php else: ?>
+      <div class="mt-1">No hay una relación importada para este período.</div>
+      <?php endif; ?>
+    </div>
+    <div class="d-flex flex-wrap mt-2 mt-md-0">
+      <a class="btn btn-primary btn-sm mr-2 mb-1" href="<?php echo dash_esc($cxcSemanalUrl); ?>">Ver detalle semanal</a>
+      <a class="btn btn-outline-primary btn-sm mb-1" href="<?php echo dash_esc($cuentasCobrarUrl); ?>">Ver saldo por cliente</a>
+    </div>
+  </section>
 
   <!-- ── Charts Grid (3 rows × 2 cols) ── -->
 

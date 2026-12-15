@@ -1,0 +1,109 @@
+.cxc-weekly-panel {
+  margin-bottom: 20px;
+  padding: 20px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .04);
+}
+.cxc-weekly-panel h2 {
+  margin: 0 0 6px;
+  color: #1e293b;
+  font-size: 17px;
+  font-weight: 800;
+}
+.cxc-weekly-panel h3 {
+  margin: 18px 0 8px;
+  color: #334155;
+  font-size: 14px;
+  font-weight: 700;
+}
+.cxc-weekly-note,
+.cxc-weekly-empty,
+.cxc-weekly-warning {
+  margin: 0 0 12px;
+  color: #64748b;
+  font-size: 12px;
+}
+.cxc-weekly-warning {
+  padding: 9px 12px;
+  border-left: 3px solid #e69f00;
+  background: #fff8e6;
+  color: #5f4b1b;
+}
+.cxc-weekly-week {
+  margin-top: 9px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #fff;
+}
+.cxc-weekly-week summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 18px;
+  padding: 12px 14px;
+  color: #1e293b;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.cxc-weekly-totals {
+  color: #475569;
+  font-size: 11px;
+  font-weight: 500;
+}
+.cxc-weekly-content {
+  padding: 0 14px 14px;
+}
+.cxc-weekly-table-wrap {
+  overflow-x: auto;
+}
+.cxc-weekly-table {
+  width: 100%;
+  margin-bottom: 8px;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.cxc-weekly-table th,
+.cxc-weekly-table td {
+  padding: 8px;
+  border: 1px solid #e2e8f0;
+  text-align: left;
+  vertical-align: middle;
+}
+.cxc-weekly-table th {
+  background: #f8fafc;
+  color: #475569;
+  font-size: 10px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.cxc-weekly-detail > summary {
+  display: inline-block;
+  padding: 5px 8px;
+  border-radius: 5px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-size: 11px;
+  cursor: pointer;
+}
+.cxc-weekly-detail h4 {
+  margin: 10px 0 5px;
+  color: #475569;
+  font-size: 11px;
+}
+.cxc-weekly-detail .cxc-weekly-table {
+  min-width: 520px;
+  font-size: 11px;
+}
+@media (max-width: 575.98px) {
+  .cxc-weekly-panel {
+    padding: 15px;
+  }
+  .cxc-weekly-week summary {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

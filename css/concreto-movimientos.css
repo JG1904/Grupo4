@@ -264,6 +264,58 @@ body {
   background: #fff;
 }
 
+.cm-summary-trigger {
+  display: grid;
+  align-content: start;
+  gap: 7px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cm-summary-trigger small {
+  color: #783e46;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.cm-summary-trigger:hover small {
+  text-decoration: underline;
+}
+
+.cm-summary-trigger:focus-visible {
+  outline: 3px solid #36566f;
+  outline-offset: 3px;
+}
+
+.cm-abonos-detail[hidden] {
+  display: none;
+}
+
+.cm-abonos-detail .cm-table-scroll {
+  overflow: auto;
+}
+
+.cm-table-scroll table.cm-abonos-detail-table {
+  min-width: 1080px;
+}
+
+.cm-abonos-detail-table tfoot td {
+  background: #f2f5f6;
+  font-weight: 700;
+}
+
+.cm-abonos-detail-table small {
+  display: block;
+  color: #65717a;
+  font-size: 10px;
+}
+
 .cm-summary span {
   color: #65717a;
   font-size: 12px;

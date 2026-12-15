@@ -2,6 +2,9 @@
 require_once __DIR__ . '/../bd/sesion.php';
 require_once __DIR__ . '/../bd/conexion.php';
 require_once __DIR__ . '/../bd/concreto_importador.php';
+require_once __DIR__ . '/../bd/cuentas_cobrar_dashboard.php';
+require_once __DIR__ . '/../bd/cuentas_cobrar_reporte.php';
+require_once __DIR__ . '/../bd/tasa_historica.php';
 
 $sesion = new sesion();
 $sesion->sesion();
@@ -14,6 +17,9 @@ if (!$esAdministrador && strpos($scriptName, '/views_usuario/') === false) {
 }
 
 const CONCRETO_MOVIMIENTO_DESDE = '2026-11-11';
+const CONCRETO_AJUSTE_MANUAL_CARLOS_SUAREZ = 1080.0;
+const CONCRETO_AJUSTE_MANUAL_CARLOS_SUAREZ_FECHA = '2026-12-02';
+const CONCRETO_FACTURADO_RODRIGO_CLIENTE = 'ING. RODRIGO YAÑES';
 
 function concreto_mov_escape($value)
 {
@@ -85,6 +91,31 @@ function concreto_mov_clasificacion_nombre($classification)
     return $labels[$classification] ?? 'Sin clasificar';
 }
 
+function concreto_mov_facturado_usd_manual($movement)
+{
+    $clientKey = concreto_mov_normalizar($movement['cliente'] ?? '');
+    $rodrigoKey = concreto_mov_normalizar(CONCRETO_FACTURADO_RODRIGO_CLIENTE);
+    if ($clientKey !== $rodrigoKey) {
+        return null;
+    }
+
+    $tipo = concreto_mov_normalizar($movement['tipo_concreto'] ?? '');
+    $precios = array(
+        '210N' => 190.0,
+        '210TB' => 200.0
+    );
+    if (!isset($precios[$tipo]) || !is_numeric($movement['cantidad'] ?? null)) {
+        return null;
+    }
+
+    $cantidad = (float) $movement['cantidad'];
+    if ($cantidad <= 0) {
+        return null;
+    }
+
+    return round($cantidad * $precios[$tipo], 2);
+}
+
 function concreto_mov_es_abono_usd_efectivo_zelle($movement)
 {
     $divisa = preg_replace('/[^A-Z0-9]/', '', concreto_mov_normalizar($movement['divisa'] ?? ''));
@@ -102,6 +133,16 @@ function concreto_mov_es_abono_usd_efectivo_zelle($movement)
         (string) ($movement['concepto'] ?? '')
     )));
     return strpos($canal, 'ZELLE') !== false || strpos($canal, 'EFECTIVO') !== false;
+}
+
+function concreto_mov_abono_es_usd($movement)
+{
+    $montoUsd = is_numeric($movement['monto_abono'] ?? null)
+        ? (float) $movement['monto_abono']
+        : 0.0;
+    $divisa = preg_replace('/[^A-Z0-9]/', '', concreto_mov_normalizar($movement['divisa'] ?? ''));
+    return $montoUsd > 0 &&
+        !in_array($divisa, array('BS', 'VES', 'BOLIVAR', 'BOLIVARES', 'BSF'), true);
 }
 
 function concreto_mov_agrupar($movements, $field)
@@ -168,6 +209,14 @@ if (!isset($_SESSION['concreto_movimientos_csrf'])) {
 }
 
 $connection = (new cone())->connect();
+$cuentasCobrarResumen = null;
+$cuentasCobrarError = '';
+try {
+    $cuentasCobrarResumen = acm_cxc_dashboard_resumen('concreto', '2026-II', $connection);
+} catch (Throwable $error) {
+    error_log('No se pudo cargar el resumen de cuentas por cobrar de concreto: ' . $error->getMessage());
+    $cuentasCobrarError = $error->getMessage();
+}
 $importador = new concreto_importador($connection);
 $mensaje = '';
 $tipoMensaje = 'info';
@@ -375,6 +424,34 @@ $filteredMovements = array_values(array_filter($allClassifiedMovements, function
 $analysisMovements = array_values(array_filter($allClassifiedMovements, function ($movement) {
     return $movement['clasificacion'] === 'normal';
 }));
+$fechasAbonosParaTasa = array();
+if (!$invalidDateRange) {
+    foreach ($datosImportacion['movimientos'] as $movement) {
+        $fechaAbono = (string) ($movement['fecha'] ?? '');
+        if (!concreto_mov_fecha_valida($fechaAbono) ||
+            $fechaAbono < CONCRETO_MOVIMIENTO_DESDE ||
+            $fechaAbono < $startDate ||
+            ($endDate !== '' && $fechaAbono > $endDate) ||
+            concreto_mov_clasificacion($movement) === 'cruce' ||
+            concreto_mov_es_descuento_explicito($movement) ||
+            !concreto_mov_abono_es_usd($movement)) {
+            continue;
+        }
+        $fechasAbonosParaTasa[] = $fechaAbono;
+    }
+}
+$tasasAbonosPorFecha = array();
+$fechasAbonosSinTasa = array();
+$fechasAbonosParaTasa = array_values(array_unique($fechasAbonosParaTasa));
+if (!empty($fechasAbonosParaTasa)) {
+    $resultadoTasasAbonos = consultar_tasas_bcv_historicas($fechasAbonosParaTasa);
+    if (!empty($resultadoTasasAbonos['ok'])) {
+        $tasasAbonosPorFecha = $resultadoTasasAbonos['tasas'];
+    } else {
+        $fechasAbonosSinTasa = $fechasAbonosParaTasa;
+    }
+    $fechasAbonosSinTasa = array_values(array_diff($fechasAbonosSinTasa, array_keys($tasasAbonosPorFecha)));
+}
 $detailHeading = array(
     'actual' => 'Movimientos normales e incobrables',
     'normal' => 'Movimientos normales',
@@ -418,6 +495,10 @@ if (!$invalidDateRange) {
             !concreto_mov_es_diferencial_cambiario($movement) &&
             $movement['monto_despacho'] !== null && $movement['monto_despacho'] !== '') {
             $dispatchAmount = (float) $movement['monto_despacho'];
+            $manualDispatchAmount = concreto_mov_facturado_usd_manual($movement);
+            if ($manualDispatchAmount !== null) {
+                $dispatchAmount = $manualDispatchAmount;
+            }
             if ($dispatchAmount != 0.0) {
                 $usdSettlementGroups[$clientKey]['despacho_usd'] += $dispatchAmount;
                 $usdSettlementGroups[$clientKey]['despachos'][] = array(
@@ -430,6 +511,40 @@ if (!$invalidDateRange) {
             $usdSettlementGroups[$clientKey]['abono_usd'] += $paymentAmount;
         }
     }
+}
+
+$manualCarlosSuarezPaymentFound = false;
+foreach ($datosImportacion['movimientos'] as $movement) {
+    $movementDate = (string) ($movement['fecha'] ?? '');
+    $movementClientKey = concreto_mov_normalizar($movement['cliente'] ?? '');
+    $manualClientKey = concreto_mov_normalizar('ING. CARLOS SUAREZ');
+    $paymentAmount = is_numeric($movement['monto_abono'] ?? null)
+        ? (float) $movement['monto_abono']
+        : 0.0;
+    if ($movementDate === CONCRETO_AJUSTE_MANUAL_CARLOS_SUAREZ_FECHA &&
+        $movementClientKey === $manualClientKey &&
+        concreto_mov_clasificacion($movement) === 'normal' &&
+        concreto_mov_es_abono_usd_efectivo_zelle($movement) &&
+        abs($paymentAmount - CONCRETO_AJUSTE_MANUAL_CARLOS_SUAREZ) < 0.001) {
+        $manualCarlosSuarezPaymentFound = true;
+        break;
+    }
+}
+
+if (!$invalidDateRange &&
+    $startDate <= CONCRETO_AJUSTE_MANUAL_CARLOS_SUAREZ_FECHA &&
+    ($endDate === '' || $endDate >= CONCRETO_AJUSTE_MANUAL_CARLOS_SUAREZ_FECHA) &&
+    !$manualCarlosSuarezPaymentFound) {
+    $manualClientKey = concreto_mov_normalizar('ING. CARLOS SUAREZ');
+    if (!isset($usdSettlementGroups[$manualClientKey])) {
+        $usdSettlementGroups[$manualClientKey] = array(
+            'cliente' => 'ING. CARLOS SUAREZ',
+            'despacho_usd' => 0.0,
+            'despachos' => array(),
+            'abono_usd' => 0.0
+        );
+    }
+    $usdSettlementGroups[$manualClientKey]['abono_usd'] += CONCRETO_AJUSTE_MANUAL_CARLOS_SUAREZ;
 }
 
 $usdSettlementClients = array_values(array_filter($usdSettlementGroups, function ($group) {
@@ -448,8 +563,12 @@ $summary = array(
     'credit_usd' => 0.0,
     'credit_usd_rows' => 0,
     'credit_bs' => 0.0,
-    'credit_bs_rows' => 0
+    'credit_bs_rows' => 0,
+    'credit_bs_equivalente_bcv' => 0.0,
+    'credit_bs_bcv_rows' => 0
 );
+$despachosDetalle = array();
+$abonosDetalle = array();
 foreach ($analysisMovements as $movement) {
     if (concreto_mov_es_concreto($movement) &&
         $movement['cantidad'] !== null && $movement['cantidad'] !== '') {
@@ -459,16 +578,70 @@ foreach ($analysisMovements as $movement) {
     if ($movement['monto_despacho'] !== null && $movement['monto_despacho'] !== '') {
         $summary['dispatch_usd'] += (float) $movement['monto_despacho'];
         $summary['dispatch_rows']++;
+        $despachosDetalle[] = array(
+            'fecha' => (string) ($movement['fecha'] ?? ''),
+            'cliente' => trim((string) ($movement['cliente'] ?? '')) ?: 'Sin cliente',
+            'boleta' => trim((string) ($movement['boleta'] ?? '')),
+            'detalle' => trim(implode(' · ', array_filter(array(
+                (string) ($movement['concepto'] ?? ''),
+                (string) ($movement['tipo_concreto'] ?? ''),
+                (string) ($movement['obra'] ?? '')
+            )))),
+            'cantidad' => is_numeric($movement['cantidad'] ?? null) ? (float) $movement['cantidad'] : null,
+            'monto_usd' => (float) $movement['monto_despacho']
+        );
     }
     if ($movement['monto_abono'] !== null && $movement['monto_abono'] !== '') {
         $summary['credit_usd'] += (float) $movement['monto_abono'];
         $summary['credit_usd_rows']++;
     }
-    if ($movement['monto_abono_bs'] !== null && $movement['monto_abono_bs'] !== '') {
-        $summary['credit_bs'] += (float) $movement['monto_abono_bs'];
+    $montoAbonoUsd = is_numeric($movement['monto_abono'] ?? null)
+        ? (float) $movement['monto_abono']
+        : 0.0;
+    $montoAbonoBs = is_numeric($movement['monto_abono_bs'] ?? null)
+        ? (float) $movement['monto_abono_bs']
+        : 0.0;
+    $fechaAbono = (string) ($movement['fecha'] ?? '');
+    $tasaBcv = concreto_mov_abono_es_usd($movement) && isset($tasasAbonosPorFecha[$fechaAbono])
+        ? (float) $tasasAbonosPorFecha[$fechaAbono]
+        : null;
+    $equivalenteBcvBs = $tasaBcv !== null ? $montoAbonoUsd * $tasaBcv : null;
+    $montoBsResumen = $montoAbonoBs > 0 ? $montoAbonoBs : $equivalenteBcvBs;
+    if ($equivalenteBcvBs !== null) {
+        $summary['credit_bs_equivalente_bcv'] += $equivalenteBcvBs;
+        $summary['credit_bs_bcv_rows']++;
+    }
+    if ($montoBsResumen !== null) {
+        $summary['credit_bs'] += $montoBsResumen;
         $summary['credit_bs_rows']++;
     }
+    if ($montoAbonoUsd > 0 || $montoAbonoBs > 0) {
+        $referenciaAbono = trim(implode(' · ', array_filter(array(
+            trim((string) ($movement['boleta'] ?? '')) !== '' ? 'Boleta ' . trim((string) $movement['boleta']) : '',
+            (string) ($movement['banco'] ?? ''),
+            (string) ($movement['referencia'] ?? '')
+        ))));
+        $abonosDetalle[] = array(
+            'fecha' => $fechaAbono,
+            'cliente' => trim((string) ($movement['cliente'] ?? '')) ?: 'Sin cliente',
+            'referencia' => $referenciaAbono !== '' ? $referenciaAbono : 'Sin referencia registrada',
+            'monto_usd' => $montoAbonoUsd > 0 ? $montoAbonoUsd : null,
+            'monto_bs_fuente' => $montoAbonoBs > 0 ? $montoAbonoBs : null,
+            'tasa_bcv' => $tasaBcv,
+            'equivalente_bcv_bs' => $equivalenteBcvBs,
+            'monto_bs_resumen' => $montoBsResumen,
+            'metodo_bs' => $montoAbonoBs > 0 ? 'Monto Bs. registrado' : ($equivalenteBcvBs !== null ? 'USD × tasa BCV' : 'Sin tasa BCV')
+        );
+    }
 }
+usort($despachosDetalle, function ($left, $right) {
+    $ordenFecha = strcmp((string) $left['fecha'], (string) $right['fecha']);
+    return $ordenFecha !== 0 ? $ordenFecha : strcasecmp($left['cliente'], $right['cliente']);
+});
+usort($abonosDetalle, function ($left, $right) {
+    $ordenFecha = strcmp((string) $left['fecha'], (string) $right['fecha']);
+    return $ordenFecha !== 0 ? $ordenFecha : strcasecmp((string) $left['cliente'], (string) $right['cliente']);
+});
 
 $monthlyStats = array();
 foreach ($analysisMovements as $movement) {
@@ -569,6 +742,172 @@ if ((int) ($selectedImportInfo['fechas_invalidas'] ?? 0) > 0) {
     $qualityNotes[] = 'Fechas omitidas: ' . (int) $selectedImportInfo['fechas_invalidas'];
 }
 
+$cxcSemanalFilas = array();
+$cxcSemanalFechasInvalidas = 0;
+if (!$invalidDateRange) {
+    foreach ($datosImportacion['movimientos'] as $movement) {
+        $fecha = (string) ($movement['fecha'] ?? '');
+        if (!concreto_mov_fecha_valida($fecha)) {
+            $tieneDespacho = is_numeric($movement['monto_despacho'] ?? null) && (float) $movement['monto_despacho'] > 0;
+            $tieneAbono = (is_numeric($movement['monto_abono'] ?? null) && (float) $movement['monto_abono'] > 0) ||
+                (is_numeric($movement['monto_abono_bs'] ?? null) && (float) $movement['monto_abono_bs'] > 0);
+            if ($tieneDespacho || $tieneAbono) {
+                $cxcSemanalFechasInvalidas++;
+            }
+            continue;
+        }
+        if ($fecha < CONCRETO_MOVIMIENTO_DESDE || $fecha < $startDate || ($endDate !== '' && $fecha > $endDate)) {
+            continue;
+        }
+        $clasificacion = concreto_mov_clasificacion($movement);
+        if ($clasificacion === 'cruce' ||
+            concreto_mov_es_descuento_explicito($movement) ||
+            concreto_mov_es_diferencial_cambiario($movement)) {
+            continue;
+        }
+
+        $boleta = trim((string) ($movement['boleta'] ?? ''));
+        $clienteFuente = trim((string) ($movement['cliente'] ?? ''));
+        $cliente = $clienteFuente !== '' ? $clienteFuente : 'Sin cliente';
+        $montoDespacho = is_numeric($movement['monto_despacho'] ?? null)
+            ? (float) $movement['monto_despacho']
+            : 0.0;
+        if ($montoDespacho > 0) {
+            $detalle = trim(implode(' · ', array_filter(array(
+                (string) ($movement['concepto'] ?? ''),
+                (string) ($movement['tipo_concreto'] ?? ''),
+                is_numeric($movement['cantidad'] ?? null)
+                    ? number_format((float) $movement['cantidad'], 3, ',', '.') . ' m³'
+                    : ''
+            ))));
+            $cxcSemanalFilas[] = array(
+                'tipo' => 'despacho',
+                'fecha' => $fecha,
+                'boleta' => $boleta,
+                'cliente' => $cliente,
+                'cliente_clave' => $clienteFuente !== '' ? concreto_mov_normalizar($clienteFuente) : '',
+                'detalle' => $detalle,
+                'monto_usd' => $montoDespacho,
+                'monto_bs' => null,
+                'monto_bs_tipo' => '',
+                'tasa_bcv' => null,
+                'referencia' => ''
+            );
+        }
+
+        $montoAbonoUsd = is_numeric($movement['monto_abono'] ?? null)
+            ? (float) $movement['monto_abono']
+            : 0.0;
+        $montoAbonoBsFuente = is_numeric($movement['monto_abono_bs'] ?? null)
+            ? (float) $movement['monto_abono_bs']
+            : 0.0;
+        if ($montoAbonoUsd > 0 || $montoAbonoBsFuente > 0) {
+            $tasaAbono = concreto_mov_abono_es_usd($movement) && isset($tasasAbonosPorFecha[$fecha])
+                ? (float) $tasasAbonosPorFecha[$fecha]
+                : null;
+            $montoAbonoBs = $montoAbonoBsFuente > 0
+                ? $montoAbonoBsFuente
+                : ($tasaAbono !== null ? $montoAbonoUsd * $tasaAbono : null);
+            $cxcSemanalFilas[] = array(
+                'tipo' => 'abono',
+                'fecha' => $fecha,
+                'boleta' => $boleta,
+                'cliente' => $cliente,
+                'cliente_clave' => $clienteFuente !== '' ? concreto_mov_normalizar($clienteFuente) : '',
+                'detalle' => '',
+                'monto_usd' => $montoAbonoUsd > 0 ? $montoAbonoUsd : null,
+                'monto_bs' => $montoAbonoBs,
+                'monto_bs_tipo' => $montoAbonoBsFuente > 0
+                    ? 'Monto Bs. registrado'
+                    : ($tasaAbono !== null ? 'USD × tasa BCV' : ''),
+                'tasa_bcv' => $tasaAbono,
+                'referencia' => trim(implode(' ', array_filter(array(
+                    (string) ($movement['banco'] ?? ''),
+                    (string) ($movement['referencia'] ?? ''),
+                    (string) ($movement['divisa'] ?? '')
+                ))))
+            );
+        }
+    }
+}
+$cxcSemanalResultado = acm_cxc_semanal_resumir_por_cliente($cxcSemanalFilas);
+$cxcSemanalResultado['fechas_invalidas'] += $cxcSemanalFechasInvalidas;
+$cxcSemanalArea = 'Concreto';
+$cxcSemanalId = 'concreto';
+$cxcSemanalModoCliente = true;
+$cxcSemanalNota = 'Por cliente y semana: CxC = máximo(despachado USD − abonado USD, 0). Los abonos se comparan solo dentro de la misma semana y no compensan despachos de otros clientes o semanas.';
+
+$reporteMovimientos = array();
+foreach ($allClassifiedMovements as $movement) {
+    if (concreto_mov_es_descuento_explicito($movement) || concreto_mov_es_diferencial_cambiario($movement)) {
+        continue;
+    }
+    $reporteMovimientos[] = array(
+        'fecha' => (string) ($movement['fecha'] ?? ''),
+        'cliente' => (string) ($movement['cliente'] ?? ''),
+        'detalle' => trim(implode(' · ', array_filter(array(
+            (string) ($movement['concepto'] ?? ''),
+            (string) ($movement['tipo_concreto'] ?? '')
+        )))),
+        'cantidad' => concreto_mov_es_concreto($movement) && is_numeric($movement['cantidad'] ?? null)
+            ? (float) $movement['cantidad']
+            : 0.0,
+        'facturado_usd' => is_numeric($movement['monto_despacho'] ?? null)
+            ? (float) $movement['monto_despacho']
+            : 0.0,
+        'clasificacion' => (string) ($movement['clasificacion'] ?? 'normal')
+    );
+}
+$reporteAbonos = array();
+foreach ($analysisMovements as $movement) {
+    if (concreto_mov_es_descuento_explicito($movement) || concreto_mov_es_diferencial_cambiario($movement)) {
+        continue;
+    }
+    $montoUsd = is_numeric($movement['monto_abono'] ?? null) && (float) $movement['monto_abono'] > 0
+        ? (float) $movement['monto_abono']
+        : null;
+    $montoBs = is_numeric($movement['monto_abono_bs'] ?? null) && (float) $movement['monto_abono_bs'] > 0
+        ? (float) $movement['monto_abono_bs']
+        : null;
+    if ($montoUsd === null && $montoBs === null) {
+        continue;
+    }
+    $reporteAbonos[] = array(
+        'fecha' => (string) ($movement['fecha'] ?? ''),
+        'cliente' => (string) ($movement['cliente'] ?? ''),
+        'referencia' => trim(implode(' · ', array_filter(array(
+            (string) ($movement['boleta'] ?? ''),
+            (string) ($movement['banco'] ?? ''),
+            (string) ($movement['referencia'] ?? '')
+        )))),
+        'monto_usd' => $montoUsd,
+        'monto_bs' => $montoBs,
+        'tasa_bcv' => is_numeric($movement['tasa'] ?? null) && (float) $movement['tasa'] > 0
+            ? (float) $movement['tasa']
+            : null
+    );
+}
+$reporteProducto = acm_cxc_reporte_compilar(
+    'concreto',
+    'Concreto',
+    'm³',
+    $startDate,
+    $endDate,
+    $reporteMovimientos,
+    $reporteAbonos
+);
+if (isset($_GET['informe']) && in_array($_GET['informe'], array('pdf', 'xlsx'), true)) {
+    if ($errorConsulta !== '' || $selectedImport === '') {
+        http_response_code(503);
+        exit('No se puede generar el informe porque no hay una importación de concreto disponible.');
+    }
+    if ($invalidDateRange) {
+        http_response_code(422);
+        exit('No se puede generar el informe porque el rango de fechas no es válido.');
+    }
+    acm_cxc_reporte_generar($reporteProducto, $_GET['informe'], $connection);
+}
+
 if (isset($_GET['exportar']) && $_GET['exportar'] === 'csv') {
     header('Content-Type: text/csv; charset=utf-8');
     header('Content-Disposition: attachment; filename="movimientos_concreto_desde_2026-11-11.csv"');
@@ -602,6 +941,12 @@ if (isset($_GET['exportar']) && $_GET['exportar'] === 'csv') {
 $exportQuery = $_GET;
 $exportQuery['exportar'] = 'csv';
 $exportUrl = '?' . http_build_query($exportQuery);
+$reportePdfQuery = $_GET;
+$reportePdfQuery['informe'] = 'pdf';
+$reportePdfUrl = '?' . http_build_query($reportePdfQuery);
+$reporteExcelQuery = $_GET;
+$reporteExcelQuery['informe'] = 'xlsx';
+$reporteExcelUrl = '?' . http_build_query($reporteExcelQuery);
 $chartData = array(
     'monthlyLabels' => array_column($monthlyStats, 'label'),
     'monthlyVolumes' => array_map(function ($row) { return round($row['volume'], 3); }, $monthlyStats),
@@ -612,6 +957,9 @@ $chartData = array(
     'clientVolumes' => array_map(function ($row) { return round($row['volume'], 3); }, array_slice($clientStats, 0, 8))
 );
 $portalUrl = 'acm_portal.php';
+$cuentasCobrarUrl = $esAdministrador
+    ? 'cuentas_cobrar.php?semestre=2026-II&area=concreto'
+    : '../views_usuario/cuentas_cobrar.php?semestre=2026-II&area=concreto';
 $costReportPath = $esAdministrador
     ? 'concreto_informes_legacy.php'
     : '../views_usuario/concreto_informes_legacy.php';
@@ -641,6 +989,7 @@ $estructurasCostoUrl = $esAdministrador
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Movimientos de concreto | ACM</title>
   <link rel="stylesheet" href="../css/concreto-movimientos.css?v=<?php echo filemtime(dirname(__DIR__) . '/css/concreto-movimientos.css'); ?>">
+  <link rel="stylesheet" href="../css/cuentas-cobrar-semanal.css">
 </head>
 <body>
 <header class="cm-header">
@@ -661,6 +1010,26 @@ $estructurasCostoUrl = $esAdministrador
     <h1>Movimientos de concreto</h1>
     <p>La hoja <strong>MACRO</strong> es la fuente de despachos, abonos y demás movimientos. El reporte comienza el 11/11/2026 y no combina importes de monedas distintas.</p>
   </section>
+
+  <section class="cm-panel" aria-label="Cuentas por cobrar de concreto">
+    <div class="cm-panel-heading">
+      <div><p class="cm-eyebrow">Semestre II 2026 · Concreto</p><h2>Cuentas por cobrar</h2></div>
+      <?php if ($cuentasCobrarResumen !== null): ?>
+      <span class="cm-badge"><?php echo concreto_mov_escape(acm_cxc_dashboard_formatear_saldo($cuentasCobrarResumen['saldo'], $cuentasCobrarResumen['moneda'])); ?></span>
+      <?php else: ?>
+      <span class="cm-badge"><?php echo $cuentasCobrarError !== '' ? 'No disponible' : 'Sin relación importada'; ?></span>
+      <?php endif; ?>
+    </div>
+    <?php if ($cuentasCobrarError !== ''): ?>
+    <p class="cm-help" role="alert">No se pudieron consultar las cuentas por cobrar: <?php echo concreto_mov_escape($cuentasCobrarError); ?></p>
+    <?php elseif ($cuentasCobrarResumen !== null): ?>
+    <p class="cm-help">Saldo de la última relación importada · <?php echo (int) $cuentasCobrarResumen['cantidad_clientes']; ?> clientes · Carga del <?php echo concreto_mov_escape(date('d/m/Y', strtotime($cuentasCobrarResumen['fecha_carga']))); ?>. No es un cálculo en vivo de despachos menos abonos.</p>
+    <?php else: ?>
+    <p class="cm-help">No hay una relación de cuentas por cobrar importada para este semestre.</p>
+    <?php endif; ?>
+    <a class="cm-secondary-button" href="<?php echo concreto_mov_escape($cuentasCobrarUrl); ?>">Ver detalle por cliente</a>
+  </section>
+  <?php require __DIR__ . '/partials/cuentas_cobrar_semanal.php'; ?>
 
   <?php if ($mensaje !== ''): ?>
     <div class="cm-alert cm-alert--<?php echo concreto_mov_escape($tipoMensaje); ?>" role="status"><?php echo concreto_mov_escape($mensaje); ?></div>
@@ -760,6 +1129,13 @@ $estructurasCostoUrl = $esAdministrador
         <?php if ($endDate === ''): ?>Sin fecha final, se muestran los movimientos hasta la última fecha cargada.<?php endif; ?>
         Los indicadores, gráficos y el análisis BCV incluyen solo movimientos normales; las cuentas incobrables se identifican en el detalle y quedan fuera de esos cálculos.
       </p>
+      <?php if ($errorConsulta === ''): ?>
+        <p class="cm-help">El informe consolida el rango seleccionado e incluye abonos en USD/Bs. y la última relación histórica de CxC, separada del saldo del período.</p>
+        <div class="cm-filter-actions">
+          <a class="cm-export" href="<?php echo concreto_mov_escape($reportePdfUrl); ?>">Informe PDF</a>
+          <a class="cm-export" href="<?php echo concreto_mov_escape($reporteExcelUrl); ?>">Informe Excel</a>
+        </div>
+      <?php endif; ?>
     </section>
 
     <?php
@@ -768,7 +1144,7 @@ $estructurasCostoUrl = $esAdministrador
         array('Volumen de concreto', $summary['volume_rows'] > 0 ? concreto_mov_numero($summary['volume'], 3) . ' m³' : '—'),
         array('Despachos normales', $summary['dispatch_rows'] > 0 ? concreto_mov_money($summary['dispatch_usd'], '$') : '—'),
         array('Abonos en USD', $summary['credit_usd_rows'] > 0 ? concreto_mov_money($summary['credit_usd'], '$') : '—'),
-        array('Abonos en bolívares', $summary['credit_bs_rows'] > 0 ? concreto_mov_money($summary['credit_bs'], 'Bs.') : '—')
+        array('Abonos Bs. / equivalencia BCV', $summary['credit_bs_rows'] > 0 ? concreto_mov_money($summary['credit_bs'], 'Bs.') : '—')
     );
     ?>
     <?php if ($selectedImportInfo !== null): ?>
@@ -791,10 +1167,266 @@ $estructurasCostoUrl = $esAdministrador
     <?php endif; ?>
 
     <section class="cm-summary" aria-label="Resumen del período filtrado">
-      <?php foreach ($summaryCards as $card): ?>
-        <article><span><?php echo concreto_mov_escape($card[0]); ?></span><strong><?php echo concreto_mov_escape($card[1]); ?></strong></article>
+      <?php foreach ($summaryCards as $index => $card): ?>
+        <article>
+          <?php if ($index === 2 && $summary['dispatch_rows'] > 0): ?>
+            <button type="button" class="cm-summary-trigger" data-despachos-detalle-toggle aria-expanded="false" aria-controls="cm-despachos-detail">
+              <span><?php echo concreto_mov_escape($card[0]); ?></span>
+              <strong><?php echo concreto_mov_escape($card[1]); ?></strong>
+              <small data-dispatch-card-bs>Equivalente BCV: calculando…</small>
+              <small>Presiona para ver el desglose</small>
+            </button>
+          <?php elseif ($index >= 3): ?>
+            <button type="button" class="cm-summary-trigger" data-abonos-detalle-toggle aria-expanded="false" aria-controls="cm-abonos-detail">
+              <span><?php echo concreto_mov_escape($card[0]); ?></span>
+              <strong><?php echo concreto_mov_escape($card[1]); ?></strong>
+              <small>Presiona para ver el desglose</small>
+            </button>
+          <?php else: ?>
+            <span><?php echo concreto_mov_escape($card[0]); ?></span>
+            <strong><?php echo concreto_mov_escape($card[1]); ?></strong>
+          <?php endif; ?>
+        </article>
       <?php endforeach; ?>
     </section>
+    <section class="cm-panel cm-abonos-detail" id="cm-despachos-detail" aria-labelledby="cm-despachos-detail-title" hidden>
+      <div class="cm-panel-heading">
+        <div><p class="cm-eyebrow">Desglose verificable</p><h2 id="cm-despachos-detail-title">Despachos y conversión a bolívares</h2></div>
+        <button type="button" class="cm-export" data-despachos-detalle-close>Ocultar desglose</button>
+      </div>
+      <p class="cm-help">Cada despacho se convierte individualmente: monto USD × tasa oficial BCV de la fecha. En fines de semana o feriados se usa la última tasa disponible de los 7 días previos. El total en Bs. suma los importes convertidos por línea y respeta los filtros aplicados.</p>
+      <p class="cm-help" data-dispatch-detail-status role="status" aria-live="polite">Consultando tasas BCV…</p>
+      <div class="cm-table-scroll">
+        <table class="cm-abonos-detail-table">
+          <thead><tr><th>Fecha despacho</th><th>Cliente</th><th>Boleta</th><th>Concepto / tipo / obra</th><th>Cantidad (m³)</th><th>Despacho (USD)</th><th>Tasa BCV (Bs./USD)</th><th>Fecha de tasa</th><th>Equivalente (Bs.)</th></tr></thead>
+          <tbody>
+            <?php if (empty($despachosDetalle)): ?>
+              <tr><td colspan="9">No hay despachos en el período y filtros seleccionados.</td></tr>
+            <?php else: ?>
+              <?php foreach ($despachosDetalle as $indiceDespacho => $despachoDetalle): ?>
+                <tr data-dispatch-detail-row="<?php echo (int) $indiceDespacho; ?>">
+                  <td><?php echo concreto_mov_escape(date('d/m/Y', strtotime($despachoDetalle['fecha']))); ?></td>
+                  <td><?php echo concreto_mov_escape($despachoDetalle['cliente']); ?></td>
+                  <td><?php echo concreto_mov_escape($despachoDetalle['boleta'] !== '' ? $despachoDetalle['boleta'] : 'Sin boleta'); ?></td>
+                  <td><?php echo concreto_mov_escape($despachoDetalle['detalle'] !== '' ? $despachoDetalle['detalle'] : 'Despacho registrado'); ?></td>
+                  <td class="cm-number"><?php echo $despachoDetalle['cantidad'] !== null ? concreto_mov_escape(concreto_mov_numero($despachoDetalle['cantidad'], 3)) : '—'; ?></td>
+                  <td class="cm-number"><?php echo concreto_mov_escape(concreto_mov_money($despachoDetalle['monto_usd'], 'US$')); ?></td>
+                  <td class="cm-number" data-dispatch-rate>Calculando…</td>
+                  <td data-dispatch-rate-date>—</td>
+                  <td class="cm-number" data-dispatch-bs>Calculando…</td>
+                </tr>
+              <?php endforeach; ?>
+            <?php endif; ?>
+          </tbody>
+          <tfoot><tr>
+            <td colspan="5">Total de despachos del período</td>
+            <td class="cm-number"><?php echo $summary['dispatch_rows'] > 0 ? concreto_mov_escape(concreto_mov_money($summary['dispatch_usd'], 'US$')) : '—'; ?></td>
+            <td colspan="2">Conversión por tasa BCV de cada fecha</td>
+            <td class="cm-number" data-dispatch-total-bs>Calculando…</td>
+          </tr></tfoot>
+        </table>
+      </div>
+    </section>
+    <section class="cm-panel cm-abonos-detail" id="cm-abonos-detail" aria-labelledby="cm-abonos-detail-title" hidden>
+      <div class="cm-panel-heading">
+        <div><p class="cm-eyebrow">Desglose verificable</p><h2 id="cm-abonos-detail-title">Abonos y conversión a bolívares</h2></div>
+        <button type="button" class="cm-export" data-abonos-detalle-close>Ocultar desglose</button>
+      </div>
+      <p class="cm-help">El total en Bs. suma el monto registrado en bolívares cuando existe; de lo contrario, calcula el abono USD × tasa oficial BCV de la fecha. Un equivalente calculado no significa que ese monto se haya recibido en bolívares.</p>
+      <div class="cm-table-scroll">
+        <table class="cm-abonos-detail-table">
+          <thead><tr><th>Fecha</th><th>Cliente</th><th>Boleta / referencia</th><th>Abono (USD)</th><th>Tasa BCV (Bs./USD)</th><th>Cálculo del equivalente BCV</th><th>Bs. sumados al indicador</th></tr></thead>
+          <tbody>
+            <?php if (empty($abonosDetalle)): ?>
+              <tr><td colspan="7">No hay abonos en el período y filtros seleccionados.</td></tr>
+            <?php else: ?>
+              <?php foreach ($abonosDetalle as $abonoDetalle): ?>
+                <tr>
+                  <td><?php echo concreto_mov_escape(date('d/m/Y', strtotime($abonoDetalle['fecha']))); ?></td>
+                  <td><?php echo concreto_mov_escape($abonoDetalle['cliente']); ?></td>
+                  <td><?php echo concreto_mov_escape($abonoDetalle['referencia']); ?></td>
+                  <td class="cm-number"><?php echo concreto_mov_escape(concreto_mov_money($abonoDetalle['monto_usd'], '$')); ?></td>
+                  <td class="cm-number"><?php echo $abonoDetalle['tasa_bcv'] !== null ? concreto_mov_escape(number_format($abonoDetalle['tasa_bcv'], 4, ',', '.')) : 'No disponible'; ?></td>
+                  <td class="cm-number">
+                    <?php if ($abonoDetalle['equivalente_bcv_bs'] !== null): ?>
+                      <?php echo concreto_mov_escape(concreto_mov_money($abonoDetalle['monto_usd'], '$')); ?>
+                      × <?php echo concreto_mov_escape(number_format($abonoDetalle['tasa_bcv'], 4, ',', '.')); ?>
+                      = <?php echo concreto_mov_escape(concreto_mov_money($abonoDetalle['equivalente_bcv_bs'], 'Bs.')); ?>
+                    <?php elseif ($abonoDetalle['monto_usd'] !== null): ?>
+                      No disponible
+                    <?php else: ?>
+                      No aplica
+                    <?php endif; ?>
+                  </td>
+                  <td class="cm-number">
+                    <?php echo concreto_mov_escape(concreto_mov_money($abonoDetalle['monto_bs_resumen'], 'Bs.')); ?>
+                    <small><?php echo concreto_mov_escape($abonoDetalle['metodo_bs']); ?></small>
+                  </td>
+                </tr>
+              <?php endforeach; ?>
+            <?php endif; ?>
+          </tbody>
+          <tfoot><tr>
+            <td colspan="3">Totales del resumen</td>
+            <td class="cm-number"><?php echo $summary['credit_usd_rows'] > 0 ? concreto_mov_escape(concreto_mov_money($summary['credit_usd'], '$')) : '—'; ?></td>
+            <td>—</td>
+            <td class="cm-number"><?php echo $summary['credit_bs_bcv_rows'] > 0 ? concreto_mov_escape(concreto_mov_money($summary['credit_bs_equivalente_bcv'], 'Bs.')) : '—'; ?></td>
+            <td class="cm-number"><?php echo $summary['credit_bs_rows'] > 0 ? concreto_mov_escape(concreto_mov_money($summary['credit_bs'], 'Bs.')) : '—'; ?></td>
+          </tr></tfoot>
+        </table>
+      </div>
+    </section>
+    <script>
+      (function () {
+        function bindPanel(panelId, toggleSelector, closeSelector) {
+          var panel = document.getElementById(panelId);
+          if (!panel) return;
+          var toggles = document.querySelectorAll(toggleSelector);
+          var closeButton = document.querySelector(closeSelector);
+
+          function setOpen(open) {
+            panel.hidden = !open;
+            Array.prototype.forEach.call(toggles, function (toggle) {
+              toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+            });
+          }
+
+          Array.prototype.forEach.call(toggles, function (toggle) {
+            toggle.addEventListener('click', function () {
+              var open = panel.hidden;
+              setOpen(open);
+              if (open) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+          });
+          if (closeButton) closeButton.addEventListener('click', function () {
+            setOpen(false);
+          });
+        }
+
+        bindPanel('cm-despachos-detail', '[data-despachos-detalle-toggle]', '[data-despachos-detalle-close]');
+        bindPanel('cm-abonos-detail', '[data-abonos-detalle-toggle]', '[data-abonos-detalle-close]');
+      })();
+    </script>
+    <?php if (!empty($despachosDetalle)): ?>
+    <script>
+      (function () {
+        var dispatches = <?php echo json_encode($despachosDetalle, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP); ?>;
+        var status = document.querySelector('[data-dispatch-detail-status]');
+        var cardTotal = document.querySelector('[data-dispatch-card-bs]');
+        var tableTotal = document.querySelector('[data-dispatch-total-bs]');
+
+        function dateBefore(date, days) {
+          var value = new Date(date + 'T12:00:00');
+          value.setDate(value.getDate() - days);
+          return value.getFullYear() + '-' +
+            String(value.getMonth() + 1).padStart(2, '0') + '-' +
+            String(value.getDate()).padStart(2, '0');
+        }
+
+        function formatDate(date) {
+          var parts = date.split('-');
+          return parts.length === 3 ? parts[2] + '/' + parts[1] + '/' + parts[0] : date;
+        }
+
+        function money(value) {
+          return new Intl.NumberFormat('es-VE', {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+          }).format(value);
+        }
+
+        function rate(value) {
+          return new Intl.NumberFormat('es-VE', {
+            minimumFractionDigits: 4,
+            maximumFractionDigits: 4
+          }).format(value);
+        }
+
+        function fetchRateOnOrBefore(targetDate, daysBack) {
+          var requestDate = dateBefore(targetDate, daysBack);
+          return fetch('../bd/tasa_gasto.php?fecha=' + encodeURIComponent(requestDate), {
+            credentials: 'same-origin',
+            headers: { Accept: 'application/json' }
+          }).then(function (response) {
+            return response.json().then(function (body) {
+              var exchangeRate = Number(body.tasa);
+              if (response.ok && Number.isFinite(exchangeRate) && exchangeRate > 0) {
+                return { targetDate: targetDate, date: requestDate, rate: exchangeRate };
+              }
+              if (daysBack < 7) return fetchRateOnOrBefore(targetDate, daysBack + 1);
+              return { targetDate: targetDate, error: true };
+            });
+          }).catch(function () {
+            if (daysBack < 7) return fetchRateOnOrBefore(targetDate, daysBack + 1);
+            return { targetDate: targetDate, error: true };
+          });
+        }
+
+        var dates = {};
+        dispatches.forEach(function (dispatch) {
+          dates[dispatch.fecha] = true;
+        });
+        Promise.all(Object.keys(dates).map(function (date) {
+          return fetchRateOnOrBefore(date, 0);
+        })).then(function (results) {
+          var ratesByDate = {};
+          results.forEach(function (result) {
+            ratesByDate[result.targetDate] = result;
+          });
+
+          var totalBs = 0;
+          var missingRates = 0;
+          var fallbackDates = {};
+          dispatches.forEach(function (dispatch, index) {
+            var result = ratesByDate[dispatch.fecha];
+            var row = document.querySelector('[data-dispatch-detail-row="' + index + '"]');
+            if (!result || result.error) {
+              missingRates++;
+              if (row) {
+                row.querySelector('[data-dispatch-rate]').textContent = 'No disponible';
+                row.querySelector('[data-dispatch-rate-date]').textContent = '—';
+                row.querySelector('[data-dispatch-bs]').textContent = 'No disponible';
+              }
+              return;
+            }
+
+            var equivalenteBs = Math.round(Number(dispatch.monto_usd) * result.rate * 100) / 100;
+            totalBs += equivalenteBs;
+            if (result.date !== dispatch.fecha) fallbackDates[dispatch.fecha] = true;
+            if (row) {
+              row.querySelector('[data-dispatch-rate]').textContent = rate(result.rate);
+              row.querySelector('[data-dispatch-rate-date]').textContent = formatDate(result.date);
+              row.querySelector('[data-dispatch-bs]').textContent = 'Bs. ' + money(equivalenteBs);
+            }
+          });
+
+          var totalLabel = missingRates > 0
+            ? 'Equivalente parcial: Bs. ' + money(totalBs) + ' · faltan tasas para ' + missingRates + ' despacho(s)'
+            : 'Equivalente BCV: Bs. ' + money(totalBs);
+          if (cardTotal) cardTotal.textContent = totalLabel;
+          if (tableTotal) tableTotal.textContent = missingRates > 0
+            ? 'Parcial Bs. ' + money(totalBs)
+            : 'Bs. ' + money(totalBs);
+          if (status) {
+            status.textContent = missingRates > 0
+              ? 'Conversión incompleta: falta la tasa BCV para ' + missingRates + ' despacho(s); el total mostrado es parcial.'
+              : 'Conversión BCV completa.' + (Object.keys(fallbackDates).length > 0
+                ? ' Se usó la tasa disponible de un día previo para ' + Object.keys(fallbackDates).length + ' fecha(s).'
+                : '');
+          }
+        }).catch(function (error) {
+          console.error('Error al convertir despachos a bolívares:', error);
+          if (cardTotal) cardTotal.textContent = 'Equivalente en Bs.: no disponible';
+          if (tableTotal) tableTotal.textContent = 'No disponible';
+          if (status) status.textContent = 'No se pudieron consultar las tasas BCV. Recarga la página para intentarlo nuevamente.';
+        });
+      })();
+    </script>
+    <?php endif; ?>
+    <p class="cm-help">“Abonos en USD” son pagos anotados en dólares. Su equivalente en Bs. se calcula con la tasa oficial BCV de la fecha del abono; no significa que ese monto se haya recibido en bolívares.</p>
+    <?php if (!empty($fechasAbonosSinTasa)): ?>
+    <p class="cm-help" role="status">No se pudo consultar la tasa BCV de <?php echo (int) count($fechasAbonosSinTasa); ?> fecha(s); esos abonos aparecen sin equivalente en Bs. disponible.</p>
+    <?php endif; ?>
     <p class="cm-help">
       Según la clasificación actual: <?php echo (int) $classificationCounts['incobrable']; ?> filas incobrables (incluida ACM Veragacha) ·
       <?php echo (int) $classificationCounts['cruce']; ?> cruces. Usa el filtro de clasificación para consultar esas filas.

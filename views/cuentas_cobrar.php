@@ -121,6 +121,11 @@ try {
              JOIN acm_cuenta_por_cobrar AS cuentas
                ON cuentas.importacion_id = importaciones_actuales.id
              WHERE cuentas.cliente ILIKE '%' || $3 || '%'
+               AND NOT (
+                   importaciones_actuales.area = 'concreto'
+                   AND importaciones_actuales.semestre = '2026-II'
+                   AND UPPER(COALESCE(cuentas.cliente, '')) LIKE '%CARLOS SOTTILLE%'
+               )
              ORDER BY importaciones_actuales.area, cuentas.cliente",
             array($semestreSeleccionado, $areaSeleccionada, $clienteFiltro)
         );

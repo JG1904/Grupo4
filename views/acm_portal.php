@@ -19,6 +19,7 @@ $conciliacionBancosNoviembreUrl = $esAdministrador ? 'conciliacion_bancos_noviem
 $conciliacionIngresosSemestreIIUrl = $esAdministrador ? 'conciliacion_ingresos_semestre_ii.php' : '../views_usuario/conciliacion_ingresos_semestre_ii.php';
 $ingresosBancariosCategoriasUrl = $esAdministrador ? 'ingresos_bancarios_categorias.php' : '../views_usuario/ingresos_bancarios_categorias.php';
 $ingresosSemestreI2027Url = $esAdministrador ? 'ingresos_semestre_i_2027.php' : '../views_usuario/ingresos_semestre_i_2027.php';
+$reporteGlobalUrl = $esAdministrador ? 'reporte_global.php' : '../views_usuario/reporte_global.php';
 
 $scriptName = str_replace('\\', '/', isset($_SERVER['SCRIPT_NAME']) ? $_SERVER['SCRIPT_NAME'] : '');
 if (!$esAdministrador && strpos($scriptName, '/views_usuario/') === false) {
@@ -425,6 +426,7 @@ function acm_num($val) {
       <a class="portal-nav-link active" href="acm_portal.php"><i class="fas fa-th-large"></i> Portal ACM</a>
       <a class="portal-nav-link" href="<?php echo acm_esc($semestresUrl); ?>"><i class="fas fa-calendar-alt"></i> Dashboards por semestre</a>
       <a class="portal-nav-link" href="<?php echo acm_esc($ingresosSemestreI2027Url); ?>"><i class="fas fa-hand-holding-usd"></i> Ingresos</a>
+      <a class="portal-nav-link" href="<?php echo acm_esc($reporteGlobalUrl); ?>"><i class="fas fa-globe"></i> Reporte global</a>
       <a class="portal-nav-link" href="acm_dashboard.php"><i class="fas fa-chart-pie"></i> Dashboard</a>
       <a class="portal-nav-link" href="agregados_dashboard.php"><i class="fas fa-chart-bar"></i> Dashboard Agregados</a>
       <a class="portal-nav-link" href="asfalto_dashboard.php"><i class="fas fa-road"></i> Dashboard Asfalto</a>
@@ -461,6 +463,19 @@ function acm_num($val) {
         <p style="margin:0;font-size:13px;opacity:.85;">Selecciona un período y accede a concreto, agregados, asfalto, gastos y nómina desde un mismo lugar.</p>
       </div>
       <i class="fas fa-arrow-right" style="font-size:20px;opacity:.7;"></i>
+    </a>
+  </section>
+
+  <section style="margin-bottom:28px;">
+    <a href="<?php echo acm_esc($reporteGlobalUrl); ?>" style="display:flex;align-items:center;gap:20px;padding:20px 28px;background:#fff;color:#1e293b;border:1px solid #dbe3ea;border-radius:12px;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.06);">
+      <div style="width:52px;height:52px;border-radius:10px;background:#e8f0f5;color:#36566f;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">
+        <i class="fas fa-globe"></i>
+      </div>
+      <div style="flex:1;">
+        <h3 style="margin:0 0 4px;font-size:18px;font-weight:700;">Reporte global de operaciones</h3>
+        <p style="margin:0;font-size:13px;color:#64748b;">Consulta en una sola vista la cantidad, lo facturado y lo abonado de Asfalto, Concreto y Agregados hasta la fecha actual.</p>
+      </div>
+      <i class="fas fa-arrow-right" style="font-size:20px;color:#36566f;"></i>
     </a>
   </section>
 

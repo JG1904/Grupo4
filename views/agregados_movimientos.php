@@ -2,6 +2,9 @@
 require_once __DIR__ . '/../bd/sesion.php';
 require_once __DIR__ . '/../bd/conexion.php';
 require_once __DIR__ . '/../bd/agregados_importador.php';
+require_once __DIR__ . '/../bd/cuentas_cobrar_dashboard.php';
+require_once __DIR__ . '/../bd/cuentas_cobrar_reporte.php';
+require_once __DIR__ . '/../bd/tasa_historica.php';
 
 $sesion = new sesion();
 $sesion->sesion();
@@ -159,6 +162,14 @@ if (!isset($_SESSION['agregados_movimientos_csrf'])) {
 }
 
 $connection = (new cone())->connect();
+$cuentasCobrarResumen = null;
+$cuentasCobrarError = '';
+try {
+    $cuentasCobrarResumen = acm_cxc_dashboard_resumen('agregados', '2026-II', $connection);
+} catch (Throwable $error) {
+    error_log('No se pudo cargar el resumen de cuentas por cobrar de agregados: ' . $error->getMessage());
+    $cuentasCobrarError = $error->getMessage();
+}
 $importador = new agregados_importador($connection);
 $mensaje = '';
 $tipoMensaje = 'info';
@@ -398,6 +409,43 @@ $analysisMovements = array_values(array_filter($filteredMovements, function ($mo
     return ($movement['clasificacion'] ?? 'normal') === 'normal';
 }));
 
+$agregadosAbonoEsUsd = function ($movement) {
+    $montoUsd = is_numeric($movement['monto_abono'] ?? null)
+        ? (float) $movement['monto_abono']
+        : 0.0;
+    $divisa = preg_replace('/[^A-Z0-9]/', '', agregados_mov_normalizar($movement['divisa'] ?? ''));
+    return $montoUsd > 0 && !in_array($divisa, array('BS', 'VES', 'BOLIVAR', 'BOLIVARES', 'BOLIVARIANO'), true);
+};
+$fechasAbonosParaTasa = array();
+if (!$invalidDateRange) {
+    foreach ($datosImportacion['movimientos'] as $movement) {
+        $fechaAbono = (string) ($movement['fecha'] ?? '');
+        $clasificacionAbono = agregados_mov_clasificacion($movement);
+        if (agregados_mov_fecha_valida($fechaAbono)
+            && $fechaAbono >= AGREGADOS_MOVIMIENTO_DESDE
+            && $fechaAbono >= $startDate
+            && ($endDate === '' || $fechaAbono <= $endDate)
+            && $clasificacionAbono !== 'cruce'
+            && $clasificacionAbono !== 'anulada'
+            && !agregados_mov_es_descuento_explicito($movement)
+            && $agregadosAbonoEsUsd($movement)) {
+            $fechasAbonosParaTasa[] = $fechaAbono;
+        }
+    }
+}
+$fechasAbonosParaTasa = array_values(array_unique($fechasAbonosParaTasa));
+$tasasAbonosPorFecha = array();
+$fechasAbonosSinTasa = array();
+if (!empty($fechasAbonosParaTasa)) {
+    $resultadoTasasAbonos = consultar_tasas_bcv_historicas($fechasAbonosParaTasa);
+    if (!empty($resultadoTasasAbonos['ok'])) {
+        $tasasAbonosPorFecha = $resultadoTasasAbonos['tasas'];
+    } else {
+        $fechasAbonosSinTasa = $fechasAbonosParaTasa;
+    }
+    $fechasAbonosSinTasa = array_values(array_diff($fechasAbonosSinTasa, array_keys($tasasAbonosPorFecha)));
+}
+
 $usdSettlementGroups = array();
 $unassignedUsdPaymentRows = 0;
 if (!$invalidDateRange) {
@@ -467,8 +515,12 @@ $summary = array(
     'credit_usd' => 0.0,
     'credit_usd_rows' => 0,
     'credit_bs' => 0.0,
-    'credit_bs_rows' => 0
+    'credit_bs_rows' => 0,
+    'credit_bs_equivalente_bcv' => 0.0,
+    'credit_bs_bcv_rows' => 0
 );
+$despachosDetalle = array();
+$abonosDetalle = array();
 foreach ($analysisMovements as $movement) {
     if (agregados_mov_es_agregados($movement) &&
         $movement['cantidad'] !== null && $movement['cantidad'] !== '') {
@@ -478,16 +530,73 @@ foreach ($analysisMovements as $movement) {
     if ($movement['monto_despacho'] !== null && $movement['monto_despacho'] !== '') {
         $summary['dispatch_usd'] += (float) $movement['monto_despacho'];
         $summary['dispatch_rows']++;
+        $despachosDetalle[] = array(
+            'fecha' => (string) ($movement['fecha'] ?? ''),
+            'cliente' => trim((string) ($movement['cliente'] ?? '')) ?: 'Sin cliente',
+            'boleta' => trim((string) ($movement['boleta'] ?? '')),
+            'detalle' => trim(implode(' · ', array_filter(array(
+                (string) ($movement['concepto'] ?? ''),
+                (string) ($movement['material'] ?? ''),
+                (string) ($movement['obra'] ?? '')
+            )))),
+            'cantidad' => is_numeric($movement['cantidad'] ?? null) ? (float) $movement['cantidad'] : null,
+            'monto_usd' => (float) $movement['monto_despacho']
+        );
     }
-    if ($movement['monto_abono'] !== null && $movement['monto_abono'] !== '') {
-        $summary['credit_usd'] += (float) $movement['monto_abono'];
+    $montoAbonoUsd = is_numeric($movement['monto_abono'] ?? null)
+        ? (float) $movement['monto_abono']
+        : 0.0;
+    $montoAbonoBs = is_numeric($movement['monto_bs'] ?? null)
+        ? (float) $movement['monto_bs']
+        : 0.0;
+    $fechaAbono = (string) ($movement['fecha'] ?? '');
+    $tasaBcv = $agregadosAbonoEsUsd($movement) && isset($tasasAbonosPorFecha[$fechaAbono])
+        ? (float) $tasasAbonosPorFecha[$fechaAbono]
+        : null;
+    $equivalenteBcvBs = $tasaBcv !== null ? $montoAbonoUsd * $tasaBcv : null;
+    $montoBsResumen = $montoAbonoBs > 0 ? $montoAbonoBs : $equivalenteBcvBs;
+    if ($equivalenteBcvBs !== null) {
+        $summary['credit_bs_equivalente_bcv'] += $equivalenteBcvBs;
+        $summary['credit_bs_bcv_rows']++;
+    }
+    if ($montoAbonoUsd > 0) {
+        $summary['credit_usd'] += $montoAbonoUsd;
         $summary['credit_usd_rows']++;
     }
-    if ($movement['monto_bs'] !== null && $movement['monto_bs'] !== '') {
-        $summary['credit_bs'] += (float) $movement['monto_bs'];
+    if ($montoAbonoBs > 0) {
+        $summary['credit_bs'] += $montoAbonoBs;
+        $summary['credit_bs_rows']++;
+    } elseif ($equivalenteBcvBs !== null) {
+        $summary['credit_bs'] += $equivalenteBcvBs;
         $summary['credit_bs_rows']++;
     }
+    if ($montoAbonoUsd > 0 || $montoAbonoBs > 0) {
+        $referenciaAbono = trim(implode(' · ', array_filter(array(
+            trim((string) ($movement['boleta'] ?? '')) !== '' ? 'Boleta ' . trim((string) $movement['boleta']) : '',
+            (string) ($movement['banco'] ?? ''),
+            (string) ($movement['referencia'] ?? '')
+        ))));
+        $abonosDetalle[] = array(
+            'fecha' => $fechaAbono,
+            'cliente' => trim((string) ($movement['cliente'] ?? '')) ?: 'Sin cliente',
+            'referencia' => $referenciaAbono !== '' ? $referenciaAbono : 'Sin referencia registrada',
+            'monto_usd' => $montoAbonoUsd > 0 ? $montoAbonoUsd : null,
+            'monto_bs_fuente' => $montoAbonoBs > 0 ? $montoAbonoBs : null,
+            'tasa_bcv' => $tasaBcv,
+            'equivalente_bcv_bs' => $equivalenteBcvBs,
+            'monto_bs_resumen' => $montoBsResumen,
+            'metodo_bs' => $montoAbonoBs > 0 ? 'Monto Bs. registrado' : ($equivalenteBcvBs !== null ? 'USD × tasa BCV' : 'Sin tasa BCV')
+        );
+    }
 }
+usort($despachosDetalle, function ($left, $right) {
+    $ordenFecha = strcmp((string) $left['fecha'], (string) $right['fecha']);
+    return $ordenFecha !== 0 ? $ordenFecha : strcasecmp($left['cliente'], $right['cliente']);
+});
+usort($abonosDetalle, function ($left, $right) {
+    $ordenFecha = strcmp((string) $left['fecha'], (string) $right['fecha']);
+    return $ordenFecha !== 0 ? $ordenFecha : strcasecmp((string) $left['cliente'], (string) $right['cliente']);
+});
 
 $monthlyStats = array();
 foreach ($analysisMovements as $movement) {
@@ -581,6 +690,147 @@ foreach ($qualityLabels as $key => $label) {
         $qualityNotes[] = $label . ': ' . $quality[$key];
     }
 }
+$cxcSemanalFilas = array();
+$cxcSemanalFechasInvalidas = 0;
+if (!$invalidDateRange) {
+    foreach ($datosImportacion['movimientos'] as $movement) {
+        $fecha = (string) ($movement['fecha'] ?? '');
+        if (!agregados_mov_fecha_valida($fecha)) {
+            $tieneDespacho = is_numeric($movement['monto_despacho'] ?? null) && (float) $movement['monto_despacho'] > 0;
+            $tieneAbono = (is_numeric($movement['monto_abono'] ?? null) && (float) $movement['monto_abono'] > 0) ||
+                (is_numeric($movement['monto_bs'] ?? null) && (float) $movement['monto_bs'] > 0);
+            if ($tieneDespacho || $tieneAbono) {
+                $cxcSemanalFechasInvalidas++;
+            }
+            continue;
+        }
+        if ($fecha < AGREGADOS_MOVIMIENTO_DESDE || $fecha < $startDate || ($endDate !== '' && $fecha > $endDate)) {
+            continue;
+        }
+        $clasificacion = agregados_mov_clasificacion($movement);
+        if ($clasificacion === 'cruce' || $clasificacion === 'anulada' || agregados_mov_es_descuento_explicito($movement)) {
+            continue;
+        }
+
+        $clienteFuente = trim((string) ($movement['cliente'] ?? ''));
+        $cliente = $clienteFuente !== '' ? $clienteFuente : 'Sin cliente';
+        $montoDespacho = is_numeric($movement['monto_despacho'] ?? null)
+            ? (float) $movement['monto_despacho']
+            : 0.0;
+        if ($montoDespacho > 0) {
+            $detalleDespacho = trim(implode(' · ', array_filter(array(
+                (string) ($movement['concepto'] ?? ''),
+                (string) ($movement['material'] ?? ''),
+                is_numeric($movement['cantidad'] ?? null) ? number_format((float) $movement['cantidad'], 3, ',', '.') . ' m³' : ''
+            ))));
+            $cxcSemanalFilas[] = array(
+                'tipo' => 'despacho',
+                'fecha' => $fecha,
+                'boleta' => trim((string) ($movement['boleta'] ?? '')),
+                'cliente' => $cliente,
+                'cliente_clave' => $clienteFuente !== '' ? agregados_mov_normalizar($clienteFuente) : '',
+                'detalle' => $detalleDespacho,
+                'referencia' => '',
+                'monto_usd' => $montoDespacho,
+                'monto_bs' => null,
+                'monto_bs_tipo' => '',
+                'tasa_bcv' => null
+            );
+        }
+
+        $montoAbonoUsd = is_numeric($movement['monto_abono'] ?? null)
+            ? (float) $movement['monto_abono']
+            : 0.0;
+        $montoAbonoBsFuente = is_numeric($movement['monto_bs'] ?? null)
+            ? (float) $movement['monto_bs']
+            : 0.0;
+        if ($montoAbonoUsd > 0 || $montoAbonoBsFuente > 0) {
+            $tasaAbono = isset($tasasAbonosPorFecha[$fecha])
+                ? (float) $tasasAbonosPorFecha[$fecha]
+                : null;
+            $montoAbonoBs = $montoAbonoBsFuente > 0
+                ? $montoAbonoBsFuente
+                : ($tasaAbono !== null ? $montoAbonoUsd * $tasaAbono : null);
+            $cxcSemanalFilas[] = array(
+                'tipo' => 'abono',
+                'fecha' => $fecha,
+                'boleta' => trim((string) ($movement['boleta'] ?? '')),
+                'cliente' => $cliente,
+                'cliente_clave' => $clienteFuente !== '' ? agregados_mov_normalizar($clienteFuente) : '',
+                'detalle' => '',
+                'referencia' => trim(implode(' · ', array_filter(array(
+                    (string) ($movement['banco'] ?? ''),
+                    (string) ($movement['referencia'] ?? ''),
+                    (string) ($movement['divisa'] ?? '')
+                )))),
+                'monto_usd' => $montoAbonoUsd > 0 ? $montoAbonoUsd : null,
+                'monto_bs' => $montoAbonoBs,
+                'monto_bs_tipo' => $montoAbonoBsFuente > 0 ? 'Monto Bs. registrado' : ($tasaAbono !== null ? 'USD × tasa BCV' : ''),
+                'tasa_bcv' => $tasaAbono
+            );
+        }
+    }
+}
+
+$cxcSemanalResultado = acm_cxc_semanal_resumir_por_cliente($cxcSemanalFilas);
+$cxcSemanalResultado['fechas_invalidas'] += $cxcSemanalFechasInvalidas;
+$cxcSemanalArea = 'Agregados';
+$cxcSemanalId = 'agregados';
+$cxcSemanalModoCliente = true;
+$cxcSemanalNota = 'Por cliente y semana: CxC = máximo(despachado USD − abonado USD, 0). Los abonos se comparan solo dentro de la misma semana y no compensan despachos de otros clientes o semanas.';
+
+$reporteMovimientos = array();
+foreach ($allClassifiedMovements as $movement) {
+    $reporteMovimientos[] = array(
+        'fecha' => (string) ($movement['fecha'] ?? ''),
+        'cliente' => (string) ($movement['cliente'] ?? ''),
+        'detalle' => trim(implode(' · ', array_filter(array(
+            (string) ($movement['concepto'] ?? ''),
+            (string) ($movement['material'] ?? '')
+        )))),
+        'cantidad' => agregados_mov_es_agregados($movement) && is_numeric($movement['cantidad'] ?? null)
+            ? (float) $movement['cantidad']
+            : 0.0,
+        'facturado_usd' => is_numeric($movement['monto_despacho'] ?? null)
+            ? (float) $movement['monto_despacho']
+            : 0.0,
+        'clasificacion' => (string) ($movement['clasificacion'] ?? 'normal')
+    );
+}
+$reporteAbonos = array();
+foreach ($abonosDetalle as $abono) {
+    $reporteAbonos[] = array(
+        'fecha' => $abono['fecha'],
+        'cliente' => $abono['cliente'],
+        'referencia' => $abono['referencia'],
+        'monto_usd' => $abono['monto_usd'],
+        'monto_bs' => $abono['monto_bs_fuente'] !== null
+            ? $abono['monto_bs_fuente']
+            : $abono['equivalente_bcv_bs'],
+        'tasa_bcv' => $abono['tasa_bcv']
+    );
+}
+$reporteProducto = acm_cxc_reporte_compilar(
+    'agregados',
+    'Agregados',
+    'm³',
+    $startDate,
+    $endDate,
+    $reporteMovimientos,
+    $reporteAbonos
+);
+if (isset($_GET['informe']) && in_array($_GET['informe'], array('pdf', 'xlsx'), true)) {
+    if ($errorConsulta !== '' || $selectedImport === '') {
+        http_response_code(503);
+        exit('No se puede generar el informe porque no hay una importación de agregados disponible.');
+    }
+    if ($invalidDateRange) {
+        http_response_code(422);
+        exit('No se puede generar el informe porque el rango de fechas no es válido.');
+    }
+    acm_cxc_reporte_generar($reporteProducto, $_GET['informe'], $connection);
+}
+
 if (isset($_GET['exportar']) && $_GET['exportar'] === 'csv') {
     header('Content-Type: text/csv; charset=utf-8');
     header('Content-Disposition: attachment; filename="movimientos_agregados_desde_2026-11-11.csv"');
@@ -613,6 +863,12 @@ if (isset($_GET['exportar']) && $_GET['exportar'] === 'csv') {
 $exportQuery = $_GET;
 $exportQuery['exportar'] = 'csv';
 $exportUrl = '?' . http_build_query($exportQuery);
+$reportePdfQuery = $_GET;
+$reportePdfQuery['informe'] = 'pdf';
+$reportePdfUrl = '?' . http_build_query($reportePdfQuery);
+$reporteExcelQuery = $_GET;
+$reporteExcelQuery['informe'] = 'xlsx';
+$reporteExcelUrl = '?' . http_build_query($reporteExcelQuery);
 $chartData = array(
     'monthlyLabels' => array_column($monthlyStats, 'label'),
     'monthlyVolumes' => array_map(function ($row) { return round($row['volume'], 3); }, $monthlyStats),
@@ -623,6 +879,9 @@ $chartData = array(
     'clientVolumes' => array_map(function ($row) { return round($row['volume'], 3); }, array_slice($clientStats, 0, 8))
 );
 $portalUrl = 'acm_portal.php';
+$cuentasCobrarUrl = $esAdministrador
+    ? 'cuentas_cobrar.php?semestre=2026-II&area=agregados'
+    : '../views_usuario/cuentas_cobrar.php?semestre=2026-II&area=agregados';
 $estructurasParticularesPath = $esAdministrador
     ? 'agregados_estructuras_particulares.php'
     : '../views_usuario/agregados_estructuras_particulares.php';
@@ -637,6 +896,7 @@ $logoutUrl = $esAdministrador ? 'logout.php' : 'logout_usuario.php';
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Movimientos de agregados | ACM</title>
   <link rel="stylesheet" href="../css/concreto-movimientos.css">
+  <link rel="stylesheet" href="../css/cuentas-cobrar-semanal.css">
 </head>
 <body>
 <header class="cm-header">
@@ -658,6 +918,26 @@ $logoutUrl = $esAdministrador ? 'logout.php' : 'logout_usuario.php';
     <h1>Movimientos de agregados</h1>
     <p>La hoja <strong>MACRO</strong> es la fuente de despachos, abonos y demás movimientos de cantera. El reporte comienza el 11/11/2026; Guamasire se separa como incobrable y los cruces no se contabilizan.</p>
   </section>
+
+  <section class="cm-panel" aria-label="Cuentas por cobrar de agregados">
+    <div class="cm-panel-heading">
+      <div><p class="cm-eyebrow">Semestre II 2026 · Agregados</p><h2>Cuentas por cobrar</h2></div>
+      <?php if ($cuentasCobrarResumen !== null): ?>
+      <span class="cm-badge"><?php echo agregados_mov_escape(acm_cxc_dashboard_formatear_saldo($cuentasCobrarResumen['saldo'], $cuentasCobrarResumen['moneda'])); ?></span>
+      <?php else: ?>
+      <span class="cm-badge"><?php echo $cuentasCobrarError !== '' ? 'No disponible' : 'Sin relación importada'; ?></span>
+      <?php endif; ?>
+    </div>
+    <?php if ($cuentasCobrarError !== ''): ?>
+    <p class="cm-help" role="alert">No se pudieron consultar las cuentas por cobrar: <?php echo agregados_mov_escape($cuentasCobrarError); ?></p>
+    <?php elseif ($cuentasCobrarResumen !== null): ?>
+    <p class="cm-help">Saldo de la última relación importada · <?php echo (int) $cuentasCobrarResumen['cantidad_clientes']; ?> clientes · Carga del <?php echo agregados_mov_escape(date('d/m/Y', strtotime($cuentasCobrarResumen['fecha_carga']))); ?>. No es un cálculo en vivo de despachos menos abonos.</p>
+    <?php else: ?>
+    <p class="cm-help">No hay una relación de cuentas por cobrar importada para este semestre.</p>
+    <?php endif; ?>
+    <a class="cm-secondary-button" href="<?php echo agregados_mov_escape($cuentasCobrarUrl); ?>">Ver detalle por cliente</a>
+  </section>
+  <?php require __DIR__ . '/partials/cuentas_cobrar_semanal.php'; ?>
 
   <?php if ($mensaje !== ''): ?>
     <div class="cm-alert cm-alert--<?php echo agregados_mov_escape($tipoMensaje); ?>" role="status"><?php echo agregados_mov_escape($mensaje); ?></div>
@@ -761,6 +1041,13 @@ $logoutUrl = $esAdministrador ? 'logout.php' : 'logout_usuario.php';
         Período disponible: 11/11/2026<?php echo $latestMovementDate !== '' ? ' a ' . agregados_mov_escape(date('d/m/Y', strtotime($latestMovementDate))) : ''; ?>.
         <?php if ($endDate === ''): ?>Sin fecha final, se muestran los movimientos hasta la última fecha cargada.<?php endif; ?>
       </p>
+      <?php if ($errorConsulta === ''): ?>
+        <p class="cm-help">El informe consolida el rango seleccionado e incluye el detalle de abonos y la última relación histórica de CxC, separada del saldo del período.</p>
+        <div class="cm-filter-actions">
+          <a class="cm-export" href="<?php echo agregados_mov_escape($reportePdfUrl); ?>">Informe PDF</a>
+          <a class="cm-export" href="<?php echo agregados_mov_escape($reporteExcelUrl); ?>">Informe Excel</a>
+        </div>
+      <?php endif; ?>
     </section>
 
     <?php
@@ -768,8 +1055,8 @@ $logoutUrl = $esAdministrador ? 'logout.php' : 'logout_usuario.php';
         array('Movimientos normales', number_format($summary['count'], 0, ',', '.')),
         array('Volumen de agregados', $summary['volume_rows'] > 0 ? agregados_mov_numero($summary['volume'], 3) . ' m³' : '—'),
         array('Despachos registrados', $summary['dispatch_rows'] > 0 ? agregados_mov_money($summary['dispatch_usd'], '$') : '—'),
-        array('Abonos en USD', $summary['credit_usd_rows'] > 0 ? agregados_mov_money($summary['credit_usd'], '$') : '—'),
-        array('Abonos en bolívares', $summary['credit_bs_rows'] > 0 ? agregados_mov_money($summary['credit_bs'], 'Bs.') : '—')
+        array('Abonos registrados (USD)', $summary['credit_usd_rows'] > 0 ? agregados_mov_money($summary['credit_usd'], '$') : '—'),
+        array('Equivalente en Bs. (BCV)', $summary['credit_bs_rows'] > 0 ? agregados_mov_money($summary['credit_bs'], 'Bs.') : '—')
     );
     ?>
     <?php if ($selectedImportInfo !== null): ?>
@@ -792,10 +1079,266 @@ $logoutUrl = $esAdministrador ? 'logout.php' : 'logout_usuario.php';
     <?php endif; ?>
 
     <section class="cm-summary" aria-label="Resumen del período filtrado">
-      <?php foreach ($summaryCards as $card): ?>
-        <article><span><?php echo agregados_mov_escape($card[0]); ?></span><strong><?php echo agregados_mov_escape($card[1]); ?></strong></article>
+      <?php foreach ($summaryCards as $index => $card): ?>
+        <article>
+          <?php if ($index === 2 && $summary['dispatch_rows'] > 0): ?>
+            <button type="button" class="cm-summary-trigger" data-despachos-detalle-toggle aria-expanded="false" aria-controls="cm-despachos-detail">
+              <span><?php echo agregados_mov_escape($card[0]); ?></span>
+              <strong><?php echo agregados_mov_escape($card[1]); ?></strong>
+              <small data-dispatch-card-bs>Equivalente BCV: calculando…</small>
+              <small>Presiona para ver el desglose</small>
+            </button>
+          <?php elseif ($index >= 3): ?>
+            <button type="button" class="cm-summary-trigger" data-abonos-detalle-toggle aria-expanded="false" aria-controls="cm-abonos-detail">
+              <span><?php echo agregados_mov_escape($card[0]); ?></span>
+              <strong><?php echo agregados_mov_escape($card[1]); ?></strong>
+              <small>Presiona para ver el desglose</small>
+            </button>
+          <?php else: ?>
+            <span><?php echo agregados_mov_escape($card[0]); ?></span>
+            <strong><?php echo agregados_mov_escape($card[1]); ?></strong>
+          <?php endif; ?>
+        </article>
       <?php endforeach; ?>
     </section>
+    <section class="cm-panel cm-abonos-detail" id="cm-despachos-detail" aria-labelledby="cm-despachos-detail-title" hidden>
+      <div class="cm-panel-heading">
+        <div><p class="cm-eyebrow">Desglose verificable</p><h2 id="cm-despachos-detail-title">Despachos y conversión a bolívares</h2></div>
+        <button type="button" class="cm-export" data-despachos-detalle-close>Ocultar desglose</button>
+      </div>
+      <p class="cm-help">Cada despacho se convierte individualmente: monto USD × tasa oficial BCV de la fecha. En fines de semana o feriados se usa la última tasa disponible de los 7 días previos. El total en Bs. suma los importes convertidos por línea y respeta los filtros aplicados.</p>
+      <p class="cm-help" data-dispatch-detail-status role="status" aria-live="polite">Consultando tasas BCV…</p>
+      <div class="cm-table-scroll">
+        <table class="cm-abonos-detail-table">
+          <thead><tr><th>Fecha despacho</th><th>Cliente</th><th>Boleta</th><th>Concepto / material / obra</th><th>Cantidad (m³)</th><th>Despacho (USD)</th><th>Tasa BCV (Bs./USD)</th><th>Fecha de tasa</th><th>Equivalente (Bs.)</th></tr></thead>
+          <tbody>
+            <?php if (empty($despachosDetalle)): ?>
+              <tr><td colspan="9">No hay despachos en el período y filtros seleccionados.</td></tr>
+            <?php else: ?>
+              <?php foreach ($despachosDetalle as $indiceDespacho => $despachoDetalle): ?>
+                <tr data-dispatch-detail-row="<?php echo (int) $indiceDespacho; ?>">
+                  <td><?php echo agregados_mov_escape(date('d/m/Y', strtotime($despachoDetalle['fecha']))); ?></td>
+                  <td><?php echo agregados_mov_escape($despachoDetalle['cliente']); ?></td>
+                  <td><?php echo agregados_mov_escape($despachoDetalle['boleta'] !== '' ? $despachoDetalle['boleta'] : 'Sin boleta'); ?></td>
+                  <td><?php echo agregados_mov_escape($despachoDetalle['detalle'] !== '' ? $despachoDetalle['detalle'] : 'Despacho registrado'); ?></td>
+                  <td class="cm-number"><?php echo $despachoDetalle['cantidad'] !== null ? agregados_mov_escape(agregados_mov_numero($despachoDetalle['cantidad'], 3)) : '—'; ?></td>
+                  <td class="cm-number"><?php echo agregados_mov_escape(agregados_mov_money($despachoDetalle['monto_usd'], 'US$')); ?></td>
+                  <td class="cm-number" data-dispatch-rate>Calculando…</td>
+                  <td data-dispatch-rate-date>—</td>
+                  <td class="cm-number" data-dispatch-bs>Calculando…</td>
+                </tr>
+              <?php endforeach; ?>
+            <?php endif; ?>
+          </tbody>
+          <tfoot><tr>
+            <td colspan="5">Total de despachos del período</td>
+            <td class="cm-number"><?php echo $summary['dispatch_rows'] > 0 ? agregados_mov_escape(agregados_mov_money($summary['dispatch_usd'], 'US$')) : '—'; ?></td>
+            <td colspan="2">Conversión por tasa BCV de cada fecha</td>
+            <td class="cm-number" data-dispatch-total-bs>Calculando…</td>
+          </tr></tfoot>
+        </table>
+      </div>
+    </section>
+    <section class="cm-panel cm-abonos-detail" id="cm-abonos-detail" aria-labelledby="cm-abonos-detail-title" hidden>
+      <div class="cm-panel-heading">
+        <div><p class="cm-eyebrow">Desglose verificable</p><h2 id="cm-abonos-detail-title">Abonos y conversión a bolívares</h2></div>
+        <button type="button" class="cm-export" data-abonos-detalle-close>Ocultar desglose</button>
+      </div>
+      <p class="cm-help">El total en Bs. suma el monto en bolívares registrado cuando existe; de lo contrario, calcula el abono USD × tasa oficial BCV de la fecha. La tabla respeta el lote y las fechas seleccionadas, igual que las tarjetas; solo incluye movimientos normales.</p>
+      <div class="cm-table-scroll">
+        <table class="cm-abonos-detail-table">
+          <thead><tr><th>Fecha</th><th>Cliente</th><th>Boleta / referencia</th><th>Abono (USD)</th><th>Tasa BCV (Bs./USD)</th><th>Cálculo del equivalente BCV</th><th>Bs. sumados al indicador</th></tr></thead>
+          <tbody>
+            <?php if (empty($abonosDetalle)): ?>
+              <tr><td colspan="7">No hay abonos en el período y filtros seleccionados.</td></tr>
+            <?php else: ?>
+              <?php foreach ($abonosDetalle as $abonoDetalle): ?>
+                <tr>
+                  <td><?php echo agregados_mov_escape(date('d/m/Y', strtotime($abonoDetalle['fecha']))); ?></td>
+                  <td><?php echo agregados_mov_escape($abonoDetalle['cliente']); ?></td>
+                  <td><?php echo agregados_mov_escape($abonoDetalle['referencia']); ?></td>
+                  <td class="cm-number"><?php echo agregados_mov_escape(agregados_mov_money($abonoDetalle['monto_usd'], '$')); ?></td>
+                  <td class="cm-number"><?php echo $abonoDetalle['tasa_bcv'] !== null ? agregados_mov_escape(number_format($abonoDetalle['tasa_bcv'], 4, ',', '.')) : 'No disponible'; ?></td>
+                  <td class="cm-number">
+                    <?php if ($abonoDetalle['equivalente_bcv_bs'] !== null): ?>
+                      <?php echo agregados_mov_escape(agregados_mov_money($abonoDetalle['monto_usd'], '$')); ?>
+                      × <?php echo agregados_mov_escape(number_format($abonoDetalle['tasa_bcv'], 4, ',', '.')); ?>
+                      = <?php echo agregados_mov_escape(agregados_mov_money($abonoDetalle['equivalente_bcv_bs'], 'Bs.')); ?>
+                    <?php elseif ($abonoDetalle['monto_usd'] !== null): ?>
+                      No disponible
+                    <?php else: ?>
+                      No aplica
+                    <?php endif; ?>
+                  </td>
+                  <td class="cm-number">
+                    <?php echo agregados_mov_escape(agregados_mov_money($abonoDetalle['monto_bs_resumen'], 'Bs.')); ?>
+                    <small><?php echo agregados_mov_escape($abonoDetalle['metodo_bs']); ?></small>
+                  </td>
+                </tr>
+              <?php endforeach; ?>
+            <?php endif; ?>
+          </tbody>
+          <tfoot><tr>
+            <td colspan="3">Totales del resumen</td>
+            <td class="cm-number"><?php echo $summary['credit_usd_rows'] > 0 ? agregados_mov_escape(agregados_mov_money($summary['credit_usd'], '$')) : '—'; ?></td>
+            <td>—</td>
+            <td class="cm-number"><?php echo $summary['credit_bs_bcv_rows'] > 0 ? agregados_mov_escape(agregados_mov_money($summary['credit_bs_equivalente_bcv'], 'Bs.')) : '—'; ?></td>
+            <td class="cm-number"><?php echo $summary['credit_bs_rows'] > 0 ? agregados_mov_escape(agregados_mov_money($summary['credit_bs'], 'Bs.')) : '—'; ?></td>
+          </tr></tfoot>
+        </table>
+      </div>
+    </section>
+    <script>
+      (function () {
+        function bindPanel(panelId, toggleSelector, closeSelector) {
+          var panel = document.getElementById(panelId);
+          if (!panel) return;
+          var toggles = document.querySelectorAll(toggleSelector);
+          var closeButton = document.querySelector(closeSelector);
+
+          function setOpen(open) {
+            panel.hidden = !open;
+            Array.prototype.forEach.call(toggles, function (toggle) {
+              toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+            });
+          }
+
+          Array.prototype.forEach.call(toggles, function (toggle) {
+            toggle.addEventListener('click', function () {
+              var open = panel.hidden;
+              setOpen(open);
+              if (open) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+          });
+          if (closeButton) closeButton.addEventListener('click', function () {
+            setOpen(false);
+          });
+        }
+
+        bindPanel('cm-despachos-detail', '[data-despachos-detalle-toggle]', '[data-despachos-detalle-close]');
+        bindPanel('cm-abonos-detail', '[data-abonos-detalle-toggle]', '[data-abonos-detalle-close]');
+      })();
+    </script>
+    <?php if (!empty($despachosDetalle)): ?>
+    <script>
+      (function () {
+        var dispatches = <?php echo json_encode($despachosDetalle, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP); ?>;
+        var status = document.querySelector('[data-dispatch-detail-status]');
+        var cardTotal = document.querySelector('[data-dispatch-card-bs]');
+        var tableTotal = document.querySelector('[data-dispatch-total-bs]');
+
+        function dateBefore(date, days) {
+          var value = new Date(date + 'T12:00:00');
+          value.setDate(value.getDate() - days);
+          return value.getFullYear() + '-' +
+            String(value.getMonth() + 1).padStart(2, '0') + '-' +
+            String(value.getDate()).padStart(2, '0');
+        }
+
+        function formatDate(date) {
+          var parts = date.split('-');
+          return parts.length === 3 ? parts[2] + '/' + parts[1] + '/' + parts[0] : date;
+        }
+
+        function money(value) {
+          return new Intl.NumberFormat('es-VE', {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+          }).format(value);
+        }
+
+        function rate(value) {
+          return new Intl.NumberFormat('es-VE', {
+            minimumFractionDigits: 4,
+            maximumFractionDigits: 4
+          }).format(value);
+        }
+
+        function fetchRateOnOrBefore(targetDate, daysBack) {
+          var requestDate = dateBefore(targetDate, daysBack);
+          return fetch('../bd/tasa_gasto.php?fecha=' + encodeURIComponent(requestDate), {
+            credentials: 'same-origin',
+            headers: { Accept: 'application/json' }
+          }).then(function (response) {
+            return response.json().then(function (body) {
+              var exchangeRate = Number(body.tasa);
+              if (response.ok && Number.isFinite(exchangeRate) && exchangeRate > 0) {
+                return { targetDate: targetDate, date: requestDate, rate: exchangeRate };
+              }
+              if (daysBack < 7) return fetchRateOnOrBefore(targetDate, daysBack + 1);
+              return { targetDate: targetDate, error: true };
+            });
+          }).catch(function () {
+            if (daysBack < 7) return fetchRateOnOrBefore(targetDate, daysBack + 1);
+            return { targetDate: targetDate, error: true };
+          });
+        }
+
+        var dates = {};
+        dispatches.forEach(function (dispatch) {
+          dates[dispatch.fecha] = true;
+        });
+        Promise.all(Object.keys(dates).map(function (date) {
+          return fetchRateOnOrBefore(date, 0);
+        })).then(function (results) {
+          var ratesByDate = {};
+          results.forEach(function (result) {
+            ratesByDate[result.targetDate] = result;
+          });
+
+          var totalBs = 0;
+          var missingRates = 0;
+          var fallbackDates = {};
+          dispatches.forEach(function (dispatch, index) {
+            var result = ratesByDate[dispatch.fecha];
+            var row = document.querySelector('[data-dispatch-detail-row="' + index + '"]');
+            if (!result || result.error) {
+              missingRates++;
+              if (row) {
+                row.querySelector('[data-dispatch-rate]').textContent = 'No disponible';
+                row.querySelector('[data-dispatch-rate-date]').textContent = '—';
+                row.querySelector('[data-dispatch-bs]').textContent = 'No disponible';
+              }
+              return;
+            }
+
+            var equivalenteBs = Math.round(Number(dispatch.monto_usd) * result.rate * 100) / 100;
+            totalBs += equivalenteBs;
+            if (result.date !== dispatch.fecha) fallbackDates[dispatch.fecha] = true;
+            if (row) {
+              row.querySelector('[data-dispatch-rate]').textContent = rate(result.rate);
+              row.querySelector('[data-dispatch-rate-date]').textContent = formatDate(result.date);
+              row.querySelector('[data-dispatch-bs]').textContent = 'Bs. ' + money(equivalenteBs);
+            }
+          });
+
+          var totalLabel = missingRates > 0
+            ? 'Equivalente parcial: Bs. ' + money(totalBs) + ' · faltan tasas para ' + missingRates + ' despacho(s)'
+            : 'Equivalente BCV: Bs. ' + money(totalBs);
+          if (cardTotal) cardTotal.textContent = totalLabel;
+          if (tableTotal) tableTotal.textContent = missingRates > 0
+            ? 'Parcial Bs. ' + money(totalBs)
+            : 'Bs. ' + money(totalBs);
+          if (status) {
+            status.textContent = missingRates > 0
+              ? 'Conversión incompleta: falta la tasa BCV para ' + missingRates + ' despacho(s); el total mostrado es parcial.'
+              : 'Conversión BCV completa.' + (Object.keys(fallbackDates).length > 0
+                ? ' Se usó la tasa disponible de un día previo para ' + Object.keys(fallbackDates).length + ' fecha(s).'
+                : '');
+          }
+        }).catch(function (error) {
+          console.error('Error al convertir despachos a bolívares:', error);
+          if (cardTotal) cardTotal.textContent = 'Equivalente en Bs.: no disponible';
+          if (tableTotal) tableTotal.textContent = 'No disponible';
+          if (status) status.textContent = 'No se pudieron consultar las tasas BCV. Recarga la página para intentarlo nuevamente.';
+        });
+      })();
+    </script>
+    <?php endif; ?>
+    <p class="cm-help">“Abonos registrados (USD)” son pagos anotados en dólares. Su equivalente en Bs. se calcula con la tasa oficial BCV de la fecha del abono; no significa que ese monto se haya recibido en bolívares.</p>
+    <?php if (!empty($fechasAbonosSinTasa)): ?>
+    <p class="cm-help" role="status">No se pudo consultar la tasa BCV de <?php echo (int) count($fechasAbonosSinTasa); ?> fecha(s); los abonos de esas fechas aparecen sin equivalente en Bs. disponible.</p>
+    <?php endif; ?>
     <p class="cm-help">
       Según la regla actual: <?php echo $classificationCounts['incobrable']; ?> filas clasificadas como incobrables para Guamasire ·
       <?php echo $classificationCounts['cruce']; ?> cruces ·
@@ -1210,7 +1753,7 @@ window.agregadosFxReportClientNames = [];
   });
 }());
 </script>
-<?php endif; ?>arregal todo lo que falta, imbecil
+<?php endif; ?>
 
 <?php if (count($importaciones) > 0 && (count($detailMovements) > 0 || count($usdSettlementClients) > 0)): ?>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
@@ -1224,8 +1767,8 @@ window.agregadosFxReportClientNames = [];
       array('Movimientos', number_format($summary['count'], 0, ',', '.')),
       array('Volumen de agregados', $summary['volume_rows'] > 0 ? agregados_mov_numero($summary['volume'], 3) . ' m³' : '—'),
       array('Despachos USD', $summary['dispatch_rows'] > 0 ? agregados_mov_money($summary['dispatch_usd'], '$') : '—'),
-      array('Abonos USD', $summary['credit_usd_rows'] > 0 ? agregados_mov_money($summary['credit_usd'], '$') : '—'),
-      array('Abonos Bs.', $summary['credit_bs_rows'] > 0 ? agregados_mov_money($summary['credit_bs'], 'Bs.') : '—')
+      array('Abonos registrados (USD)', $summary['credit_usd_rows'] > 0 ? agregados_mov_money($summary['credit_usd'], '$') : '—'),
+      array('Equivalente en Bs. (BCV)', $summary['credit_bs_rows'] > 0 ? agregados_mov_money($summary['credit_bs'], 'Bs.') : '—')
   ), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP); ?>;
   var monthlyRows = <?php echo json_encode(array_map(function ($row) {
       return array($row['label'], number_format($row['volume'], 3, ',', '.'), number_format($row['dispatch_usd'], 2, ',', '.'));
